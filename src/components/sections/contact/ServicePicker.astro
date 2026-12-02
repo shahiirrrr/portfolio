@@ -1,0 +1,177 @@
+---
+import { CONTACT_NEEDS } from '@/data/contact';
+const choices = ['', ...CONTACT_NEEDS, 'Other enquiry'];
+---
+
+<div class="service">
+  <span id="service-label">Service</span>
+  <details>
+    <summary aria-labelledby="service-label service-choice">
+      <span id="service-choice">Select an option</span>
+    </summary>
+    <fieldset>
+      <legend class="visually-hidden">Choose a service</legend>
+      {choices.map((value) => (
+        <label>
+          <input type="radio" name="need" value={value} checked={value === ''} />
+          <span>{value || 'Select an option'}</span>
+        </label>
+      ))}
+    </fieldset>
+  </details>
+</div>
+
+<script>
+  const picker = document.querySelector<HTMLDetailsElement>('.service details');
+  if (picker) {
+    const trigger = picker.querySelector('summary')!;
+    const choice = picker.querySelector<HTMLElement>('#service-choice')!;
+    const checked = () => picker.querySelector<HTMLInputElement>('input:checked');
+    const sync = () => {
+      choice.textContent = checked()?.value || 'Select an option';
+    };
+    const close = () => {
+      picker.open = false;
+      trigger.focus({ preventScroll: true });
+    };
+
+    picker.addEventListener('change', sync);
+    picker.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLInputElement) {
+        sync();
+        close();
+      }
+    });
+    picker.addEventListener('keydown', (event) => {
+      if (event.target === trigger && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        picker.open = true;
+        checked()?.focus();
+      } else if (
+        event.target instanceof HTMLInputElement &&
+        ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+      ) {
+        event.preventDefault();
+        const options = Array.from(picker.querySelectorAll<HTMLInputElement>('input'));
+        const step = event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 1;
+        let index = (options.indexOf(event.target) + step + options.length) % options.length;
+        if (event.key === 'Home') index = 0;
+        if (event.key === 'End') index = options.length - 1;
+        const next = options[index]!;
+        next.checked = true;
+        next.focus();
+        next.dispatchEvent(new Event('change', { bubbles: true }));
+      } else if (
+        picker.open &&
+        (event.key === 'Escape' ||
+          (event.key === 'Enter' && event.target instanceof HTMLInputElement))
+      ) {
+        event.preventDefault();
+        close();
+      }
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (picker.open && event.target instanceof Node && !picker.contains(event.target))
+        picker.open = false;
+    });
+    picker.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !picker.contains(event.relatedTarget))
+        picker.open = false;
+    });
+    picker.closest('form')?.addEventListener('reset', () => queueMicrotask(sync));
+    window.addEventListener('pageshow', sync);
+    sync();
+  }
+</script>
+
+<style>
+  .service {
+    min-width: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  #service-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  details {
+    position: relative;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: var(--tap-min);
+    padding: 0.4rem 0.12rem;
+    border-bottom: 1px solid #777;
+    color: var(--color-text);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    margin-right: 0.4rem;
+  }
+  details[open] summary {
+    border-color: var(--work-accent);
+  }
+  details[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+  fieldset {
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 3;
+    margin: 0;
+    padding: 0.25rem;
+    min-width: 0;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    box-shadow: 0 0.7rem 1.5rem #0007;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-height: var(--tap-min);
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+    font-size: var(--text-sm);
+  }
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  label:has(:checked) {
+    color: var(--work-accent);
+  }
+  label:has(:checked)::after {
+    content: '';
+    width: 0.35rem;
+    height: 0.65rem;
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  label:has(:focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    label:hover {
+      background: var(--color-bg-raised);
+    }
+  }
+</style>

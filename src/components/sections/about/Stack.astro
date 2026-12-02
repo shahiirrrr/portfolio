@@ -1,415 +1,235 @@
 ---
-/**
- * Stack index table (Figma: 03 Stack — Swiss Grid). 12-column grid, hairline
- * rules, no cards. Desktop: NO. | DISCIPLINE | four tool cells per row.
- * Mobile: index + discipline + tool count on one line, tools in two columns.
- * Semantics: an ordered list of disciplines, each with a list of tools; the
- * column labels are visual only. Motion lives in `about-stack.ts`.
- */
-import { STACK, STACK_INTRO } from '@/data/about';
-import { padIndex } from '@/utils/helpers';
+import { STACK } from '@/data/about';
 
-const toolCount = STACK.reduce((sum, discipline) => sum + discipline.tools.length, 0);
-
-let toolNumber = 0;
-const rows = STACK.map((discipline, i) => ({
-  index: padIndex(i + 1),
-  title: discipline.title,
-  count: padIndex(discipline.tools.length),
-  tools: discipline.tools.map((tool) => {
-    toolNumber += 1;
-    // The Figma icons are 28px glyphs, except four drawn in a 24px frame at the top-left.
-    const size = tool.icon && tool.icon.width < 28 ? tool.icon.width : 28;
-    return { ...tool, number: `T${padIndex(toolNumber)}`, size };
-  }),
-}));
+const tools = STACK.flatMap((group) => group.tools);
+// The open middle of the desktop canvas frames the heading. Small screens use a grid.
+const placements: Record<string, [number, number, number]> = {
+  Figma: [24, 30, -8],
+  'VS Code': [77, 62, 6],
+  Claude: [75, 28, 8],
+  ChatGPT: [23, 65, -5],
+  GitHub: [90, 84, 5],
+  React: [8, 16, -7],
+  'Next.js': [41, 13, 4],
+  Astro: [59, 15, -5],
+  Vite: [92, 14, 7],
+  Python: [8, 52, -8],
+  JavaScript: [91, 47, 7],
+  HTML5: [9, 83, -5],
+  CSS3: [24, 88, 6],
+  'Tailwind CSS': [41, 84, -5],
+  GSAP: [57, 87, 4],
+  'Framer Motion': [73, 86, -7],
+  BigCommerce: [24, 9, 2],
+  'Node.js': [76, 8, -6],
+  Django: [92, 66, -6],
+};
 ---
 
-<section class="stack container" id="stack" aria-labelledby="stack-heading" data-stack>
-  <div class="stack__heading">
-    <h2 class="text-h1" id="stack-heading">
-      The stack
+<section class="toolkit" id="stack" aria-labelledby="stack-heading" data-toolkit>
+  <div class="canvas" data-canvas>
+    <h2 id="stack-heading" class="canvas__title">
+      <span>My</span> everyday{' '}
+      <em>
+        tools<span>.</span>
+      </em>
     </h2>
-    <div class="stack__aside">
-      <p class="text-body text-secondary">{STACK_INTRO}</p>
-      <p class="stack__totals text-mono">
-        <span data-count>{padIndex(toolCount)}</span> TOOLS — {padIndex(STACK.length)} DISCIPLINES
-      </p>
+    <div class="tokens" role="group" aria-label="Select a tool">
+      {tools.map((tool, index) => {
+        const [x, y, angle] = placements[tool.name] ?? [50, 50, 0];
+        return (
+          <button
+            type="button"
+            class="token"
+            style={`--x:${x}%;--y:${y}%;--angle:${angle}deg`}
+            data-tool={tool.name}
+            aria-label={tool.name}
+            aria-pressed={index === 0}
+            disabled
+          >
+            {tool.icon ? (
+              <img src={tool.icon.src} alt="" draggable="false" />
+            ) : (
+              tool.tile && (
+                <b
+                  aria-hidden="true"
+                  style={`background:${tool.tile.background};color:${tool.tile.color}`}
+                >
+                  {tool.tile.text}
+                </b>
+              )
+            )}
+          </button>
+        );
+      })}
     </div>
-  </div>
-
-  <div class="stack-table" data-stack-table>
-    <div class="stack-table__labels text-mono" aria-hidden="true">
-      <span>NO.</span>
-      <span>DISCIPLINE</span>
-      <span>TOOLS</span>
-      <span class="rule rule--strong" data-rule></span>
-    </div>
-
-    <ol class="stack-table__rows" role="list">
-      {rows.map((row) => (
-        <li class="stack-row" data-stack-row>
-          <span class="stack-row__index text-mono mask">
-            <span class="line" data-line>
-              {row.index}
-            </span>
-          </span>
-          <div class="stack-row__discipline">
-            <h3 class="stack-row__title mask">
-              <span class="line" data-line>
-                {row.title}
-              </span>
-            </h3>
-            <p class="stack-row__count text-mono">{row.count} TOOLS</p>
-          </div>
-          <ul class="stack-row__tools" role="list" aria-label={`${row.title} tools`}>
-            {row.tools.map((tool) => (
-              <li class="tool-cell" data-tool-cell>
-                <span class="tool-cell__no text-mono">
-                  <span class="visually-hidden">{tool.number}</span>
-                  <span aria-hidden="true" data-tool-no>
-                    {tool.number}
-                  </span>
-                </span>
-                <span class="tool-cell__logo">
-                  <span class="tool-cell__icon">
-                    {tool.icon && (
-                      <img src={tool.icon.src} width={tool.size} height={tool.size} alt="" />
-                    )}
-                    {tool.tile && (
-                      <span
-                        class="tool-cell__tile"
-                        style={`--tile-bg:${tool.tile.background};--tile-fg:${tool.tile.color}`}
-                      >
-                        {tool.tile.text}
-                      </span>
-                    )}
-                  </span>
-                  <span class="tool-cell__name mask">
-                    <span class="line" data-line>
-                      {tool.name}
-                    </span>
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <span class="rule" data-rule />
-        </li>
-      ))}
-    </ol>
+    <button class="reset" type="button" data-reset disabled>
+      Reset layout
+    </button>
   </div>
 </section>
 
 <script>
   import { initAboutStack } from '@/scripts/animations/about-stack';
-
-  const stack = document.querySelector<HTMLElement>('[data-stack]');
-  if (stack) initAboutStack(stack);
+  const root = document.querySelector<HTMLElement>('[data-toolkit]');
+  if (root) initAboutStack(root);
 </script>
 
 <style>
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-10);
-    padding-block-end: var(--space-18);
+  .toolkit {
+    color: var(--color-text);
+    background-color: var(--color-bg);
   }
-
-  .stack__heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .stack__aside {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .stack__totals {
-    color: var(--color-accent);
-  }
-
-  /* ---- Table ---- */
-  .stack-table {
-    border-block-start: var(--border-strong);
-  }
-
-  .stack-table__labels {
-    display: none;
-  }
-
-  /* Hairline rules are elements so they can draw (scaleX) on enter. */
-  .rule {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    height: var(--border-width);
-    background-color: var(--color-border);
-  }
-
-  .rule--strong {
-    background-color: var(--color-border-strong);
-  }
-
-  /* Clip vertically only: the lines rise out of the mask, and `clip` (unlike
-     `hidden`) keeps the text baseline usable for baseline alignment. */
-  .mask {
-    display: block;
-    overflow-x: visible;
-    overflow-y: clip;
-  }
-
-  .line {
-    display: block;
-  }
-
-  .stack-row {
-    --row-fg: var(--color-text);
-    --row-accent: var(--color-accent);
-
+  .canvas {
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-5) var(--space-3);
-    padding-block: var(--space-6);
-    color: var(--row-fg);
-    transition:
-      opacity var(--duration-base) ease,
-      color var(--duration-base) ease;
+    align-content: center;
+    min-height: 100svh;
+    padding: 3rem var(--container-gutter);
   }
-
-  /* White fill that sweeps in from the left behind the row on hover. */
-  .stack-row::before {
+  .canvas::before {
+    content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    content: '';
-    background-color: var(--color-text);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--duration-slow) var(--ease-in-out);
+    background-image: radial-gradient(#303030 0.8px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
   }
-
-  .stack-row__index {
-    grid-area: 1 / 1;
-    align-self: baseline;
-    min-width: 2ch;
-    color: var(--row-accent);
+  .canvas__title {
+    width: max-content;
+    margin: 0 auto 2.25rem;
+    font-size: clamp(3.8rem, 10vw, 7rem);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.075em;
+    line-height: 0.83;
+    transform: rotate(-5deg);
+    pointer-events: none;
   }
-
-  .stack-row__discipline {
-    display: flex;
-    grid-area: 1 / 2;
-    align-self: baseline;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3);
+  .canvas__title > span,
+  .canvas__title em {
+    display: block;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
   }
-
-  .stack-row__title {
-    font-size: var(--text-lg);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-h4);
-    letter-spacing: var(--tracking-normal);
+  .canvas__title > span {
+    margin: 0 0 0.1em 0.09em;
+    font-size: 0.57em;
   }
-
-  .stack-row__count {
-    flex-shrink: 0;
-    color: var(--color-text-muted);
+  .canvas__title em {
+    margin: 0.04em 0 0 0.85em;
+    text-align: right;
   }
-
-  .stack-row__tools {
+  .canvas__title em span {
+    color: var(--work-accent);
+  }
+  .tokens {
     display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-3);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    gap: 0.65rem 0.15rem;
+    width: min(100%, 46rem);
+    margin-inline: auto;
   }
-
-  .tool-cell {
-    --rule: 1;
-
-    position: relative;
+  .token {
+    --size: clamp(3.4rem, 12vw, 5rem);
+    width: var(--size);
+    height: var(--size);
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 24%;
+    background: transparent;
+    padding: 0;
+    user-select: none;
+  }
+  .token img,
+  .token b {
+    width: 74%;
+    height: 74%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .token b {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-inline-start: var(--space-3);
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.06em;
+    font:
+      700 calc(var(--size) * 0.41)/1 Arial,
+      sans-serif;
+    letter-spacing: -0.08em;
   }
-
-  /* Left hairline; GSAP tweens --rule to draw it top → bottom. */
-  .tool-cell::before {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: var(--border-width);
-    content: '';
-    background-color: var(--color-border);
-    transform: scaleY(var(--rule));
-    transform-origin: top;
+  .token[aria-pressed='true'] {
+    border-color: #606060;
+    background: var(--color-bg);
   }
-
-  .tool-cell__no {
-    color: var(--color-text-muted);
+  .token:focus-visible,
+  .reset:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+    z-index: 4;
   }
-
-  .tool-cell__logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
+  .reset {
+    display: none;
+    font: var(--text-mono)/1.4 var(--font-mono);
+    min-height: var(--tap-min);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
-
-  .tool-cell__icon {
-    position: relative;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    opacity: 0.5;
-    transition: opacity var(--duration-base) ease;
+  .reset:disabled {
+    visibility: hidden;
   }
-
-  .tool-cell__icon img {
-    width: auto;
-    max-width: none;
-  }
-
-  /* Figma JS tile: a 20px square at (2,2) with the letters in its lower right. */
-  .tool-cell__tile {
-    position: absolute;
-    inset: 2px;
-    padding: 9px 0 0 9px;
-    font-size: 9px;
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-snug);
-    color: var(--tile-fg);
-    background-color: var(--tile-bg);
-    border-radius: var(--radius-sm);
-  }
-
-  .tool-cell__name {
-    /* Wrap between words, never inside one ("BigCommerce"). */
-    overflow-wrap: normal;
-    font-size: var(--text-md);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-h4);
-  }
-
-  /* Touch: no hover, so icons brighten as each row scrolls into view. */
-  .stack-row.is-in .tool-cell__icon {
-    opacity: 1;
-  }
-
-  @media (hover: hover) {
-    .stack-row:hover {
-      --row-fg: var(--color-text-inverse);
-      --row-accent: var(--color-text-inverse);
-    }
-
-    .stack-row:hover::before {
-      transform: scaleX(1);
-    }
-
-    .stack-table:hover .stack-row:not(:hover) {
-      opacity: 0.3;
-    }
-
-    .stack-row:hover .tool-cell__icon {
-      opacity: 1;
+  @media (min-width: 36em) {
+    .tokens {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
-
-  @media (min-width: 48em) {
-    .stack {
-      gap: var(--space-16);
-      padding-block-end: var(--space-35);
+  @media (min-width: 64em) {
+    .canvas {
+      min-height: max(100svh, 34rem);
+      padding: 0;
     }
-
-    .stack__heading {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-6);
+    .canvas__title {
+      position: absolute;
+      left: 50%;
+      top: 49%;
+      translate: -50% -50%;
+      margin: 0;
+      font-size: clamp(5.8rem, 8.2vw, 7.375rem);
     }
-
-    .stack__aside {
-      flex: 0 1 418px;
-      gap: var(--space-4);
+    .token {
+      --size: clamp(4.2rem, 6.5vw, 5.875rem);
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      translate: -50% -50%;
+      transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--angle));
+      touch-action: none;
+      cursor: grab;
     }
-
-    .stack-table {
-      border-block-start: 0;
+    .token[data-dragging] {
+      z-index: 5;
+      cursor: grabbing;
     }
-
-    .stack-table__labels,
-    .stack-row {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--space-6);
+    .reset {
+      position: absolute;
+      right: var(--container-gutter);
+      bottom: 0.5rem;
+      z-index: 6;
+      display: block;
     }
-
-    .stack-table__labels {
-      position: relative;
-      padding-block-end: var(--space-4);
-      color: var(--color-text-muted);
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .token img,
+    .token b {
+      transition: scale var(--duration-fast) var(--ease-out);
     }
-
-    .stack-table__labels > span:nth-child(1),
-    .stack-row__index {
-      grid-column: 1 / span 1;
-    }
-
-    .stack-table__labels > span:nth-child(2),
-    .stack-row__discipline {
-      grid-column: 2 / span 3;
-    }
-
-    .stack-table__labels > span:nth-child(3),
-    .stack-row__tools {
-      grid-column: 5 / span 8;
-    }
-
-    .stack-row {
-      align-items: start;
-      padding-block: var(--space-8);
-    }
-
-    .stack-row__index {
-      grid-row: 1;
-      align-self: start;
-    }
-
-    .stack-row__discipline {
-      grid-row: 1;
-      align-self: start;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      gap: 10px;
-      padding-inline-start: 0;
-    }
-
-    .stack-row__title {
-      font-size: var(--text-2xl);
-      line-height: var(--leading-snug);
-      letter-spacing: var(--tracking-h3);
-    }
-
-    .stack-row__tools {
-      grid-row: 1;
-      /* Four cells at 1440 (197px each); fewer per line on narrower desktops. */
-      grid-template-columns: repeat(auto-fill, minmax(11.25rem, 1fr));
-      gap: var(--space-5) var(--space-6);
-    }
-
-    .tool-cell {
-      gap: 14px;
-      padding-inline-start: var(--space-4);
-    }
-
-    .tool-cell__name {
-      font-size: var(--text-lg);
+    .token:hover img,
+    .token:hover b {
+      scale: 1.1;
     }
   }
 </style>

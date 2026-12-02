@@ -45,7 +45,6 @@ export const CONTACT_FORM = {
   engagementLabel: 'Engagement',
   messageLabel: 'Tell me about it',
   messagePlaceholder: 'A few lines about the project, timeline and links to anything useful…',
-  note: ['No spam, no newsletters —', 'just a reply from me.'],
   submit: 'Send message',
 } as const;
 
@@ -85,8 +84,6 @@ export const CONTACT_FAQ: FaqItem[] = [
   },
   {
     question: 'Where are you based?',
-    // NOTE: this answer is verbatim from Figma but does not answer the question — flagged for the owner.
-    answer:
-      'Open to senior frontend roles at product teams that care about craft. Send the details via the form.',
+    answer: 'I’m based in Wayanad, Kerala, India, and open to remote work.',
   },
 ];

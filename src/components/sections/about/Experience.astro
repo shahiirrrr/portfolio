@@ -1,126 +1,169 @@
 ---
-/**
- * Experience timeline (Figma: 02 Experience, Timeline Row). Rows come from
- * `data/experience.ts`, newest first. Desktop: period | company + role |
- * description | location. Mobile: period + location, company, role, description.
- */
 import { EXPERIENCE } from '@/data/experience';
+
+// Each segment begins and ends on the centre line so the route can follow rows of any height.
+const curve = 'M50 0 C50 18 91 9 92 22 C93 39 8 19 8 50 C8 72 68 66 68 82 C68 93 50 89 50 100';
 ---
 
-<section class="experience container" aria-labelledby="experience-heading">
-  <h2 class="text-h1" id="experience-heading">
-    Where I've worked
+<section class="experience container" id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="experience__title">
+    Where I’ve worked<span>.</span>
   </h2>
-
-  <div class="experience__timeline">
-    <ol class="timeline" role="list" data-reveal-group data-y="30" data-stagger="0.1">
-      {EXPERIENCE.map(({ company, role, location, period, summary, summaryShort }) => (
-        <li class="timeline-row" data-reveal-item>
-          <p class="timeline-row__period text-mono">{period}</p>
-          <p class="timeline-row__location text-mono">
-            <span class="visually-hidden">Location: </span>
-            {location}
+  <ol class="journey" role="list" data-about-journey>
+    {EXPERIENCE.map(({ company, role, location, period, summary }, index) => (
+      <li class="journey__stop" data-stop>
+        <div class="journey__route" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <mask id={`journey-ink-${index}`}>
+                <path
+                  d={curve}
+                  pathLength="1"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="10"
+                  stroke-dasharray="1"
+                  data-ink
+                />
+              </mask>
+            </defs>
+            <path d={curve} vector-effect="non-scaling-stroke" />
+            <path
+              class="journey__ink"
+              d={curve}
+              mask={`url(#journey-ink-${index})`}
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+          <i class="journey__pin"></i>
+        </div>
+        <div class="journey__entry" data-entry>
+          <p class="journey__period">{period}</p>
+          <h3>{company}</h3>
+          <p class="journey__role">
+            {role} <span>· {location}</span>
           </p>
-          <div class="timeline-row__company">
-            <h3 class="text-h3">{company}</h3>
-            <p class="text-body text-secondary">{role}</p>
-          </div>
-          <p class="timeline-row__summary text-secondary">
-            {summaryShort ? (
-              <>
-                <span class="mobile-only">{summaryShort}</span>
-                <span class="desktop-only">{summary}</span>
-              </>
-            ) : (
-              summary
-            )}
-          </p>
-        </li>
-      ))}
-    </ol>
-    <span class="experience__end-rule" aria-hidden="true" data-end-rule></span>
-  </div>
+          <p class="journey__summary">{summary}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
 </section>
 
 <script>
   import { initAboutTimeline } from '@/scripts/animations/about-timeline';
-
-  document.querySelectorAll<HTMLElement>('[data-end-rule]').forEach(initAboutTimeline);
+  const journey = document.querySelector<HTMLElement>('[data-about-journey]');
+  if (journey) initAboutTimeline(journey);
 </script>
 
 <style>
   .experience {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    padding-block: var(--space-6) var(--space-18);
+    padding-block-end: clamp(4.5rem, 7vw, 7.5rem);
   }
-
-  .experience__end-rule {
-    display: block;
-    height: var(--border-width);
-    background-color: var(--color-border-strong);
+  .experience__title {
+    margin-block-end: var(--space-6);
+    font-size: var(--text-h1);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-display);
   }
-
-  .timeline-row {
+  .experience__title span {
+    color: var(--work-accent);
+  }
+  .journey {
+    max-width: 66rem;
+    margin-inline: auto;
+  }
+  .journey__stop {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'period location'
-      'company company'
-      'summary summary';
-    gap: var(--space-2);
-    padding-block: var(--space-6);
-    border-block-start: var(--border-strong);
+    grid-template-columns: clamp(1.5rem, 7vw, 3rem) minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: center;
   }
-
-  .timeline-row__period {
-    grid-area: period;
-    color: var(--color-accent);
+  .journey__route {
+    position: relative;
+    align-self: stretch;
+    grid-column: 1;
+    grid-row: 1;
+    color: var(--work-accent);
   }
-
-  .timeline-row__location {
-    grid-area: location;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    white-space: nowrap;
+  .journey__route svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
   }
-
-  .timeline-row__company {
-    display: flex;
-    flex-direction: column;
-    grid-area: company;
-    gap: var(--space-2);
+  .journey__route svg > path {
+    fill: none;
+    stroke: var(--color-border-strong);
+    stroke-width: 1.5;
   }
-
-  .timeline-row__summary {
-    grid-area: summary;
-    font-size: var(--text-sm);
-    line-height: var(--leading-body-sm);
+  .journey__route svg > .journey__ink {
+    stroke: currentColor;
   }
-
+  .journey__pin {
+    position: absolute;
+    width: 0.625rem;
+    height: 0.625rem;
+    left: 8%;
+    top: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 4px var(--color-bg);
+  }
+  .journey__entry {
+    grid-row: 1;
+    grid-column: 2;
+    padding-block: var(--space-7);
+  }
+  .journey__period {
+    font-size: var(--text-mono);
+    letter-spacing: var(--tracking-mono);
+    color: var(--color-text);
+  }
+  .journey__entry h3 {
+    margin-block: var(--space-2);
+    font-size: clamp(1.65rem, 3vw, 3rem);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-medium);
+  }
+  .journey__role {
+    font-weight: var(--weight-medium);
+  }
+  .journey__role span,
+  .journey__summary {
+    color: var(--color-text-secondary);
+  }
+  .journey__summary {
+    margin-block-start: var(--space-3);
+    max-width: 44ch;
+  }
   @media (min-width: 48em) {
-    .experience {
-      gap: var(--space-10);
-      padding-block: var(--space-10) var(--space-35);
+    .journey__stop {
+      grid-template-columns: 1fr minmax(7rem, 23%) 1fr;
+      min-height: clamp(12rem, 18vw, 16rem);
+      gap: var(--space-5);
     }
-
-    .timeline-row {
-      grid-template-columns:
-        clamp(7rem, 13.8vw, 11.25rem) clamp(12rem, 27.6vw, 22.5rem)
-        minmax(0, 1fr) auto;
-      grid-template-areas: 'period company summary location';
-      gap: clamp(var(--space-6), 2.78vw, var(--space-10));
-      padding-block: calc(var(--space-8) + var(--space-1));
+    .journey__route {
+      grid-column: 2;
     }
-
-    .timeline-row__company {
-      gap: 6px;
+    .journey__entry {
+      grid-column: 1;
     }
-
-    .timeline-row__summary {
-      font-size: var(--text-base);
-      line-height: var(--leading-normal);
+    .journey__stop:nth-child(even) .journey__entry {
+      grid-column: 3;
+    }
+    .journey__stop:nth-child(even) .journey__route {
+      scale: -1 1;
+    }
+    .journey__stop:nth-child(odd) .journey__entry {
+      text-align: right;
+    }
+    .journey__stop:nth-child(odd) .journey__summary {
+      margin-inline-start: auto;
     }
   }
 </style>

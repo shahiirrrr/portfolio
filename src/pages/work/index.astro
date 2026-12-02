@@ -1,8 +1,6 @@
 ---
-import Playground from '@/components/sections/work/Playground.astro';
-import WorkFilters from '@/components/sections/work/WorkFilters.astro';
 import WorkHero from '@/components/sections/work/WorkHero.astro';
-import WorkList from '@/components/sections/work/WorkList.astro';
+import WorkShelf from '@/components/sections/work/WorkShelf.astro';
 import PageLayout from '@/layouts/PageLayout.astro';
 import { getProjects } from '@/utils/projects';
 
@@ -11,13 +9,11 @@ const projects = await getProjects();
 const seo = {
   title: 'Work',
   description:
-    'Browse all work and experiments by Shahir: client builds, product work and side projects, from headless storefronts to computer vision.',
+    'Explore selected work by Shahir, including a headless storefront, a healthcare booking platform, digital business cards and a yoga pose tracking app.',
 };
 ---
 
 <PageLayout seo={seo}>
-  <WorkHero total={projects.length} />
-  <WorkFilters />
-  <WorkList projects={projects} />
-  <Playground />
+  <WorkHero />
+  <WorkShelf projects={projects} />
 </PageLayout>

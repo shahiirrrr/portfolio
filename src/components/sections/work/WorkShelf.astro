@@ -1,0 +1,274 @@
+---
+import { Image } from 'astro:assets';
+
+import ealzo from '@/assets/images/work/ealzo-editorial.webp';
+import nextbase from '@/assets/images/work/nextbase-editorial.webp';
+import tiebiss from '@/assets/images/work/tiebiss-editorial.webp';
+import yoga from '@/assets/images/work/yoga-coach-ai-editorial.webp';
+import { projectPath, type Project } from '@/utils/projects';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const covers = [
+  {
+    id: 'ealzo',
+    image: ealzo,
+    summary: 'One booking flow connects patients, doctors, and hospital staff.',
+  },
+  {
+    id: 'tiebiss',
+    image: tiebiss,
+    summary: 'A digital business card you can share with a tap or QR scan.',
+  },
+  {
+    id: 'yoga-coach-ai',
+    image: yoga,
+    summary: 'A camera tracks body position and gives feedback during a pose.',
+  },
+  {
+    id: 'nextbase',
+    image: nextbase,
+    summary: 'A headless B2B storefront built with React and BigCommerce.',
+  },
+];
+const features = covers.flatMap(({ id, image, summary }) => {
+  const project = projects.find((entry) => entry.id === id);
+  if (!project || !projectPath(project)) return [];
+  return [{ project, image, summary }];
+});
+---
+
+{features.length > 0 && (
+  <section class="shelf container" aria-labelledby="shelf-title" data-work-shelf>
+    <h2 class="shelf__heading" id="shelf-title">
+      Featured projects
+    </h2>
+    <ul class="shelf__track" role="list" data-shelf-track data-lenis-prevent-horizontal>
+      {features.map(({ project, image, summary }, index) => (
+        <li class="shelf__item" style={`--depth: ${index}`} data-shelf-item>
+          <a class="shelf__link" href={projectPath(project)}>
+            <div class="shelf__frame">
+              <Image
+                src={image}
+                alt=""
+                widths={[320, 480, 640, 960]}
+                sizes="(min-width: 90em) 480px, (min-width: 48em) 34vw, 78vw"
+                loading="eager"
+              />
+            </div>
+            <div class="shelf__caption">
+              <p>
+                {project.data.year} <span aria-hidden="true">/</span>{' '}
+                {project.data.card?.category[0]}
+              </p>
+              <h3>{project.data.title}</h3>
+              <p class="shelf__summary">{summary}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {features.length > 1 && (
+      <div class="shelf__controls" data-shelf-controls hidden>
+        <button type="button" data-shelf-prev disabled aria-label="Previous featured project">
+          Previous
+        </button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-shelf-next aria-label="Next featured project">
+          Next
+        </button>
+      </div>
+    )}
+  </section>
+)}
+
+<script>
+  import { initWorkShelf } from '@/scripts/animations/work-shelf';
+
+  const shelf = document.querySelector<HTMLElement>('[data-work-shelf]');
+  if (shelf) initWorkShelf(shelf);
+</script>
+
+<style>
+  .shelf {
+    padding-block-end: clamp(4rem, 8vw, 8rem);
+  }
+
+  .shelf__heading {
+    margin-block-end: var(--space-6);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+  }
+
+  .shelf__track {
+    display: flex;
+    gap: var(--space-3);
+    margin-inline: calc(-1 * var(--container-gutter));
+    padding-inline: var(--container-gutter);
+    padding-block: var(--space-1);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-gutter);
+    overscroll-behavior-x: contain;
+    isolation: isolate;
+  }
+
+  .shelf__item {
+    position: relative;
+    flex: 0 0 min(76vw, 26rem);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .shelf__link {
+    display: block;
+    border-radius: var(--radius-md);
+  }
+
+  .shelf__frame {
+    overflow: hidden;
+    aspect-ratio: 0.9;
+    background: var(--color-bg-raised);
+    border-radius: var(--radius-md);
+  }
+
+  .shelf__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--duration-slow) var(--ease-out);
+  }
+
+  .shelf__caption {
+    padding-block-start: var(--space-3);
+  }
+
+  .shelf__caption p {
+    color: var(--color-text-secondary);
+    font-size: var(--text-mono);
+  }
+
+  .shelf__caption p span {
+    margin-inline: var(--space-1);
+  }
+
+  .shelf__caption h3 {
+    margin-block-start: var(--space-1);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-h2);
+  }
+
+  .shelf__caption .shelf__summary {
+    max-inline-size: 34ch;
+    margin-block-start: var(--space-2);
+    font-size: var(--text-base);
+    line-height: var(--leading-body-sm);
+  }
+
+  .shelf__controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .shelf__controls button {
+    min-height: var(--tap-min);
+  }
+
+  .shelf__controls button:disabled,
+  .shelf__controls span {
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48em) {
+    .shelf__track {
+      align-items: center;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .shelf__item {
+      flex: calc(1 + var(--depth) * 0.22) 1 0%;
+      z-index: var(--depth);
+    }
+
+    .shelf__item + .shelf__item {
+      margin-inline-start: -4.4%;
+    }
+
+    .shelf__item:not(:last-child) .shelf__caption {
+      padding-inline-end: min(4.4vw, 3.75rem);
+    }
+
+    .shelf__frame {
+      aspect-ratio: 1.13;
+      border-radius: clamp(0.65rem, 1.3vw, 1.25rem);
+    }
+
+    .shelf__link {
+      transition: translate var(--duration-medium) var(--ease-out);
+    }
+
+    .shelf__item:focus-within {
+      z-index: 5;
+    }
+
+    .shelf__controls:not([hidden]) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48em) and (hover: hover) and (pointer: fine) {
+    .shelf__summary {
+      opacity: 0;
+    }
+
+    .shelf__link:is(:hover, :focus-visible) .shelf__summary {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .shelf__summary {
+        translate: 0 var(--space-2);
+        transition:
+          opacity var(--duration-base) ease-out,
+          translate var(--duration-base) var(--ease-out);
+      }
+
+      .shelf__link:is(:hover, :focus-visible) .shelf__summary {
+        translate: 0;
+      }
+    }
+
+    .shelf__item:hover {
+      z-index: 4;
+    }
+
+    .shelf__item:hover .shelf__link {
+      translate: 0 calc(-1 * var(--space-2));
+    }
+
+    .shelf__item:hover .shelf__frame img {
+      scale: 1.045;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shelf__item:hover .shelf__link {
+      translate: none;
+    }
+
+    .shelf__item:hover .shelf__frame img {
+      scale: 1;
+    }
+  }
+</style>

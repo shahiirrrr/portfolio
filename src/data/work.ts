@@ -4,7 +4,7 @@ import portfolioV1 from '@/assets/images/work/portfolio-v1.png';
 
 /** Work-page copy from the Figma frame "Final / Work". */
 export const WORK_INTRO =
-  'Client builds, product work and side projects from the last two years — from headless storefronts to computer vision.';
+  'A selection of projects I’ve built, from a headless storefront to an app that tracks yoga poses in real time.';
 
 /**
  * Filter chips. A project matches a chip when one of its `stack` entries

@@ -3,10 +3,26 @@
  * Work filters (Figma: Work / 02 Filters): single-select tag chips and the
  * LIST / GRID view toggle (desktop only). Behaviour lives in work-filter.ts.
  */
+import { padIndex } from '@/utils/helpers';
 import Chip from '@/components/common/Chip.astro';
 import { WORK_FILTERS, tagSlug } from '@/data/work';
+
+interface Props {
+  total: number;
+}
+const { total } = Astro.props;
 ---
 
+<div class="work-index container" id="project-index">
+  <div class="work-index__head">
+    <h2 class="text-h2" id="work-projects-heading">
+      Project index
+    </h2>
+    <span class="text-mono text-secondary" aria-live="polite" data-work-count>
+      ( {padIndex(total)} PROJECTS )
+    </span>
+  </div>
+</div>
 <div class="work-filters container">
   <div
     class="work-filters__chips"
@@ -40,6 +56,15 @@ import { WORK_FILTERS, tagSlug } from '@/data/work';
 </script>
 
 <style>
+  .work-index__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-block-start: var(--border-strong);
+    padding-block: var(--space-8);
+  }
+
   .work-filters {
     display: flex;
     align-items: center;

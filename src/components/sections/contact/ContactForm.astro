@@ -7,27 +7,20 @@
  * inline, sends with fetch and swaps the card to a thank-you message. While
  * the endpoint is empty it opens the visitor's mail client instead.
  */
-import Button from '@/components/common/Button.astro';
-import Chip from '@/components/common/Chip.astro';
 import { SITE } from '@/config/site';
-import {
-  CONTACT_ENGAGEMENTS,
-  CONTACT_FORM,
-  CONTACT_FORM_STATUS,
-  CONTACT_NEEDS,
-} from '@/data/contact';
+import { CONTACT_FORM, CONTACT_FORM_STATUS } from '@/data/contact';
+import ServicePicker from './ServicePicker.astro';
 
 const endpoint = SITE.contactEndpoint;
-const [noteTop, noteBottom] = CONTACT_FORM.note;
 ---
 
 <div class="contact-card" data-contact-card>
   <div class="contact-card__body" data-contact-body>
-    <h2 class="text-h3">{CONTACT_FORM.title}</h2>
-
     <form
       class="contact-form"
-      action={endpoint || undefined}
+      aria-label="Contact form"
+      action={endpoint || `mailto:${SITE.email}`}
+      enctype={endpoint ? undefined : 'text/plain'}
       method="post"
       data-contact-form
       data-endpoint={endpoint}
@@ -36,7 +29,7 @@ const [noteTop, noteBottom] = CONTACT_FORM.note;
       <div class="contact-form__row">
         <div class="contact-form__field">
           <label class="text-label text-secondary" for="contact-name">
-            {CONTACT_FORM.nameLabel}
+            {CONTACT_FORM.nameLabel} <small>(required)</small>
           </label>
           <input
             class="contact-form__input"
@@ -52,7 +45,7 @@ const [noteTop, noteBottom] = CONTACT_FORM.note;
         </div>
         <div class="contact-form__field">
           <label class="text-label text-secondary" for="contact-email">
-            {CONTACT_FORM.emailLabel}
+            {CONTACT_FORM.emailLabel} <small>(required)</small>
           </label>
           <input
             class="contact-form__input"
@@ -69,34 +62,17 @@ const [noteTop, noteBottom] = CONTACT_FORM.note;
         </div>
       </div>
 
-      <fieldset class="contact-form__group">
-        <legend class="text-label text-secondary">{CONTACT_FORM.needsLabel}</legend>
-        <div class="contact-form__chips">
-          {CONTACT_NEEDS.map((label) => (
-            <Chip as="checkbox" name="need" label={label} />
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset class="contact-form__group">
-        <legend class="text-label text-secondary">{CONTACT_FORM.engagementLabel}</legend>
-        <div class="contact-form__chips">
-          {CONTACT_ENGAGEMENTS.map((label) => (
-            <Chip as="radio" name="engagement" label={label} />
-          ))}
-        </div>
-      </fieldset>
+      <ServicePicker />
 
       <div class="contact-form__field">
         <label class="text-label text-secondary" for="contact-message">
-          {CONTACT_FORM.messageLabel}
+          Project description
         </label>
         <textarea
           class="contact-form__input contact-form__textarea"
           id="contact-message"
           name="message"
-          rows="5"
-          placeholder={CONTACT_FORM.messagePlaceholder}
+          rows="3"
         ></textarea>
       </div>
 
@@ -106,14 +82,9 @@ const [noteTop, noteBottom] = CONTACT_FORM.note;
         <input id="contact-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
       </div>
 
-      <div class="contact-form__submit-row">
-        <p class="text-body-sm text-secondary">
-          {noteTop}
-          <br />
-          {noteBottom}
-        </p>
-        <Button label={CONTACT_FORM.submit} variant="accent" type="submit" />
-      </div>
+      <button class="submit" type="submit">
+        {endpoint ? CONTACT_FORM.submit : 'Open email draft'}
+      </button>
 
       <p
         class="contact-form__status text-body-sm"
@@ -214,13 +185,11 @@ const [noteTop, noteBottom] = CONTACT_FORM.note;
     };
 
     const openMailClient = (data: FormData): void => {
-      const list = (key: string): string => data.getAll(key).map(String).join(', ') || '—';
       const name = String(data.get('name') ?? '').trim();
       const lines = [
         `Name: ${name}`,
         `Email: ${String(data.get('email') ?? '').trim()}`,
-        `What do you need?: ${list('need')}`,
-        `Engagement: ${list('engagement')}`,
+        `Service: ${data.get('need') || 'Unspecified'}`,
         '',
         String(data.get('message') ?? '').trim(),
       ];
@@ -275,183 +244,98 @@ const [noteTop, noteBottom] = CONTACT_FORM.note;
 
 <style>
   .contact-card {
-    display: flex;
-    flex-direction: column;
     min-width: 0;
-    padding: var(--space-6);
-    background-color: var(--color-bg-raised);
-    border-radius: var(--radius-card);
   }
-
-  .contact-card__body,
   .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+    display: grid;
+    gap: 1.45rem;
   }
-
-  .contact-card [hidden] {
-    display: none;
-  }
-
-  .contact-card__thanks {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .contact-card__thanks h2:focus {
-    outline: none;
-  }
-
-  .contact-form {
-    container-type: inline-size;
-  }
-
   .contact-form__row {
     display: grid;
-    gap: var(--space-4);
+    gap: 1.45rem 1.1rem;
   }
-
-  @container (min-width: 30rem) {
+  @media (min-width: 32em) {
     .contact-form__row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-
   .contact-form__field {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: grid;
+    align-content: start;
     min-width: 0;
+    gap: 0.35rem;
   }
-
+  .contact-form__field label {
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    font-weight: 500;
+  }
+  small {
+    font-size: inherit;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
   .contact-form__input {
     width: 100%;
-    min-height: 58px;
-    padding-inline: var(--space-5);
-    font-size: var(--text-base);
-    line-height: var(--leading-normal);
+    min-height: var(--tap-min);
+    border: 0;
+    border-bottom: 1px solid #777;
+    border-radius: 0;
+    background: transparent;
     color: var(--color-text);
-    background-color: var(--color-bg);
-    border: var(--border-strong);
-    border-radius: var(--space-4);
-    transition: border-color var(--duration-fast) ease-out;
+    font: inherit;
+    padding: 0.4rem 0.1rem;
   }
-
   .contact-form__input::placeholder {
-    color: var(--color-text-muted);
-    opacity: 1;
+    color: var(--color-text-secondary);
   }
-
-  /* Input Field / State=Focus: 1.5px brand border. */
-  .contact-form__input:focus {
-    outline: none;
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 0.5px var(--color-accent);
+  .contact-form__input:focus-visible {
+    outline: 0;
+    border-color: var(--color-text);
+    box-shadow: 0 1px var(--color-text);
   }
-
   .contact-form__input[aria-invalid='true'] {
     border-color: var(--color-error);
   }
-
   .contact-form__textarea {
-    display: block;
-    height: 168px;
-    padding-block: 18px;
     resize: vertical;
+    min-height: 4rem;
   }
-
   .contact-form__error {
-    font-size: var(--text-sm);
-    line-height: var(--leading-body-sm);
     color: var(--color-error);
+    font-size: var(--text-sm);
   }
-
-  .contact-form__group {
-    min-width: 0;
-    padding: 0;
-    border: 0;
+  .submit {
+    justify-self: start;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-radius: var(--radius-full);
+    min-height: var(--tap-min);
+    padding: 0.6rem 1.65rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
   }
-
-  .contact-form__group legend {
-    padding: 0;
-    margin-block-end: var(--space-3);
+  .submit:is(:hover, :focus-visible) {
+    background: var(--work-accent);
   }
-
-  .contact-form__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+  .submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
   }
-
   .contact-form__trap {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-    white-space: nowrap;
   }
-
-  .contact-form__submit-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-  }
-
   .contact-form__status:empty {
     display: none;
   }
-
-  .contact-form__status a {
-    color: var(--color-text);
+  .contact-form__status :global(a) {
     text-decoration: underline;
   }
-
-  /* Loading state of the shared Button: a spinner replaces the arrow. */
-  .contact-form :global(.btn[data-state='loading'] .btn__icon) {
-    position: relative;
-  }
-
-  .contact-form :global(.btn[data-state='loading'] .btn__icon img) {
-    opacity: 0;
-  }
-
-  .contact-form :global(.btn[data-state='loading'] .btn__icon::after) {
-    content: '';
-    position: absolute;
-    inset: 12px;
-    border: 2px solid var(--color-text);
-    border-inline-end-color: transparent;
-    border-radius: var(--radius-full);
-    animation: contact-spin 0.8s linear infinite;
-  }
-
-  @keyframes contact-spin {
-    to {
-      rotate: 1turn;
-    }
-  }
-
-  @media (min-width: 48em) {
-    .contact-card {
-      padding: var(--space-10);
-      border-radius: calc(2 * var(--radius-md)); /* 40 */
-    }
-
-    .contact-card__body,
-    .contact-form {
-      gap: var(--space-7);
-    }
-
-    .contact-form__submit-row {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-    }
+  .contact-card__thanks p {
+    margin-top: 0.8rem;
   }
 </style>
