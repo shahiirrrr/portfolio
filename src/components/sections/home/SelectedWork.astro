@@ -1,6 +1,5 @@
 ---
 import CardStage from '@/components/ui/CardStage.astro';
-import LoopLine from '@/components/ui/LoopLine.astro';
 import ProjectCard from '@/components/ui/ProjectCard.astro';
 import { getFeaturedProjects } from '@/utils/projects';
 
@@ -10,7 +9,6 @@ const projects = await getFeaturedProjects();
 <section class="work" aria-labelledby="work-heading" data-rail>
   <div class="container">
     <header class="work__header" data-card-fade>
-      <LoopLine class="work__loop" />
       <h2 class="text-h1" id="work-heading" data-reveal>
         Work that ships,
         <br /> stories that stick<span>.</span>
@@ -57,20 +55,11 @@ const projects = await getFeaturedProjects();
 
 <style>
   .work {
-    overflow: clip;
     background: var(--color-bg-white);
     color: var(--color-text-inverse);
     padding-block: clamp(3.5rem, 7vw, 7rem);
   }
-  /* Loops through the open space beside "View all work". */
-  .work__header > .work__loop {
-    position: absolute;
-    right: 0;
-    bottom: -1.25rem;
-    width: 6.5rem;
-  }
   .work__header {
-    position: relative;
     display: flex;
     align-items: end;
     justify-content: space-between;
@@ -120,18 +109,9 @@ const projects = await getFeaturedProjects();
     outline-color: currentColor;
   }
 
-  .work__header > :not(.work__loop) {
-    position: relative;
-  }
-
   @media (min-width: 48em) {
     .gallery {
       grid-auto-columns: 47%;
-    }
-    .work__header > .work__loop {
-      right: clamp(11rem, 16vw, 15rem);
-      bottom: -1rem;
-      width: clamp(12rem, 22vw, 20rem);
     }
   }
   @media (min-width: 64em) {

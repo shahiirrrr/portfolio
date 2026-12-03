@@ -63,7 +63,7 @@ src/
 ├── components/
 │   ├── common/          Seo, Button, Chip, Stat
 │   ├── layout/          Header (fixed), MobileMenu (<dialog>), Footer
-│   ├── ui/              FolderPanel, ExperienceCard, ProjectCard, …
+│   ├── ui/              FolderPanel, ProjectCard, …
 │   └── sections/        home/, work/, about/, case-study/, contact/, not-found/
 └── pages/               index, work/ (index + [slug]), about/, contact/, 404, robots.txt.ts
 public/                  favicon.svg, images/og-default.png
@@ -198,10 +198,9 @@ Motion is specified per section in the Figma "Dev Notes" frames — implement wh
 
 - **Smaller owner-requested effects** (Figma intentionally not updated):
   - Home capability folders (`ui/FolderPanel.astro`, CSS only): on hover, or a tap or keyboard press on the arrow button, the flap tips forward and the `tools` logos from `data/home.ts` rise out of it.
-  - Home experience cards (`ui/ExperienceCard.astro`, CSS only): on hover a glossy diagonal sheen sweeps across the card once, and the artwork zooms slightly.
   - CTA email (`sections/home/ContactCta.astro`, CSS only): on hover or focus, the letters roll up and are replaced by a `text-shadow` copy, while the underline wipes out and back in.
   - CTA "headline runner" (`sections/home/HeadlineRunner.astro` + `home-cta-runner.ts`, level from `home-cta-runner-level.ts`; canvas 2D above the headline, pointer-events none): a pixel figure auto-runs along the letter tops of the CTA headline and then the email address (glyphs scanned from an offscreen canvas). Space / ↑ / tap jumps (hold for higher); gaps between words drop him out, a line end carriage-returns to the next (after the headline, a drop onto the email), and from the email he leaps (desktop) or drops (mobile) onto the "Start a project" button, the finish, which gets a pixel selection box. Eight optional pickups; the best time is kept in `localStorage`; a finished run offers a mailto with the time in the subject. Only renders on screen; no game with reduced motion or without JS.
-  - Orange loop line (`ui/LoopLine.astro`, drawn in by `data-draw`): a single `--work-accent` sweep with one loop, used only on light sections — beside "View all work" in Home "Selected work" and in the case study "Next project" panel. Keep it to these spots so it stays special.
+  - Orange loop line (`ui/LoopLine.astro`, drawn in by `data-draw`): a single `--work-accent` sweep with one loop, used only in the case study "Next project" panel (owner removed it from Home). Keep it rare so it stays special.
   - About "My everyday tools" (`sections/about/Stack.astro` + `about-stack.ts`): selecting a tool (or hovering it with a mouse) draws curved lines to the other tools in its `STACK` group (desktop only), dims the rest, and shows the group and the tool's `use` line in a caption (all sizes; hidden without JS). With motion allowed, the tools burst out from the heading when the section scrolls into view, then drift gently while it is on screen. Lines follow dragged tools. Reduced motion: lines and caption, no entrance or drift.
   - Footer wordmark (`footer-wordmark.ts` + `layout/FooterMascot.astro`): a line-drawn figure throws a rope onto the S, shoulders it and hauls the letters in, hops along their tops to the R (each letter turns white as he lands), hops back to the I (which dims as he lands) and sits on it. The figure is posed by tweening joint angles written as SVG `rotate()` attributes. Reduced motion shows him already seated; without JS there is no figure.
 - Always `gsap.matchMedia()`: everything inside `MOTION_OK`; reduced motion = static or a plain fade; return cleanup (`mm.revert()`).

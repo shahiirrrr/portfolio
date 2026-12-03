@@ -1,5 +1,4 @@
 ---
-import AboutIntro from '@/components/sections/home/AboutIntro.astro';
 import Capabilities from '@/components/sections/home/Capabilities.astro';
 import Hero from '@/components/sections/home/Hero.astro';
 import LogoMarquee from '@/components/sections/home/LogoMarquee.astro';
@@ -12,7 +11,6 @@ import { personSchema, websiteSchema } from '@/utils/seo';
 <PageLayout headerTheme="light" hero="overlay" jsonLd={[websiteSchema(), personSchema()]}>
   <Hero />
   <LogoMarquee />
-  <AboutIntro />
   <SelectedWork />
   <ProcessShowcase />
   <Capabilities />

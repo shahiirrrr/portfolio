@@ -52,24 +52,14 @@ export interface LayoutProps {
 export interface ExperienceItem {
   /** Full company name, e.g. "Noviindus Technologies". */
   company: string;
-  /** Short name used on small cards, e.g. "Noviindus". */
-  shortName: string;
   role: string;
   location: string;
   /** Long period label for the About timeline, e.g. "DEC 2025 — NOW". */
   period: string;
-  /** Compact period label for the Home cards, e.g. "2024 — 2025". */
-  periodShort: string;
   /** One or two sentences for the About timeline. */
   summary: string;
   /** Shorter wording used by the mobile timeline, when the design has one. */
   summaryShort?: string;
-  /** Card artwork for the Home experience cards. Omit to leave the entry off Home. */
-  image?: ImageMetadata;
-  /** Company website; the Home card links to it in a new tab. */
-  url?: string;
-  /** Set to 'light' when the card artwork is light, so the arrow button turns dark. */
-  cardTheme?: 'light';
 }
 
 /** A numbered folder panel (Home capabilities, About principles). */
