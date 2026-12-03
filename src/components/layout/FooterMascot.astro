@@ -79,15 +79,37 @@
   <path data-band-front pathLength="1" stroke-dasharray="1 1"></path>
 </svg>
 
+<svg
+  class="footer-mascot__impact"
+  data-impact
+  viewBox="0 0 80 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M4 19l12 2 M13 5l9 9 M67 5l-9 9 M76 19l-12 2"></path>
+</svg>
+
 <style>
+  .footer-mascot__impact {
+    position: absolute;
+    width: 0.42em;
+    height: auto;
+    fill: none;
+    stroke: var(--work-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
   /* Sized in em of the wordmark, so the figure scales with it. */
   .footer-mascot {
     position: absolute;
     inset: 0 auto auto 0;
     z-index: var(--z-raised);
     display: block;
-    inline-size: 0.25em;
-    block-size: 0.5em;
+    inline-size: 0.19em;
+    block-size: 0.38em;
     color: var(--color-text);
     visibility: hidden;
     pointer-events: none;

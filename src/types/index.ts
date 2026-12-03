@@ -72,15 +72,6 @@ export interface ExperienceItem {
   cardTheme?: 'light';
 }
 
-/** A step of the Home "process" dial. */
-export interface ProcessStep {
-  title: string;
-  /** Desktop copy. */
-  body: string;
-  /** Shorter copy used on mobile, when the design provides one. */
-  bodyShort?: string;
-}
-
 /** A numbered folder panel (Home capabilities, About principles). */
 export interface PanelItem {
   title: string;
@@ -93,8 +84,7 @@ export interface StatItem {
   /** Display value, e.g. "2+", "03", "B2B". Numeric values count up on scroll. */
   value: string;
   label: string;
-  /** Shorter label used on mobile, when the design provides one. */
-  labelShort?: string;
+  description?: string;
 }
 
 export interface TechItem {

@@ -7,7 +7,7 @@ thumbnail: ../../assets/images/projects/tiebiss-dashboard.jpg
 card:
   order: 3
   category: [Digital cards, NFC]
-  image: ../../assets/images/projects/tiebiss-landing.jpg
+  image: ../../assets/images/work/tiebiss-editorial.webp
   description: An NFC and QR digital business card platform — landing page, card dashboard and shareable profiles.
 caseStudy:
   index: 3

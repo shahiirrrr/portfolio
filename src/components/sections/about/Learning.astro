@@ -1,99 +1,277 @@
 ---
-/**
- * "Always learning" cards (Figma: 05 Off the clock). Cards rise in with an
- * 80ms stagger (shared data-reveal-group); images zoom to 1.04 on hover.
- */
 import { Image } from 'astro:assets';
-
-import { LEARNING, LEARNING_INTRO } from '@/data/about';
+import { LEARNING } from '@/data/about';
 ---
 
-<section class="learning container" aria-labelledby="learning-heading">
-  <div class="learning__heading">
-    <h2 class="text-h1" id="learning-heading">
-      Always learning
+<section class="education" id="education" aria-labelledby="learning-heading">
+  <header class="sheet__intro">
+    <svg
+      class="sheet__thread"
+      viewBox="0 0 360 300"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M32 -24C98 25 215 119 229 214C245 324 113 145 147 111C184 75 334 201 393 310"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+    <h2 id="learning-heading">
+      Education
+      <br />& training<span>.</span>
     </h2>
-    <p class="text-body text-secondary">{LEARNING_INTRO}</p>
-  </div>
-
-  <ul class="learning__cards" role="list" data-reveal-group>
-    {LEARNING.map(({ title, meta, image }) => (
-      <li class="learning-card" data-reveal-item>
-        <div class="learning-card__media">
-          <Image
-            src={image}
-            alt=""
-            widths={[350, 420, 640, 840, 1280]}
-            sizes="(min-width: 90em) 419px, (min-width: 48em) 30vw, calc(100vw - 2.5rem)"
-          />
-        </div>
-        <h3 class="text-h4">{title}</h3>
-        <p class="text-body-sm text-secondary">{meta}</p>
+    <p>
+      My foundation in computer science, followed by hands-on training in web development and cloud
+      security.
+    </p>
+  </header>
+  <ul
+    class="courses"
+    role="list"
+    aria-label="Qualifications"
+    data-education-rail
+    data-lenis-prevent-horizontal
+  >
+    {LEARNING.map(({ kind, title, institution, period, image }) => (
+      <li class="course" data-education-card>
+        <article>
+          <div class="course__image">
+            <Image
+              src={image}
+              alt=""
+              widths={[320, 480, 720, 1024, 1536]}
+              sizes="(min-width: 64em) 31vw, (min-width: 48em) 32rem, 80vw"
+            />
+          </div>
+          <div class="course__meta">
+            <span>{kind}</span>
+            <p>{period}</p>
+          </div>
+          <div class="course__caption">
+            <h3>{title}</h3>
+            <p>{institution}</p>
+          </div>
+        </article>
       </li>
     ))}
   </ul>
+  <div class="pager" data-education-pager hidden>
+    <span role="status" data-education-position>
+      1 / {LEARNING.length}
+    </span>
+    <div>
+      <button type="button" data-education-prev aria-label="Previous qualification" disabled>
+        Previous
+      </button>
+      <button type="button" data-education-next aria-label="Next qualification">
+        Next
+      </button>
+    </div>
+  </div>
 </section>
 
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-education-rail]');
+  const pager = document.querySelector<HTMLElement>('[data-education-pager]');
+  if (rail && pager) {
+    const cards = Array.from(rail.querySelectorAll<HTMLElement>('[data-education-card]'));
+    const prev = pager.querySelector<HTMLButtonElement>('[data-education-prev]')!;
+    const next = pager.querySelector<HTMLButtonElement>('[data-education-next]')!;
+    const status = pager.querySelector<HTMLElement>('[data-education-position]')!;
+    const target = (card: HTMLElement) =>
+      Math.min(card.offsetLeft - cards[0]!.offsetLeft, rail.scrollWidth - rail.clientWidth);
+    let current = 0;
+    const sync = () => {
+      pager.hidden = rail.scrollWidth <= rail.clientWidth + 1;
+      if (pager.hidden) return;
+      current = cards.reduce(
+        (best, card, i) =>
+          Math.abs(target(card) - rail.scrollLeft) <
+          Math.abs(target(cards[best]!) - rail.scrollLeft)
+            ? i
+            : best,
+        0,
+      );
+      prev.disabled = current === 0;
+      next.disabled = current === cards.length - 1;
+      const label = `${current + 1} / ${cards.length}`;
+      if (status.textContent !== label) status.textContent = label;
+    };
+    const move = (step: number) => {
+      const card = cards[current + step];
+      if (card)
+        rail.scrollTo({
+          left: target(card),
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    rail.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(rail);
+    sync();
+  }
+</script>
+
 <style>
-  .learning {
+  .education {
+    --inset: var(--container-gutter);
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
-    padding-block-end: var(--space-20);
+    justify-content: center;
+    min-height: 100svh;
+    padding-bottom: clamp(2rem, 5vw, 5rem);
+    background: #fafaf9;
+    color: #171717;
   }
-
-  .learning__cards {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .learning-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .learning-card__media {
-    height: 240px;
+  .sheet__intro {
+    position: relative;
+    isolation: isolate;
     overflow: hidden;
-    border-radius: 24px; /* mobile frame: 24 */
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(2rem, 6vw, 6rem) var(--inset) clamp(2rem, 4vw, 4rem);
   }
-
-  .learning-card__media img {
+  .sheet__intro h2 {
+    font-size: clamp(3.1rem, 6.6vw, 6.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.068em;
+    font-weight: var(--weight-medium);
+  }
+  .sheet__intro h2 span,
+  .sheet__thread {
+    color: var(--work-accent);
+  }
+  .sheet__intro p {
+    max-width: 29ch;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: #424242;
+  }
+  .sheet__thread {
+    position: absolute;
+    inset: 0 -8% auto auto;
+    width: 42%;
+    height: 100%;
+    z-index: -1;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    pointer-events: none;
+  }
+  .courses {
+    position: relative;
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--inset);
+    padding: 0 var(--inset);
+  }
+  .course {
+    flex: 0 0 min(83%, 32rem);
+    min-width: 0;
+    scroll-snap-align: start;
+    --card-inset: clamp(0.85rem, 1.5vw, 1.6rem);
+    background: #cbd9ff;
+    color: #111c39;
+  }
+  .course:nth-child(2) {
+    background: #ffbf93;
+    color: #351b0b;
+  }
+  .course:nth-child(3) {
+    background: #e3d2fa;
+    color: #261136;
+  }
+  .course article {
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  .course__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: var(--card-inset) var(--card-inset) 0;
+    font: var(--text-mono)/1.4 var(--font-mono);
+  }
+  .course__caption {
+    padding: 0.65rem var(--card-inset) var(--card-inset);
+  }
+  .course__caption h3 {
+    font-size: clamp(1.55rem, 2.25vw, 2.25rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.07;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+  .course__caption p {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .course__image {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .course__image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale var(--duration-slow) var(--ease-out);
   }
-
-  @media (hover: hover) {
-    .learning-card:hover .learning-card__media img {
-      scale: 1.04;
-    }
+  .pager:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--inset) 0;
+    font-size: var(--text-sm);
   }
-
+  .pager div {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .pager button {
+    min-height: var(--tap-min);
+    padding-inline: 0.5rem;
+  }
+  .pager button:disabled {
+    color: #777;
+  }
+  .pager button:focus-visible {
+    outline-color: currentColor;
+  }
   @media (min-width: 48em) {
-    .learning {
-      gap: var(--space-10);
-      padding-block-end: var(--space-35);
+    .sheet__intro {
+      grid-template-columns: 0.85fr 1.35fr;
+      align-items: end;
     }
-
-    .learning__heading {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-2) var(--space-6);
+    .sheet__intro p {
+      grid-area: 1 / 1;
     }
-
-    .learning__cards {
+    .sheet__intro h2 {
+      grid-area: 1 / 2;
+    }
+    .sheet__thread {
+      width: 29%;
+      right: -4%;
+    }
+  }
+  @media (min-width: 64em) {
+    .courses {
+      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-6);
     }
-
-    .learning-card__media {
-      height: 360px;
-      border-radius: var(--radius-card);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .course img {
+      transition: scale var(--duration-slow) var(--ease-out);
+    }
+    .course:hover img {
+      scale: 1.045;
     }
   }
 </style>

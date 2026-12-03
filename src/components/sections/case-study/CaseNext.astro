@@ -52,10 +52,10 @@ const { href, title, stack, image } = Astro.props;
     max-width: 1400px;
     margin-inline: auto;
     padding: var(--space-8) var(--space-6);
+    gap: var(--space-8);
     overflow: hidden;
     color: var(--color-text-inverse);
     background-color: var(--color-bg-cream);
-    border-radius: var(--radius-panel);
   }
 
   .cs-next__text {
@@ -70,11 +70,13 @@ const { href, title, stack, image } = Astro.props;
   }
 
   .cs-next__arrow {
+    color: #a73911;
     display: inline-block;
     transition: translate var(--duration-base) var(--ease-out);
   }
 
   .cs-next__title {
+    overflow-wrap: anywhere;
     font-size: var(--cs-next-title-size);
     font-weight: var(--weight-bold);
     line-height: 0.9;
@@ -88,7 +90,6 @@ const { href, title, stack, image } = Astro.props;
   .cs-next__image {
     height: 220px;
     overflow: hidden;
-    border-radius: var(--radius-md);
   }
 
   .cs-next__image img {
@@ -135,7 +136,6 @@ const { href, title, stack, image } = Astro.props;
       width: min(520px, 40%);
       height: auto;
       aspect-ratio: 520 / 340;
-      border-radius: var(--radius-card);
     }
   }
 </style>

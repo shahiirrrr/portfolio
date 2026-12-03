@@ -6,7 +6,7 @@
  * his back, shoulders the rope and leans into it, trudging left step by step
  * while the chain of letters lurches in behind him. He drops the rope, hops
  * along the letter tops to the R (each letter lights up white as he lands),
- * turns, hops back to the I — which dims as he lands — and sits on its edge,
+ * turns, hops back to the I — which turns orange as he lands — and sits on its edge,
  * legs swinging and looking about while the footer is on screen.
  *
  * The figure is posed by tweening joint angles and writing SVG
@@ -77,7 +77,7 @@ const UPPER_ARM = ELBOW_Y - SHOULDER_Y;
 const FOREARM = 13;
 const THIGH = KNEE_Y - HIP.y;
 const SHIN = 22;
-const FOOT_Y = 117;
+const FOOT_LENGTH = 7;
 const STROKE = 5;
 const GRID_H = 120;
 
@@ -100,14 +100,17 @@ const clamp01 = (n: number): number => Math.min(1, Math.max(0, n));
 
 /** Lowest foot point (grid units) for a pose, to keep feet on the surface. */
 function footY(p: Pose): number {
-  const leg = (thigh: number, shin: number): number =>
-    HIP.y + THIGH * Math.cos(rad(thigh)) + SHIN * Math.cos(rad(thigh + shin));
+  const leg = (thigh: number, shin: number): number => {
+    const angle = rad(thigh + shin);
+    const ankle = HIP.y + THIGH * Math.cos(rad(thigh)) + SHIN * Math.cos(angle);
+    return ankle + Math.max(0, FOOT_LENGTH * Math.sin(angle)) + STROKE / 2;
+  };
   return Math.max(leg(p.thighF, p.shinF), leg(p.thighB, p.shinB));
 }
 
 interface Layout {
   /** Ink box of each letter, in px from the wordmark's left edge (untransformed). */
-  ink: { left: number; right: number; center: number }[];
+  ink: { left: number; right: number; center: number; landingX: number }[];
   baseline: number;
   capTop: number;
   capH: number;
@@ -137,11 +140,17 @@ function measure(
   };
   const capH = metrics('H').ascent;
   const baseline = probe.offsetTop;
+  // The I and the uprights of H share a stem width in the wordmark typeface.
+  const stem = metrics('I');
+  const stemWidth = stem.left + stem.right;
   const ink = letters.map((el) => {
-    const m = metrics(el.textContent ?? '');
+    const glyph = el.textContent ?? '';
+    const m = metrics(glyph);
     const left = el.offsetLeft - m.left;
     const right = el.offsetLeft + m.right;
-    return { left, right, center: (left + right) / 2 };
+    const center = (left + right) / 2;
+    const landingX = glyph === 'H' ? left + stemWidth / 2 : center;
+    return { left, right, center, landingX };
   });
   const h = mascot.offsetHeight;
   return { ink, baseline, capTop: baseline - capH, capH, w: mascot.offsetWidth, h, u: h / GRID_H };
@@ -160,6 +169,7 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
   const probe = stage.querySelector<HTMLElement>('[data-baseline]');
   const mascot = stage.querySelector<HTMLElement>('[data-mascot]');
   const svg = mascot?.querySelector<SVGSVGElement>('svg');
+  const impact = stage.querySelector<SVGSVGElement>('[data-impact]');
   const rope = stage.querySelector<SVGSVGElement>('[data-rope]');
   const ropeBack = stage.querySelector<SVGSVGElement>('[data-rope-back]');
   const line = rope?.querySelector<SVGPathElement>('[data-rope-line]');
@@ -183,10 +193,10 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
    * `wraps`: turns drawn round the S (0–2). `sag`: dip as a share of length.
    */
   const rig = { on: false, t: 0, lift: 1, wraps: 1, sag: 0.12, shoulder: false };
-  // Letters he lands on light up; the I goes back to the dim wordmark colour as he settles on it.
   const lit = getComputedStyle(stage).getPropertyValue('--color-text').trim() || 'currentColor';
-  const dim = getComputedStyle(stage).color;
+  const accent = getComputedStyle(stage).getPropertyValue('--work-accent').trim();
   let layout = measure(stage, letters, probe, mascot);
+  let support: HTMLElement | undefined;
 
   /** A point on the figure (grid units) in wordmark px, honouring the flip. */
   const toStage = (gx: number, gy: number, lift: number): { x: number; y: number } => {
@@ -239,7 +249,8 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
       );
     }
     const { u, capH, capTop, baseline } = layout;
-    const lift = current.ground * (FOOT_Y - footY(current)) * u;
+    const rebound = support && current.ground ? Number(gsap.getProperty(support, 'y')) : 0;
+    const lift = current.ground * ((GRID_H - footY(current)) * u + rebound);
     svg.style.translate = `0 ${lift.toFixed(2)}px`;
     if (!rig.on) return;
 
@@ -294,14 +305,15 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
     (l.ink[seatIndex]?.right ?? 0) - (THIGH - 4) * l.u - HIP.x * l.u;
   const seatY = (l: Layout): number => l.capTop - (HIP.y + STROKE / 2) * l.u;
 
-  /** The end state: letters lit, the I dim, him sitting on its edge facing the R. */
+  /** The end state: letters lit, the I orange, him sitting on its edge facing the R. */
   const sit = (): void => {
+    support = undefined;
     layout = measure(stage, letters, probe, mascot);
     Object.assign(current, SIT);
     rig.on = false;
     gsap.set(ropes, { autoAlpha: 0 });
     gsap.set(letters, { color: lit });
-    gsap.set(seat, { color: dim });
+    gsap.set(seat, { color: accent });
     gsap.set(svg, { scaleX: 1 });
     gsap.set(mascot, { x: seatX(layout), y: seatY(layout), autoAlpha: 1 });
     render();
@@ -445,42 +457,86 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
         .to(current, { ...STAND, duration: 0.35, ease: 'power2.inOut' }, '+=0.35');
 
       // Hop along the letter tops to the R, lighting each one, then turn and
-      // hop back to the I, which dims as he lands on it.
+      // hop back to the I, which turns orange as he lands on it.
       const route = [...letters.keys()];
       if (seatIndex < letters.length - 1) route.push(seatIndex);
-      const air = 0.5;
       let fromY = groundY;
       let prev = -1;
       route.forEach((index, k) => {
         const letter = letters[index];
-        const revisit = route.slice(0, k).includes(index);
-        const toX = (ink[index]?.center ?? 0) - w / 2;
-        const peak = Math.min(fromY, topY) - h * 0.35;
+        const lastLanding = k === route.length - 1 && index === seatIndex;
+        const toX = (ink[index]?.landingX ?? 0) - w / 2;
+        const air = lastLanding ? 0.66 : 0.44;
+        const peak = Math.min(fromY, topY) - h * (lastLanding ? 0.52 : 0.23);
         const at = `hop${k}`;
-        if (index < prev) tl?.to(svg, { scaleX: -1, duration: 0.2, ease: 'power2.inOut' });
-        tl?.to(current, { ...CROUCH, duration: 0.18, ease: 'power2.out' })
-          .addLabel(at)
-          .to(current, { ...TAKEOFF, duration: 0.1, ease: 'power2.out' }, at)
-          .to(current, { ...AIR, duration: 0.18, ease: 'power1.inOut' }, `${at}+=0.1`)
-          .to(current, { ...REACH, duration: 0.14, ease: 'power1.in' }, `${at}+=${air - 0.16}`)
-          .to(mascot, { x: toX, duration: air, ease: 'power1.inOut' }, at)
+        const prepare = k > 0 ? `land${k - 1}+=0.14` : undefined;
+        const windup = lastLanding ? 0.28 : 0.12;
+        if (index < prev)
+          tl?.to(svg, { scaleX: -1, duration: windup, ease: 'power2.inOut' }, prepare);
+        tl?.to(current, { ...CROUCH, duration: windup, ease: 'power2.out' }, prepare)
+          .addLabel(at, '>')
+          .addLabel(`land${k}`, `${at}+=${air}`)
+          .to(current, { ...TAKEOFF, duration: air * 0.2, ease: 'power2.out' }, at)
+          .to(
+            current,
+            { ...AIR, duration: air * 0.34, ease: 'power1.inOut' },
+            `${at}+=${air * 0.2}`,
+          )
+          .to(
+            current,
+            { ...REACH, ground: 1, duration: air * 0.3, ease: 'power1.in' },
+            `${at}+=${air * 0.7}`,
+          )
+          .to(mascot, { x: toX, duration: air, ease: 'none' }, at)
           .to(mascot, { y: peak, duration: air / 2, ease: 'power2.out' }, at)
           .to(mascot, { y: topY, duration: air / 2, ease: 'power2.in' }, `${at}+=${air / 2}`)
+          .call(
+            () => {
+              support = letter;
+            },
+            undefined,
+            `land${k}`,
+          )
           .to(current, { ...LANDED, duration: 0.12, ease: 'power2.out' }, `${at}+=${air}`);
         if (letter) {
           tl?.to(
             letter,
-            { color: revisit ? dim : lit, duration: 0.3, ease: 'power1.out' },
+            { color: lastLanding ? accent : lit, duration: 0.3, ease: 'power1.out' },
             `${at}+=${air}`,
           ).to(
             letter,
             {
               keyframes: [
-                { y: capH * 0.03, duration: 0.08, ease: 'power2.out' },
+                { y: capH * (lastLanding ? 0.045 : 0.02), duration: 0.08, ease: 'power2.out' },
                 { y: 0, duration: 0.45, ease: 'elastic.out(1, 0.4)' },
               ],
             },
             `${at}+=${air}`,
+          );
+        }
+        if (lastLanding && impact) {
+          const touchdown = `${at}+=${air}`;
+          tl?.set(
+            impact,
+            {
+              left: toX + w / 2,
+              top: capTop,
+              xPercent: -50,
+              yPercent: -100,
+              transformOrigin: '50% 100%',
+              scale: 0.45,
+              autoAlpha: 1,
+            },
+            touchdown,
+          ).to(
+            impact,
+            {
+              scale: 1.6,
+              autoAlpha: 0,
+              duration: 0.48,
+              ease: 'power2.out',
+            },
+            touchdown,
           );
         }
         fromY = topY;
@@ -493,7 +549,11 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
         .to(mascot, { x: seatX(layout), y: seatY(layout), duration: 0.4, ease: 'power2.inOut' })
         .to(current, { ...SIT, duration: 0.4, ease: 'power2.inOut' }, '<')
         .to(current, { body: -12, duration: 0.15, ease: 'power2.out' })
-        .to(current, { body: SIT.body, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
+        .to(current, { body: SIT.body, duration: 0.5, ease: 'elastic.out(1, 0.5)' })
+        // A small farewell once he's perched on the I.
+        .to(current, { armF: -104, foreF: -48, head: -8, duration: 0.32, ease: 'power2.out' })
+        .to(current, { foreF: -86, duration: 0.18, ease: 'sine.inOut', repeat: 3, yoyo: true })
+        .to(current, { armF: SIT.armF, foreF: SIT.foreF, head: SIT.head, duration: 0.35 });
 
       // Sitting: legs swing out of phase, he breathes and looks about now and then.
       const loop = { paused: true, repeat: -1, yoyo: true, defaults: { ease: 'sine.inOut' } };
@@ -526,7 +586,8 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
 
     ScrollTrigger.create({
       trigger: stage,
-      start: 'top 90%',
+      // On tall phones the entire wordmark fits within the bottom tenth of the screen.
+      start: 'top bottom',
       once: true,
       onEnter: () => {
         void document.fonts.ready.then(() => context.add(build));

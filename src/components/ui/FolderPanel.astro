@@ -69,6 +69,7 @@ const hasTools = toolItems.length > 0;
           <img class="folder-panel__arrow" src={arrowLarge.src} width="40" height="40" alt="" />
         )}
       </div>
+      <slot />
       <div class="folder-panel__text">
         <Heading class={titleClass}>{title}</Heading>
         <p class:list={[bodyClass, 'text-secondary']}>{body}</p>
@@ -297,11 +298,17 @@ const hasTools = toolItems.length > 0;
 
   /* Compact: same shape, about three quarters of the size. */
   .folder-panel--compact {
-    height: var(--folder-panel-height, 280px);
+    height: var(--folder-panel-height, 300px);
   }
 
   .folder-panel--compact .folder-panel__content {
-    gap: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .folder-panel--compact .folder-panel__index {
+    font: var(--text-mono)/1 var(--font-mono);
+    color: var(--color-text-secondary);
+    letter-spacing: 0.08em;
   }
 
   .folder-panel--compact .folder-panel__text {
@@ -320,10 +327,6 @@ const hasTools = toolItems.length > 0;
 
     .folder-panel--compact .folder-panel__content {
       padding: var(--space-6) var(--space-8) var(--space-8);
-    }
-
-    .folder-panel--compact .folder-panel__index {
-      font-size: 3rem;
     }
   }
 </style>

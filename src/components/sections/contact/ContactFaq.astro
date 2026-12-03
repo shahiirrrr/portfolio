@@ -15,7 +15,10 @@ const [titleTop, titleBottom] = CONTACT_FAQ_TITLE;
   <h2 class="faq__title text-h1" id="faq-heading">
     {titleTop}
     <br />
-    {titleBottom}
+    <em>
+      {titleBottom.slice(0, -1)}
+      <span>.</span>
+    </em>
   </h2>
 
   <div class="faq__items" data-faq>
@@ -63,7 +66,28 @@ const [titleTop, titleBottom] = CONTACT_FAQ_TITLE;
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    padding-block-end: var(--space-20);
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+
+  .faq__title {
+    font-size: clamp(3.15rem, 6vw, 6rem);
+    letter-spacing: -0.065em;
+    line-height: 0.95;
+    font-weight: 500;
+  }
+  .faq__title em {
+    font:
+      italic 1em/0.95 Georgia,
+      serif;
+  }
+  .faq__title em span {
+    color: var(--work-accent);
+  }
+  .faq__item:has([aria-expanded='true']) {
+    border-top-color: var(--work-accent);
+  }
+  .faq__answer {
+    max-width: 62ch;
   }
 
   .faq__items {
@@ -122,7 +146,6 @@ const [titleTop, titleBottom] = CONTACT_FAQ_TITLE;
     .faq {
       flex-direction: row;
       gap: var(--space-10);
-      padding-block-end: var(--space-40);
     }
 
     .faq__title {

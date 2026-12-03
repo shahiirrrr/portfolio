@@ -126,17 +126,17 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
   const play = (card: HTMLAnchorElement): void => {
     const href = card.href;
     const cover = card.querySelector<HTMLElement>('[data-card-cover]');
-    const folder = card.querySelector<HTMLElement>('[data-card-folder]');
+    const caption = card.querySelector<HTMLElement>('[data-card-caption]');
     const coverImage = cover?.querySelector('img');
     const copy = card.cloneNode(true);
-    if (!cover || !folder || !coverImage || !(copy instanceof HTMLElement)) {
+    if (!cover || !caption || !coverImage || !(copy instanceof HTMLElement)) {
       window.location.assign(href);
       return;
     }
     const copyCover = copy.querySelector<HTMLElement>('[data-card-cover]');
-    const copyFolder = copy.querySelector<HTMLElement>('[data-card-folder]');
+    const copyCaption = copy.querySelector<HTMLElement>('[data-card-caption]');
     const copyImage = copyCover?.querySelector('img');
-    if (!copyCover || !copyFolder || !copyImage) {
+    if (!copyCover || !copyCaption || !copyImage) {
       window.location.assign(href);
       return;
     }
@@ -155,7 +155,7 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
     const cardRadius = Number.parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0;
     const coverRadius = Number.parseFloat(getComputedStyle(cover).borderTopLeftRadius) || 0;
     const ratio = coverImage.naturalWidth / coverImage.naturalHeight || 1.6;
-    const hoverLift = translateY(getComputedStyle(folder).translate);
+    const hoverLift = translateY(getComputedStyle(caption).translate);
     const hoverZoom = Number.parseFloat(getComputedStyle(coverImage).scale) || 1;
 
     // The lifted card, as boxes: scaled about its centre, then raised.
@@ -170,16 +170,15 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
     const liftedCard = lift(cardBox);
     const liftedCover = lift(coverBox);
 
-    // A copy of the card above the stage. Its size container gives the copy
-    // the same design unit (`--u`) the rail gives the card.
+    // Give the transition copy the same width as its gallery column.
     holder = document.createElement('div');
-    holder.style.cssText = `position:absolute;top:${cardBox.top}px;left:${cardBox.left}px;width:${cardBox.width}px;height:${cardBox.height}px;container-type:size;`;
+    holder.style.cssText = `position:absolute;top:${cardBox.top}px;left:${cardBox.left}px;width:${cardBox.width}px;height:${cardBox.height}px;`;
     for (const name of ['href', 'style', 'data-card-transition', 'data-rail-item']) {
       copy.removeAttribute(name);
     }
     copy.setAttribute('tabindex', '-1');
     copy.style.margin = '0';
-    copyFolder.style.transition = 'none';
+    copyCaption.style.transition = 'none';
     copyImage.style.transition = 'none';
     holder.append(copy);
     stage.append(holder);
@@ -202,7 +201,7 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
       // Start states (all reversible for the back/forward cache).
       .set(card, { visibility: 'hidden' }, 0)
       .set(holder, { transformPerspective: 1200 }, 0)
-      .set(copyFolder, { y: hoverLift }, 0)
+      .set(copyCaption, { y: hoverLift }, 0)
       .set(copyImage, { scale: hoverZoom }, 0)
       // Painted but imperceptible during the lift, so the large image is
       // rasterised before the hand-off instead of on its first visible frame.
@@ -219,14 +218,14 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
         { keyframes: { rotationX: [0, LIFT_TILT, 0] }, duration: LIFT, ease: 'sine.inOut' },
         0,
       )
-      .to(copyFolder, { y: 0, duration: LIFT, ease: 'power2.out' }, 0)
+      .to(copyCaption, { y: 0, duration: LIFT, ease: 'power2.out' }, 0)
       .to(copyImage, { scale: 1, duration: LIFT, ease: 'power2.out' }, 0)
       .to(others, { autoAlpha: 0, y: 16, duration: 0.4, ease: 'power2.out' }, 0.05)
       // 2. Expand: the stage (identical at this moment) takes over from the copy.
       .set([frame, clip], { opacity: 1 }, LIFT)
       .set(copyCover, { autoAlpha: 0 }, LIFT)
       .set(copy, { backgroundColor: 'transparent' }, LIFT)
-      .to(copyFolder, { autoAlpha: 0, y: 48, duration: 0.4, ease: 'power2.in' }, LIFT)
+      .to(copyCaption, { autoAlpha: 0, y: 48, duration: 0.4, ease: 'power2.in' }, LIFT)
       .fromTo(
         frame,
         { clipPath: frameStart },

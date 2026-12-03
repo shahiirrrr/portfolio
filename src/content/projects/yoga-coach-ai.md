@@ -8,7 +8,7 @@ card:
   order: 4
   category: [Computer Vision, Health]
   stack: [Python, MediaPipe, Android]
-  image: ../../assets/images/projects/yoga-pose-correction.jpg
+  image: ../../assets/images/work/yoga-coach-ai-editorial.webp
   description: An online yoga coaching platform — Flask web panels, an Android app and AI pose correction.
 caseStudy:
   index: 4

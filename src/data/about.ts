@@ -1,4 +1,10 @@
-import bigcommerceIcon from '@/assets/icons/tech/bigcommerce.svg';
+import astroIcon from '@/assets/icons/tech/astro.svg';
+import claudeIcon from '@/assets/icons/tech/claude.svg';
+import figmaIcon from '@/assets/icons/tech/figma.svg';
+import githubIcon from '@/assets/icons/tech/github.svg';
+import chatgptIcon from '@/assets/icons/toolkit/chatgpt.svg';
+import vscodeIcon from '@/assets/icons/toolkit/vscode.svg';
+import bigcommerceIcon from '@/assets/icons/tech/bigcommerce-logo.svg';
 import css3Icon from '@/assets/icons/tech/css3.svg';
 import djangoIcon from '@/assets/icons/tech/django.svg';
 import framerMotionIcon from '@/assets/icons/tech/framer-motion.svg';
@@ -15,56 +21,121 @@ import computerScienceImage from '@/assets/images/about/learning-computer-scienc
 import pythonFullStackImage from '@/assets/images/about/learning-python-full-stack.png';
 import type { PanelItem, TechItem } from '@/types';
 
-/** Copy of the About hero (Figma: 01 Hero). */
 export const ABOUT_HERO = {
-  eyebrow: "Hey, I'm Shahir —",
-  title: 'I build the web the way it should feel.',
+  title: 'I’m Shahir. I build storefronts and web apps.',
   intro:
-    "I'm a detail-oriented developer specialising in headless commerce and crafted user journeys. I balance craft and velocity — modern React architectures, API integrations and design systems that stay maintainable.",
+    'I’m a frontend developer from Wayanad, Kerala. I work with React and commerce APIs, and care as much about how a page feels on a phone as how the code holds up a year later.',
   primaryCta: { label: 'Work with me', href: '/contact/' },
-  cvCta: { label: 'Download CV' },
 } as const;
 
 export interface StackDiscipline {
   title: string;
-  tools: TechItem[];
+  tools: (TechItem & { use: string })[];
 }
-
-/** The stack index table (Figma: 03 Stack — Swiss Grid), in design order. */
-export const STACK_INTRO = 'Tools I reach for first — and know deeply.';
 
 export const STACK: StackDiscipline[] = [
   {
+    title: 'Design & development',
+    tools: [
+      { name: 'Figma', icon: figmaIcon, use: 'Explore layouts and prototype interactions.' },
+      { name: 'VS Code', icon: vscodeIcon, use: 'Write, navigate and debug application code.' },
+      { name: 'Claude', icon: claudeIcon, use: 'Explore implementation choices and review code.' },
+      {
+        name: 'ChatGPT',
+        icon: chatgptIcon,
+        use: 'Work through ideas and tricky debugging questions.',
+      },
+      { name: 'GitHub', icon: githubIcon, use: 'Manage source code and review changes.' },
+    ],
+  },
+  {
     title: 'Frameworks',
     tools: [
-      { name: 'React', icon: reactIcon },
-      { name: 'Next.js', icon: nextjsIcon },
-      { name: 'Vite', icon: viteIcon },
+      {
+        name: 'React',
+        use: 'Build reusable components for storefronts and booking flows.',
+        icon: reactIcon,
+      },
+      {
+        name: 'Next.js',
+        use: 'Render pages on the server and connect them to live application data.',
+        icon: nextjsIcon,
+      },
+      {
+        name: 'Astro',
+        use: 'Build content-focused pages and add interactivity where it is needed.',
+        icon: astroIcon,
+      },
+      {
+        name: 'Vite',
+        use: 'Get fast feedback while developing and bundle the finished frontend.',
+        icon: viteIcon,
+      },
     ],
   },
   {
     title: 'Languages',
     tools: [
-      { name: 'Python', icon: pythonIcon },
-      { name: 'JavaScript', tile: { text: 'JS', background: '#f7df1e', color: '#0b0b0b' } },
-      { name: 'HTML5', icon: html5Icon },
-      { name: 'CSS3', icon: css3Icon },
+      {
+        name: 'Python',
+        use: 'Process camera landmarks and check a learner’s yoga pose.',
+        icon: pythonIcon,
+      },
+      {
+        name: 'JavaScript',
+        use: 'Connect forms, menus and other interface controls to application state.',
+        tile: { text: 'JS', background: '#f7df1e', color: '#0b0b0b' },
+      },
+      {
+        name: 'HTML5',
+        use: 'Give pages a structure that works with a keyboard and screen reader.',
+        icon: html5Icon,
+      },
+      {
+        name: 'CSS3',
+        use: 'Shape responsive layouts, typography and transitions across screen sizes.',
+        icon: css3Icon,
+      },
     ],
   },
   {
     title: 'Styling & Motion',
     tools: [
-      { name: 'Tailwind CSS', icon: tailwindIcon },
-      { name: 'GSAP', icon: gsapIcon },
-      { name: 'Framer Motion', icon: framerMotionIcon },
+      {
+        name: 'Tailwind CSS',
+        use: 'Keep spacing and layout consistent across patient and admin screens.',
+        icon: tailwindIcon,
+      },
+      {
+        name: 'GSAP',
+        use: 'Sequence movement and tie animation progress to the scroll position.',
+        icon: gsapIcon,
+      },
+      {
+        name: 'Framer Motion',
+        use: 'Animate React components as they enter, change layout and leave.',
+        icon: framerMotionIcon,
+      },
     ],
   },
   {
     title: 'Commerce & Backend',
     tools: [
-      { name: 'BigCommerce', icon: bigcommerceIcon },
-      { name: 'Node.js', icon: nodejsIcon },
-      { name: 'Django', icon: djangoIcon },
+      {
+        name: 'BigCommerce',
+        use: 'Connect a headless storefront to its catalog and B2B buying journeys.',
+        icon: bigcommerceIcon,
+      },
+      {
+        name: 'Node.js',
+        use: 'Run JavaScript on the server and connect services through APIs.',
+        icon: nodejsIcon,
+      },
+      {
+        name: 'Django',
+        use: 'Build Python web applications backed by models, views and a database.',
+        icon: djangoIcon,
+      },
     ],
   },
 ];
@@ -86,28 +157,33 @@ export const PRINCIPLES: PanelItem[] = [
 ];
 
 export interface LearningItem {
+  kind: string;
   title: string;
-  meta: string;
+  institution: string;
+  period: string;
   image: ImageMetadata;
 }
 
-/** Figma: 05 Off the clock ("Always learning"). */
-export const LEARNING_INTRO = 'Programs that keep the toolkit sharp.';
-
 export const LEARNING: LearningItem[] = [
   {
+    kind: 'Degree',
     title: 'B.Sc. Computer Science',
-    meta: 'University of Calicut · 2021 — 2023',
+    institution: 'University of Calicut',
+    period: '2021 — 2023',
     image: computerScienceImage,
   },
   {
+    kind: 'Training',
     title: 'Python Full Stack',
-    meta: 'Synnefo Solutions · Dec 2023',
+    institution: 'Synnefo Solutions',
+    period: 'Dec 2023',
     image: pythonFullStackImage,
   },
   {
+    kind: 'Workshop',
     title: 'Cloud & Cyber Security',
-    meta: 'Jetking workshop · Jul 2023',
+    institution: 'Jetking workshop',
+    period: 'Jul 2023',
     image: cloudSecurityImage,
   },
 ];

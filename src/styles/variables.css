@@ -39,6 +39,7 @@
   --color-sheen-shadow: rgb(11 11 11 / 0.06); /* …its edges on light artwork */
   --color-header-solid: rgb(11 11 11 / 0.72); /* blurred header background */
   --color-focus: var(--color-accent);
+  --work-accent: #ff713d; /* Work and About accent */
   --color-error: #ff6b5b; /* Input Field error helper text */
 
   /* ---- Typography: families (font files are configured in astro.config.ts) ---- */
