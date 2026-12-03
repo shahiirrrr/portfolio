@@ -1,15 +1,4 @@
 ---
-/**
- * Case study hero: the project image fills the whole screen with the title over it
- * (owner-approved redesign of Figma "01 Hero" + "02 Cover", built for the Home
- * card transition). It shows the Home card's image, so the transition lands on
- * the same picture; it is the page's LCP image.
- *
- * Arriving from a Home card, the card's full-screen frame hands over to it in
- * place (CardStage + case-study-enter.ts). Scrolling, the hero
- * recedes into a rounded panel while the image drifts and the title lifts away
- * (case-study-hero.ts).
- */
 import { getImage, Image } from 'astro:assets';
 
 import CardStage from '@/components/ui/CardStage.astro';
@@ -23,10 +12,12 @@ interface Cover {
 
 interface Props {
   title: string;
+  category?: string | undefined;
+  year?: number | undefined;
   cover?: Cover | undefined;
 }
 
-const { title, cover } = Astro.props;
+const { title, cover, category, year } = Astro.props;
 const mobile = cover?.srcMobile
   ? await getImage({ src: cover.srcMobile, widths: [390, 780, cover.srcMobile.width] })
   : undefined;
@@ -54,8 +45,12 @@ const mobile = cover?.srcMobile
     </div>
 
     <div class="cs-hero__content" data-cs-hero-content>
+      {(category || year) && (
+        <p class="cs-hero__category">{[category, year].filter(Boolean).join(' / ')}</p>
+      )}
       <h1 class="cs-hero__title" data-line-reveal="load" data-intro>
         {title}
+        <span class="cs-hero__period">.</span>
       </h1>
     </div>
   </div>
@@ -84,14 +79,11 @@ const mobile = cover?.srcMobile
     min-height: 480px; /* one-off: keeps the title clear of the header on landscape phones */
   }
 
-  /* Full-bleed at rest; the scroll effect rounds its corners as it recedes. */
   .cs-hero__panel {
     position: relative;
     height: 100%;
     background-color: var(--color-bg-raised);
     overflow: hidden;
-    /* 0 at rest (square, full-bleed) → 1 when scrolled away (case-study-hero.ts). */
-    border-radius: calc(var(--radius-panel) * var(--cs-hero-round, 0));
     transform-origin: 50% 100%;
   }
 
@@ -134,6 +126,15 @@ const mobile = cover?.srcMobile
     justify-content: flex-end;
     /* The title lines up with the page container. */
     padding: var(--header-offset) var(--container-gutter) var(--container-gutter);
+  }
+
+  .cs-hero__category {
+    margin-bottom: var(--space-4);
+    font: 500 var(--text-mono)/1.5 var(--font-mono);
+  }
+
+  .cs-hero__period {
+    color: var(--work-accent);
   }
 
   .cs-hero__title {

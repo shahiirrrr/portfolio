@@ -3,10 +3,11 @@ title: Nextbase
 order: 2
 stack: [BigCommerce, React, Stencil]
 year: 2025
+thumbnail: ../../assets/images/projects/nextbase-card.png
 card:
   order: 2
   category: [BigCommerce B2B, Storefront]
-  image: ../../assets/images/projects/nextbase-card.png
+  image: ../../assets/images/work/nextbase-editorial.webp
   description: A BigCommerce B2B Edition storefront, made headless with React and Storefront APIs.
 caseStudy:
   index: 2

@@ -8,19 +8,27 @@ import { SITE, SOCIAL_LINKS } from '@/config/site';
 const wordmarkLetters = [...SITE.name.toUpperCase()];
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="footer">
   <div class="container site-footer__inner">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <p class="text-body-sm text-secondary">
-          Frontend developer, {SITE.location}.<br />
-          {SITE.availability}.
-        </p>
+        <h2 class="site-footer__invitation">
+          <a href="/contact/">
+            Say hello
+            <span class="site-footer__arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </h2>
+        <address class="site-footer__contact text-label">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={SITE.phone.href}>{SITE.phone.label}</a>
+        </address>
       </div>
 
       <div class="site-footer__columns">
         <nav class="site-footer__column" aria-labelledby="footer-sitemap">
-          <p class="text-mono text-muted" id="footer-sitemap">
+          <p class="text-mono text-secondary" id="footer-sitemap">
             SITEMAP
           </p>
           <ul class="site-footer__list text-label" role="list">
@@ -33,7 +41,7 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
         </nav>
 
         <nav class="site-footer__column" aria-labelledby="footer-social">
-          <p class="text-mono text-muted" id="footer-social">
+          <p class="text-mono text-secondary" id="footer-social">
             SOCIAL
           </p>
           <ul class="site-footer__list text-label" role="list">
@@ -46,20 +54,6 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
             ))}
           </ul>
         </nav>
-
-        <address class="site-footer__column desktop-only" aria-labelledby="footer-contact">
-          <p class="text-mono text-muted" id="footer-contact">
-            CONTACT
-          </p>
-          <ul class="site-footer__list text-label" role="list">
-            <li>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            </li>
-            <li>
-              <a href={SITE.phone.href}>{SITE.phone.label}</a>
-            </li>
-          </ul>
-        </address>
       </div>
     </div>
 
@@ -90,46 +84,86 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
   .site-footer__inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-10);
-    padding-block: var(--space-16) var(--space-8);
-  }
-
-  .site-footer__top,
-  .site-footer__brand {
-    display: flex;
-    flex-direction: column;
+    padding-block: clamp(1.5rem, 3vw, 3rem) 0.625rem;
   }
 
   .site-footer__top {
-    gap: var(--space-10);
+    display: grid;
+    gap: 1.5rem;
+    border-top: 1px solid #383838;
+    padding-top: clamp(1rem, 1.8vw, 1.75rem);
+    margin-bottom: clamp(2rem, 8.8vw, 8rem);
   }
 
-  .site-footer__brand {
-    gap: var(--space-3);
+  .site-footer__invitation {
+    margin-block: 0 0.75rem;
+    font-size: clamp(3.5rem, 7.8vw, 7.5rem);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.065em;
+    line-height: 1;
+  }
+
+  .site-footer__invitation a {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.15em;
+  }
+
+  .site-footer__arrow {
+    margin-top: 0.12em;
+    font-size: 0.55em;
+    color: var(--work-accent);
+  }
+
+  .site-footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.5rem;
+    font-style: normal;
   }
 
   .site-footer__columns {
-    display: flex;
-    gap: var(--space-14);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
   }
 
   .site-footer__column,
   .site-footer__list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 0.75rem;
+  }
+
+  .site-footer__column > p {
+    margin-bottom: 0.35rem;
+  }
+
+  .site-footer a:focus-visible {
+    outline: 2px solid var(--work-accent);
+    outline-offset: 4px;
   }
 
   @media (hover: hover) {
-    .site-footer__list a:hover {
-      text-decoration: underline;
+    .site-footer a:hover {
+      color: var(--work-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-footer__arrow {
+      transition: transform 220ms ease;
+    }
+
+    .site-footer__invitation a:is(:hover, :focus-visible) .site-footer__arrow {
+      transform: translate(0.08em, -0.08em);
     }
   }
 
   .site-footer__wordmark {
     /* Sized so the wordmark spans the content width in both frames. */
     font-family: var(--font-wordmark);
-    font-size: clamp(4.5rem, 18.63vw, 16.769rem);
+    font-size: min(18.63vw, 16.769rem);
     font-weight: var(--weight-extrabold);
     line-height: 0.85;
     letter-spacing: -0.02em;
@@ -153,23 +187,9 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
   }
 
   @media (min-width: 48em) {
-    .site-footer__inner {
-      gap: var(--space-16);
-      padding-block: var(--space-24) var(--space-10);
-    }
-
     .site-footer__top {
-      flex-direction: row;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .site-footer__brand {
-      gap: var(--space-4);
-    }
-
-    .site-footer__columns {
-      gap: var(--space-24);
+      grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
+      align-items: start;
     }
   }
 </style>

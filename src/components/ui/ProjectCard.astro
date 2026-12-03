@@ -1,25 +1,14 @@
 ---
-/**
- * Folder-tab project card for the Home rail (Figma: Project Card, 432×540;
- * scaled to 75% on mobile). The whole card is one link.
- * Hover: the cover scales 1.04 and the folder lifts 8px.
- * Cards with a case study carry the full-screen image renditions for the
- * card → case study transition (home-card-transition.ts).
- */
 import { getImage, Image } from 'astro:assets';
 
-import folderShape from '@/assets/images/shapes/folder-card.svg';
 import { CARD_STAGE_WIDTHS } from '@/scripts/animations/card-stage';
-import { padIndex } from '@/utils/helpers';
 import { formatStack, projectPath, type FeaturedProject } from '@/utils/projects';
 
 interface Props {
   project: FeaturedProject;
-  /** 1-based position in the rail. */
-  index: number;
 }
 
-const { project, index } = Astro.props;
+const { project } = Astro.props;
 const { title, stack, year, card } = project.data;
 const href = projectPath(project);
 const Tag = href ? 'a' : 'article';
@@ -44,156 +33,89 @@ const [stageSm, stageLg] = href
     <Image
       src={card.image}
       alt=""
-      widths={[309, 412, 618, 824]}
-      sizes="(min-width: 48em) 412px, 309px"
+      widths={[320, 480, 640, 960]}
+      sizes="(min-width: 64em) 23vw, (min-width: 48em) 44vw, 80vw"
     />
   </span>
 
-  <span class="project-card__folder" data-card-folder>
-    <img class="project-card__shape" src={folderShape.src} width="412" height="320" alt="" />
-    <span class="project-card__content">
-      <span class="project-card__head">
-        <span class="project-card__title">{title}</span>
-        <span class="project-card__stack">{formatStack(card.stack ?? stack)}</span>
-        {card.description && <span class="project-card__desc">{card.description}</span>}
-      </span>
-      <span class="project-card__foot">
-        <span class="project-card__index">
-          <span class="project-card__number">{padIndex(index)}</span>
-          <span class="project-card__stack">Case</span>
+  <span class="caption" data-card-caption>
+    <span class="project-name">
+      {title}
+      {href && (
+        <span class="arrow" aria-hidden="true">
+          ↗
         </span>
-        {year && <span class="project-card__year">{year}</span>}
-      </span>
+      )}
     </span>
+    <span class="meta">
+      {card.category[0]}
+      {year && ` / ${year}`}
+    </span>
+    {card.description && <span class="summary">{card.description}</span>}
+    <span class="visually-hidden">{formatStack(card.stack ?? stack)}</span>
   </span>
 </Tag>
 
 <style>
   .project-card {
-    /* One design pixel. The mobile card is the desktop card at 75%. */
-    --u: 0.75px;
-
-    position: relative;
     display: block;
-    flex: 0 0 auto;
-    width: calc(432 * var(--u));
-    height: calc(540 * var(--u));
-    overflow: hidden;
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    border-radius: calc(52 * var(--u));
+    min-width: 0;
+    color: var(--color-text-inverse);
+    text-decoration: none;
     scroll-snap-align: start;
   }
 
   .project-card__cover {
-    position: absolute;
-    inset: calc(10 * var(--u)) calc(10 * var(--u)) auto;
-    height: calc(330 * var(--u));
+    display: block;
     overflow: hidden;
-    border-radius: calc(44 * var(--u));
+    aspect-ratio: 4 / 5;
   }
 
   .project-card__cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale var(--duration-base) var(--ease-out);
   }
 
-  .project-card__folder {
-    position: absolute;
-    inset: calc(210 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u));
-    transition: translate var(--duration-base) var(--ease-out);
+  .caption {
+    display: grid;
+    gap: 0.55rem;
+    padding-block: 1rem;
   }
 
-  .project-card__shape {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-  }
-
-  .project-card__content {
-    position: absolute;
-    inset: 0;
+  .project-name {
     display: flex;
-    flex-direction: column;
     justify-content: space-between;
-    padding: calc(22 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
+    gap: 0.35em;
+    font-size: clamp(1.25rem, 1.7vw, 1.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    font-weight: 650;
   }
 
-  .project-card__head {
-    display: flex;
-    flex-direction: column;
-    gap: calc(4 * var(--u));
+  .arrow {
+    color: #a73911;
   }
-
-  .project-card__title {
-    /* The folder tab is ~150 design px wide at the title's height: longer titles wrap below it. */
-    max-width: calc(150 * var(--u));
-    font-size: calc(20 * var(--u));
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-h4);
+  .meta {
+    font: 500 0.75rem/1.5 var(--font-mono);
   }
-
-  .project-card__stack {
-    font-size: calc(16 * var(--u));
-    line-height: var(--leading-normal);
-    color: var(--color-text-secondary);
+  .summary {
+    max-width: 36ch;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: #484848;
   }
-
-  .project-card__desc {
-    max-width: calc(340 * var(--u));
-    margin-block-start: calc(12 * var(--u));
-    font-size: calc(14 * var(--u));
-    line-height: var(--leading-body-sm);
-    color: var(--color-text-secondary);
-  }
-
-  .project-card__foot {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .project-card__index {
-    display: flex;
-    align-items: baseline;
-    gap: calc(8 * var(--u));
-  }
-
-  .project-card__number {
-    font-family: var(--font-numeric);
-    font-size: calc(88 * var(--u));
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-none);
-  }
-
-  .project-card__year {
-    font-size: calc(14 * var(--u));
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-snug);
-  }
-
-  @media (hover: hover) {
-    .project-card:hover .project-card__cover img {
-      scale: 1.04;
-    }
-
-    .project-card:hover .project-card__folder {
-      translate: 0 -8px;
-    }
-  }
-
   .project-card:focus-visible {
-    outline-offset: 4px;
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
   }
 
-  /* Full size (540 tall) when the rail allows it; shrinks to fit a shorter viewport. */
-  @media (min-width: 48em) {
-    .project-card {
-      --u: min(1px, 100cqb / 540);
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card__cover img {
+      transition: scale 420ms var(--ease-out);
+    }
+    .project-card:is(:hover, :focus-visible) img {
+      scale: 1.035;
     }
   }
 </style>

@@ -6,8 +6,8 @@
  *    it does not: the hero shows the card's own image, so the card's frame
  *    hands over to it in place (case-study-enter.ts) and any zoom during that
  *    hand-off would show as a double image.
- *  - Scroll: the hero recedes into a rounded panel (scales to 0.9 from its
- *    bottom edge while its corners round), the image (with its gradient)
+ *  - Scroll: the hero recedes into a smaller panel (scales to 0.9 from its
+ *    bottom edge), the image (with its gradient)
  *    drifts down inside it and the title lifts away, scrubbed to the scroll.
  *    The drift only exposes the panel's top edge once it is above the screen.
  */
@@ -42,8 +42,7 @@ export function initCaseStudyHero(root: HTMLElement): () => void {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub },
       });
-      // `--cs-hero-round` 0 → 1 takes the corners from square to the panel radius.
-      timeline.to(panel, { scale: 0.9, '--cs-hero-round': 1 }, 0);
+      timeline.to(panel, { scale: 0.9 }, 0);
       if (media) timeline.to(media, { yPercent: 12 }, 0);
       if (content) timeline.to(content, { yPercent: -18, opacity: 0 }, 0);
     },

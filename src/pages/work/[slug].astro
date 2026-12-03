@@ -86,7 +86,7 @@ const nextHref = projectPath(next) ?? '/work/';
   ]}
 >
   <article class:list={{ 'cs-article--short': short }}>
-    <CaseHero title={title} cover={hero} />
+    <CaseHero title={title} cover={hero} category={card?.category[0]} year={year} />
     <CaseIntro subtitle={subtitle} meta={meta} />
     {study.overview && <CaseOverview {...study.overview} />}
     {study.stats.length > 0 && <CaseResults stats={study.stats} />}

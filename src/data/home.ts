@@ -1,3 +1,7 @@
+import planArt from '@/assets/images/process/puzzle-plan.webp';
+import buildArt from '@/assets/images/process/puzzle-build.webp';
+import animateArt from '@/assets/images/process/puzzle-animate.webp';
+import shipArt from '@/assets/images/process/puzzle-ship.webp';
 import astroIcon from '@/assets/icons/tech/astro.svg';
 import claudeIcon from '@/assets/icons/tech/claude.svg';
 import figmaIcon from '@/assets/icons/tech/figma.svg';
@@ -18,7 +22,7 @@ import sassIcon from '@/assets/icons/tech/sass.svg';
 import shopifyIcon from '@/assets/icons/tech/shopify.svg';
 import tailwindIcon from '@/assets/icons/tech/tailwind.svg';
 import threejsIcon from '@/assets/icons/tech/threejs.svg';
-import type { PanelItem, ProcessStep, StatItem, TechItem } from '@/types';
+import type { PanelItem, StatItem, TechItem } from '@/types';
 
 /** Logo marquee under the Home hero, in design order. */
 export const MARQUEE_TECH: TechItem[] = [
@@ -41,42 +45,39 @@ export const MARQUEE_TECH: TechItem[] = [
   { name: 'Three.js', icon: threejsIcon },
 ];
 
-/**
- * The five process steps. Step 01 copy is from Figma; steps 02–05 were written
- * with the owner for a frontend workflow. `bodyShort` is the mobile variant.
- */
-export const PROCESS_STEPS: ProcessStep[] = [
+export const PROCESS_STEPS = [
   {
     title: 'Plan',
-    body: 'Design handoff, content and data needs mapped before a line of code — performance budgets set up front, not bolted on.',
-    bodyShort: 'Design, content and performance budgets agreed before any code.',
-  },
-  {
-    title: 'Architect',
-    body: 'Component APIs, data flow and rendering strategy mapped out — static, server or island, chosen per page rather than by habit.',
-    bodyShort: 'Component APIs, data flow and rendering strategy mapped out first.',
+    body: 'Map the screens and data.',
+    art: planArt,
+    color: '#fc7247',
   },
   {
     title: 'Build',
-    body: 'Typed, accessible components on a shared token system — semantic HTML first, checked at every breakpoint and in every browser.',
-    bodyShort: 'Typed, accessible components on a shared token system.',
+    body: 'Code the interface.',
+    art: buildArt,
+    color: '#fecd4c',
   },
   {
     title: 'Animate',
-    body: 'Motion that guides attention instead of competing for it — smooth on mid-range devices, calm when reduced motion is on.',
-    bodyShort: 'Motion that guides attention, calm when reduced motion is on.',
+    body: 'Give each gesture timing.',
+    art: animateArt,
+    color: '#f68cc9',
   },
   {
     title: 'Ship',
-    body: 'Core Web Vitals, accessibility audits and CI checks green before every deploy — then measured and refined in production.',
-    bodyShort: 'Web Vitals, audits and CI checks green before every deploy.',
+    body: 'Test, release and measure.',
+    art: shipArt,
+    color: '#a68cfc',
   },
 ];
 
-export const CAPABILITIES: PanelItem[] = [
+export type CapabilityPreview = 'workflow' | 'modules' | 'interface';
+export const CAPABILITIES: (PanelItem & { preview: CapabilityPreview })[] = [
   {
     title: 'Agentic workflow',
-    body: 'AI agents in the daily build loop — scoped tasks, automated reviews and CI checks on every change.',
+    preview: 'workflow',
+    body: 'I use AI agents to review changes and run checks before shipping.',
     tools: [
       { name: 'Claude', icon: claudeIcon },
       { name: 'Figma MCP', icon: figmaIcon },
@@ -86,7 +87,8 @@ export const CAPABILITIES: PanelItem[] = [
   },
   {
     title: 'Micro frontends',
-    body: 'Independent apps stitched into one seamless product — integration issues untangled, not papered over.',
+    preview: 'modules',
+    body: 'I connect independently built apps into one consistent interface.',
     // PLACEHOLDER: tool picks to be confirmed by the owner.
     tools: [
       { name: 'React', icon: reactIcon },
@@ -97,7 +99,8 @@ export const CAPABILITIES: PanelItem[] = [
   },
   {
     title: 'Performance first',
-    body: 'Accessibility, Core Web Vitals and pixel-crisp UI systems as the default, not an afterthought.',
+    preview: 'interface',
+    body: 'I test load speed, responsiveness and keyboard access as I build.',
     // PLACEHOLDER: tool picks to be confirmed by the owner.
     tools: [
       { name: 'Lighthouse', icon: lighthouseIcon },
@@ -108,8 +111,26 @@ export const CAPABILITIES: PanelItem[] = [
 ];
 
 export const HOME_STATS: StatItem[] = [
-  { value: '3+', label: 'Years shipping code', labelShort: 'Years shipping' },
-  { value: '20+', label: 'Projects collaborated on', labelShort: 'Projects' },
-  { value: '04', label: 'Teams worked with' },
-  { value: '03', label: 'Certifications earned', labelShort: 'Certifications' },
+  {
+    value: '3+',
+    label: 'Years shipping code',
+    description: 'I built web apps with Python and Django before moving into React and Next.js.',
+  },
+  {
+    value: '20+',
+    label: 'Projects collaborated on',
+    description:
+      'My work includes the Nextbase storefront and the patient booking experience for Ealzo.',
+  },
+  {
+    value: '4',
+    label: 'Teams worked with',
+    description: 'I’ve built software with Regional, Synnefo, Neopraxis and now Noviindus.',
+  },
+  {
+    value: '3',
+    label: 'Certifications earned',
+    description:
+      'Alongside my computer science degree, I studied full-stack Python and cloud security.',
+  },
 ];

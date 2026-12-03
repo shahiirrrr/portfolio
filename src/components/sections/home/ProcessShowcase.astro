@@ -1,0 +1,204 @@
+---
+import { PROCESS_STEPS } from '@/data/home';
+
+// Each shared edge has the same arc in opposite directions on its two pieces.
+const outlines = [
+  'M0 0H500V130a64 64 0 0 0 0 128V500H382a54 54 0 0 1-108 0H0Z',
+  'M500 0H1000V500H877a54 54 0 0 1-108 0H500V258a64 64 0 0 1 0-128Z',
+  'M0 500H274a54 54 0 0 0 108 0H500V630a64 64 0 0 1 0 128V1000H0Z',
+  'M500 500H769a54 54 0 0 0 108 0H1000V1000H500V758a64 64 0 0 0 0-128Z',
+];
+---
+
+<section class="process" aria-labelledby="process-heading">
+  <div class="spread">
+    <div class="intro">
+      <h2 id="process-heading">
+        How I build<span>.</span>
+      </h2>
+      <p>
+        I start with the task someone came to do. That shapes how I connect the screens, where I add
+        motion, and what I check before launch.
+      </p>
+      <a href="/work/">
+        Explore my work <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="puzzle" aria-label="Four stages of my process" role="group">
+      <svg width="0" height="0" aria-hidden="true" class="masks">
+        <defs>
+          {outlines.map((d, i) => (
+            <clipPath id={`process-piece-${i}`} clipPathUnits="objectBoundingBox">
+              <path d={d} transform="scale(.001)" />
+            </clipPath>
+          ))}
+        </defs>
+      </svg>
+      {PROCESS_STEPS.map(({ title, body, art, color }, i) => (
+        <article
+          class="piece"
+          style={`--mask:url(#process-piece-${i});--color:${color};--x:${(i % 2) * 50}%;--y:${Math.floor(i / 2) * 50}%;--dx:${i % 2 ? 7 : -7}%;--dy:${i < 2 ? -6 : 6}%;--delay:${70 * i}ms`}
+        >
+          <div class="quadrant">
+            <img src={art.src} width={art.width} height={art.height} alt="" loading="lazy" />
+            <div class="caption">
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const puzzle = document.querySelector('.puzzle');
+  if (puzzle && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          puzzle.classList.add('assembled');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16 },
+    );
+    observer.observe(puzzle);
+  }
+</script>
+
+<style>
+  .process {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    background: var(--color-bg);
+    padding: var(--header-offset) var(--container-gutter) clamp(2rem, 5svh, 5rem);
+  }
+  .spread {
+    width: min(100%, 96rem);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(61%, 82svh));
+    align-items: end;
+    gap: clamp(2rem, 5vw, 5.5rem);
+  }
+  .intro {
+    max-width: 28rem;
+    padding-bottom: 0.5rem;
+  }
+  h2 {
+    font-size: clamp(3rem, 5.1vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.07em;
+    font-weight: 550;
+  }
+  h2 span,
+  .intro a span {
+    color: var(--work-accent);
+  }
+  .intro p {
+    margin-block: 1.3rem 1.6rem;
+    max-width: 27ch;
+    font-size: clamp(1.12rem, 1.85vw, 1.85rem);
+    line-height: 1.28;
+    color: var(--color-text-secondary);
+    letter-spacing: -0.032em;
+  }
+  .intro a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8em;
+    padding-block: 0.6em;
+    min-height: 44px;
+    border-bottom: 1px solid currentColor;
+    color: var(--color-text);
+  }
+  .puzzle {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .masks {
+    position: absolute;
+  }
+  .piece {
+    position: absolute;
+    inset: 0;
+    clip-path: var(--mask);
+    background: var(--color);
+    color: #151210;
+  }
+  .quadrant {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 50%;
+    height: 50%;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .quadrant img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .caption {
+    z-index: 1;
+    padding: clamp(0.55rem, 1.65cqw, 1.1rem) clamp(0.6rem, 2.6cqw, 1.6rem)
+      clamp(0.7rem, 2cqw, 1.35rem);
+  }
+  .caption h3 {
+    font-size: clamp(1.35rem, 4.6cqw, 3rem);
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+  .caption p {
+    margin-top: 0.32em;
+    font-size: clamp(0.78rem, 1.9cqw, 1.1rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .assembled .piece {
+      animation: fit 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
+    }
+    @keyframes fit {
+      from {
+        transform: translate(var(--dx), var(--dy)) scale(0.93);
+        opacity: 0.18;
+      }
+    }
+  }
+  @media (max-width: 48em) {
+    .process {
+      padding-inline: 0;
+    }
+    .spread {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .intro {
+      padding-inline: var(--container-gutter);
+      max-width: none;
+    }
+    .intro p {
+      max-width: 39ch;
+    }
+    .puzzle {
+      width: min(100%, 39rem);
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 30em) {
+    .puzzle {
+      aspect-ratio: 0.86;
+    }
+  }
+</style>
