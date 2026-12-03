@@ -24,8 +24,10 @@ export function initWorkShelf(root: HTMLElement): () => void {
 
   if (track && controls && previous && next) {
     mm.add(MOBILE, () => {
+      const origin = items[0];
+      if (!origin) return;
       const position = (item: HTMLElement) =>
-        item.getBoundingClientRect().left - items[0]!.getBoundingClientRect().left;
+        item.getBoundingClientRect().left - origin.getBoundingClientRect().left;
 
       const update = () => {
         const max = track.scrollWidth - track.clientWidth;
