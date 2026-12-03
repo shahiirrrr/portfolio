@@ -1,7 +1,10 @@
 ---
 import { STACK } from '@/data/about';
 
-const tools = STACK.flatMap((group) => group.tools);
+const tools = STACK.flatMap((group) =>
+  group.tools.map((tool) => ({ ...tool, group: group.title })),
+);
+const first = tools[0];
 // The open middle of the desktop canvas frames the heading. Small screens use a grid.
 const placements: Record<string, [number, number, number]> = {
   Figma: [24, 30, -8],
@@ -28,6 +31,7 @@ const placements: Record<string, [number, number, number]> = {
 
 <section class="toolkit" id="stack" aria-labelledby="stack-heading" data-toolkit>
   <div class="canvas" data-canvas>
+    <svg class="links" aria-hidden="true" data-links></svg>
     <h2 id="stack-heading" class="canvas__title">
       <span>My</span> everyday{' '}
       <em>
@@ -43,6 +47,8 @@ const placements: Record<string, [number, number, number]> = {
             class="token"
             style={`--x:${x}%;--y:${y}%;--angle:${angle}deg`}
             data-tool={tool.name}
+            data-group={tool.group}
+            data-use={tool.use}
             aria-label={tool.name}
             aria-pressed={index === 0}
             disabled
@@ -63,6 +69,19 @@ const placements: Record<string, [number, number, number]> = {
         );
       })}
     </div>
+    {first && (
+      <p class="caption" aria-live="polite" data-caption>
+        <span class="caption__group text-label" data-caption-group>
+          {first.group}
+        </span>
+        <strong class="text-h4" data-caption-name>
+          {first.name}
+        </strong>
+        <span class="caption__use text-body-sm" data-caption-use>
+          {first.use}
+        </span>
+      </p>
+    )}
     <button class="reset" type="button" data-reset disabled>
       Reset layout
     </button>
@@ -172,6 +191,36 @@ const placements: Record<string, [number, number, number]> = {
     outline-offset: 3px;
     z-index: 4;
   }
+  /* Once the script links a group, tools outside it step back. */
+  .canvas[data-linked] .token:not([data-active], [data-related]) > * {
+    opacity: 0.32;
+  }
+  /* The script draws the paths; they inherit these presentation styles. */
+  .links {
+    display: none;
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  .caption {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    max-width: 22rem;
+    margin: 2rem auto 0;
+    text-align: center;
+  }
+  :global(html:not(.js)) .caption {
+    display: none;
+  }
+  .caption__group {
+    color: var(--color-text-secondary);
+  }
+  .caption__use {
+    color: var(--color-text-secondary);
+  }
   .reset {
     display: none;
     font: var(--text-mono)/1.4 var(--font-mono);
@@ -214,6 +263,24 @@ const placements: Record<string, [number, number, number]> = {
       z-index: 5;
       cursor: grabbing;
     }
+    .links {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    /* Centred in the open band between the heading and the bottom row. */
+    .caption {
+      position: absolute;
+      left: 50%;
+      top: 69%;
+      translate: -50% 0;
+      width: min(22rem, 30%);
+      margin: 0;
+    }
     .reset {
       position: absolute;
       right: var(--container-gutter);
@@ -225,7 +292,9 @@ const placements: Record<string, [number, number, number]> = {
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .token img,
     .token b {
-      transition: scale var(--duration-fast) var(--ease-out);
+      transition:
+        scale var(--duration-fast) var(--ease-out),
+        opacity var(--duration-base) var(--ease-out);
     }
     .token:hover img,
     .token:hover b {

@@ -1,0 +1,41 @@
+---
+/**
+ * Decorative orange loop for light sections (owner-requested, Figma not updated):
+ * a long sweep with one loop. The parent positions and sizes it through `class`
+ * (other attributes pass through, which carries the parent's style scope);
+ * `data-draw` makes reveal.ts draw it in when it scrolls into view.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'svg'>;
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<svg
+  {...attrs}
+  class:list={['loop-line', className]}
+  viewBox="370 0 590 550"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  data-draw
+>
+  <path
+    d="M380 0C560 130 760 330 755 490C752 560 700 548 650 485C585 400 530 300 568 238C608 178 770 250 960 450"
+    pathLength="1"
+    vector-effect="non-scaling-stroke"
+  ></path>
+</svg>
+
+<style>
+  .loop-line {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    stroke: var(--work-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+</style>
