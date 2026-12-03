@@ -17,7 +17,9 @@ Shahir's personal portfolio (frontend engineer, Wayanad, Kerala): a fast, static
 SEO-first site implemented from the Figma file **shahir-exp** (file key `ahmPUEl0mRLfkBvTQIt9qB`,
 page "08 Final"). **Figma is the source of truth for every visual decision**; its "Dev Notes" frames
 (above each page frame) define behaviour and animation. Read the relevant frame and its dev notes
-before changing a page.
+before changing a page. Owner-approved layout changes where Figma was intentionally not updated:
+the About statement and the career numbers (moved from Home) share one bento panel under the
+hero (`sections/about/ProfilePanel.astro`, numbers in `ABOUT_STATS`).
 
 Pages: Home `/`, Work `/work/`, case studies `/work/<slug>/`, About `/about/` (Stack section is
 `/about/#stack`), Contact `/contact/`, 404.

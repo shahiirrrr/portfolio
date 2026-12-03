@@ -5,7 +5,6 @@ import portrait from '@/assets/images/about/shahir-portrait.webp';
 import hills from '@/assets/images/about/wayanad-hills.webp';
 import keys from '@/assets/images/about/studio-keys.webp';
 import { SITE } from '@/config/site';
-import { ABOUT_HERO } from '@/data/about';
 ---
 
 <section class="about-hero container" aria-labelledby="about-hero-title">
@@ -52,17 +51,6 @@ import { ABOUT_HERO } from '@/data/about';
       </span>
     </h1>
   </div>
-
-  <div class="profile">
-    <h2 class="profile__statement">{ABOUT_HERO.title}</h2>
-    <p class="profile__intro">{ABOUT_HERO.intro}</p>
-    <div class="profile__actions">
-      <a class="profile__contact" href={ABOUT_HERO.primaryCta.href}>
-        {ABOUT_HERO.primaryCta.label}
-      </a>
-      <a href="/work/">Explore my work</a>
-    </div>
-  </div>
 </section>
 
 <script>
@@ -73,7 +61,7 @@ import { ABOUT_HERO } from '@/data/about';
 
 <style>
   .about-hero {
-    padding-block: clamp(1.75rem, 3vw, 3rem) clamp(4.5rem, 9vw, 9rem);
+    padding-block: clamp(1.75rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem);
   }
 
   .portrait-stage {
@@ -159,52 +147,6 @@ import { ABOUT_HERO } from '@/data/about';
   }
   .period {
     color: var(--work-accent);
-  }
-
-  .profile {
-    max-width: 54rem;
-    margin: clamp(3rem, 6vw, 6rem) auto 0;
-    text-align: center;
-  }
-  .profile__statement {
-    max-width: 22ch;
-    margin-inline: auto;
-    font-size: clamp(2rem, 4.2vw, 4.25rem);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-display);
-    line-height: 1.06;
-    text-wrap: balance;
-  }
-  .profile__intro {
-    max-width: 51ch;
-    margin: var(--space-5) auto 0;
-    color: var(--color-text-secondary);
-    font-size: var(--text-md);
-    line-height: var(--leading-body-sm);
-    text-wrap: pretty;
-  }
-  .profile__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-6);
-    margin-top: var(--space-6);
-  }
-  .profile__actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-min);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-  .profile__actions .profile__contact {
-    background: var(--color-bg-cream);
-    color: var(--color-text-inverse);
-    padding: var(--space-2) var(--space-5);
-    border-radius: var(--radius-full);
-    text-decoration: none;
-    font-weight: var(--weight-semibold);
   }
 
   @media (min-width: 48em) {

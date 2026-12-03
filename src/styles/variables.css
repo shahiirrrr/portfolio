@@ -41,6 +41,12 @@
   --color-focus: var(--color-accent);
   --work-accent: #ff713d; /* Work and About accent */
   --color-error: #ff6b5b; /* Input Field error helper text */
+  /* Bright tones of the Home "How I build" puzzle, reused by the About profile tiles. */
+  --color-tone-orange: #fc7247;
+  --color-tone-yellow: #fecd4c;
+  --color-tone-pink: #f68cc9;
+  --color-tone-violet: #a68cfc;
+  --color-text-on-tone: #151210; /* text on the tones above */
 
   /* ---- Typography: families (font files are configured in astro.config.ts) ---- */
   --font-sans: var(--font-manrope), system-ui, sans-serif;

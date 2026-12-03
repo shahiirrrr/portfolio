@@ -22,7 +22,7 @@ import sassIcon from '@/assets/icons/tech/sass.svg';
 import shopifyIcon from '@/assets/icons/tech/shopify.svg';
 import tailwindIcon from '@/assets/icons/tech/tailwind.svg';
 import threejsIcon from '@/assets/icons/tech/threejs.svg';
-import type { PanelItem, StatItem, TechItem } from '@/types';
+import type { PanelItem, TechItem } from '@/types';
 
 /** Logo marquee under the Home hero, in design order. */
 export const MARQUEE_TECH: TechItem[] = [
@@ -50,25 +50,25 @@ export const PROCESS_STEPS = [
     title: 'Plan',
     body: 'Map the screens and data.',
     art: planArt,
-    color: '#fc7247',
+    color: 'var(--color-tone-orange)',
   },
   {
     title: 'Build',
     body: 'Code the interface.',
     art: buildArt,
-    color: '#fecd4c',
+    color: 'var(--color-tone-yellow)',
   },
   {
     title: 'Animate',
     body: 'Give each gesture timing.',
     art: animateArt,
-    color: '#f68cc9',
+    color: 'var(--color-tone-pink)',
   },
   {
     title: 'Ship',
     body: 'Test, release and measure.',
     art: shipArt,
-    color: '#a68cfc',
+    color: 'var(--color-tone-violet)',
   },
 ];
 
@@ -107,30 +107,5 @@ export const CAPABILITIES: (PanelItem & { preview: CapabilityPreview })[] = [
       { name: 'Astro', icon: astroIcon },
       { name: 'HTML5', icon: html5Icon },
     ],
-  },
-];
-
-export const HOME_STATS: StatItem[] = [
-  {
-    value: '3+',
-    label: 'Years shipping code',
-    description: 'I built web apps with Python and Django before moving into React and Next.js.',
-  },
-  {
-    value: '20+',
-    label: 'Projects collaborated on',
-    description:
-      'My work includes the Nextbase storefront and the patient booking experience for Ealzo.',
-  },
-  {
-    value: '4',
-    label: 'Teams worked with',
-    description: 'I’ve built software with Regional, Synnefo, Neopraxis and now Noviindus.',
-  },
-  {
-    value: '3',
-    label: 'Certifications earned',
-    description:
-      'Alongside my computer science degree, I studied full-stack Python and cloud security.',
   },
 ];
