@@ -9,41 +9,10 @@ import githubIcon from '@/assets/icons/tech/github.svg';
 import lighthouseIcon from '@/assets/icons/tech/lighthouse.svg';
 import viteIcon from '@/assets/icons/tech/vite.svg';
 import zohoIcon from '@/assets/icons/tech/zoho.svg';
-import bigcommerceIcon from '@/assets/icons/tech/bigcommerce-logo.svg';
-import css3Icon from '@/assets/icons/tech/css3.svg';
-import framerMotionIcon from '@/assets/icons/tech/framer-motion.svg';
-import graphqlIcon from '@/assets/icons/tech/graphql.svg';
-import gsapIcon from '@/assets/icons/tech/gsap.svg';
-import handlebarsIcon from '@/assets/icons/tech/handlebars.svg';
 import html5Icon from '@/assets/icons/tech/html5.svg';
 import nextjsIcon from '@/assets/icons/tech/nextjs.svg';
 import reactIcon from '@/assets/icons/tech/react.svg';
-import sassIcon from '@/assets/icons/tech/sass.svg';
-import shopifyIcon from '@/assets/icons/tech/shopify.svg';
-import tailwindIcon from '@/assets/icons/tech/tailwind.svg';
-import threejsIcon from '@/assets/icons/tech/threejs.svg';
-import type { PanelItem, TechItem } from '@/types';
-
-/** Logo marquee under the Home hero, in design order. */
-export const MARQUEE_TECH: TechItem[] = [
-  { name: 'React', icon: reactIcon },
-  { name: 'Next.js', icon: nextjsIcon },
-  { name: 'TypeScript', tile: { text: 'TS', background: '#3178c6', color: '#ffffff' } },
-  { name: 'JavaScript', tile: { text: 'JS', background: '#f7df1e', color: '#0b0b0b' } },
-  { name: 'Tailwind CSS', icon: tailwindIcon },
-  { name: 'GSAP', icon: gsapIcon },
-  { name: 'Astro', icon: astroIcon },
-  { name: 'HTML5', icon: html5Icon },
-  { name: 'CSS3', icon: css3Icon },
-  { name: 'SCSS', icon: sassIcon },
-  { name: 'Shopify', icon: shopifyIcon },
-  { name: 'BigCommerce', icon: bigcommerceIcon },
-  { name: 'Stencil', tile: { text: 'St', background: '#f5f5f5', color: '#0b0b0b' } },
-  { name: 'Handlebars', icon: handlebarsIcon },
-  { name: 'GraphQL', icon: graphqlIcon },
-  { name: 'Framer Motion', icon: framerMotionIcon },
-  { name: 'Three.js', icon: threejsIcon },
-];
+import type { PanelItem } from '@/types';
 
 export const PROCESS_STEPS = [
   {

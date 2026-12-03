@@ -1,16 +1,16 @@
 ---
 import Capabilities from '@/components/sections/home/Capabilities.astro';
 import Hero from '@/components/sections/home/Hero.astro';
-import LogoMarquee from '@/components/sections/home/LogoMarquee.astro';
+import DayInMyLife from '@/components/sections/home/DayInMyLife.astro';
 import ProcessShowcase from '@/components/sections/home/ProcessShowcase.astro';
 import SelectedWork from '@/components/sections/home/SelectedWork.astro';
 import PageLayout from '@/layouts/PageLayout.astro';
 import { personSchema, websiteSchema } from '@/utils/seo';
 ---
 
-<PageLayout headerTheme="light" hero="overlay" jsonLd={[websiteSchema(), personSchema()]}>
+<PageLayout jsonLd={[websiteSchema(), personSchema()]}>
   <Hero />
-  <LogoMarquee />
+  <DayInMyLife />
   <SelectedWork />
   <ProcessShowcase />
   <Capabilities />
