@@ -1,0 +1,388 @@
+---
+import DeskFriend from './DeskFriend.astro';
+---
+
+<section
+  id="day-heading"
+  class="day"
+  aria-label="Animated desk scene"
+  data-day-scene
+  data-mode="work"
+>
+  <svg
+    class="drawing"
+    viewBox="0 0 900 398"
+    preserveAspectRatio="xMidYMax meet"
+    role="img"
+    aria-label="Shahir and friends at the laptop"
+    aria-describedby="desk-desc"
+  >
+    <desc id="desk-desc">
+      A black-and-white ink drawing of seven friends crowding around one desk.
+    </desc>
+    <defs>
+      <pattern id="desk-speckles" width="23" height="17" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="4" r=".65" fill="#555555" opacity=".17" />
+        <circle cx="18" cy="12" r=".55" fill="#555555" opacity=".12" />
+      </pattern>
+      <g id="chai-glass" stroke-linejoin="round">
+        <path fill="#ffffff" d="M-14 -26Q0 -29 14 -26L10 3Q1 8 -9 3Z" />
+        <path fill="#393939" d="M-12 -19Q0 -16 12 -20L9 2Q0 5 -8 2Z" />
+        <path fill="none" stroke="#ffffff" d="M-7 -14l2 12" />
+      </g>
+    </defs>
+    <rect x="-2000" y="-2000" width="4000" height="4000" fill="url(#desk-speckles)" />
+    <g stroke="#181818" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <g class="cast cast--cloud" transform="translate(184 62) rotate(-11 65 215) scale(1.08)">
+        <DeskFriend look="cloud" skin="#e2e2e2" shirt="#eeeeee" delay={-2.2} />
+      </g>
+      <g class="cast cast--bob" transform="translate(483 14) rotate(5 60 215) scale(1.27)">
+        <DeskFriend look="bob" skin="#ffffff" shirt="#fafafa" delay={-0.2} />
+      </g>
+      <g class="cast cast--cap" transform="translate(300 77) rotate(-7 58 192) scale(1.14)">
+        <DeskFriend look="cap" skin="#eeeeee" shirt="#dadada" delay={-1.4} glasses />
+      </g>
+      <g class="cast cast--swoop" transform="translate(628 78) rotate(10 64 200) scale(1.14)">
+        <DeskFriend look="swoop" skin="#e6e6e6" shirt="#c5c5c5" delay={-3.2} />
+      </g>
+
+      <g class="cast cast--left" transform="translate(85 128) rotate(-6 64 190) scale(1.16)">
+        <DeskFriend look="crop" skin="#eeeeee" shirt="#c8c8c8" delay={-3.8} glasses />
+        <g class="wave">
+          <path
+            d="M15 141Q-4 150 -9 173L-22 141 -39 147Q-30 202 -8 205Q8 208 26 171"
+            fill="#c8c8c8"
+          />
+          <path
+            d="M-39 148L-50 130Q-59 115 -53 113L-42 125 -54 103Q-55 95 -49 101L-35 119 -45 96Q-46 88 -40 95L-27 115 -32 98Q-31 91 -26 98L-18 121 -14 111Q-8 106 -10 116L-14 132 -22 142Z"
+            fill="#eeeeee"
+          />
+        </g>
+      </g>
+      <g class="cast cast--right" transform="translate(694 126) rotate(7 65 201) scale(1.2)">
+        <DeskFriend look="curls" skin="#fafafa" shirt="#ffffff" delay={-2.7} />
+        <g class="friend-cup">
+          <path
+            fill="#fafafa"
+            d="M17 163Q6 166 -10 160L-22 139 -33 144Q-27 180 -9 186Q13 196 31 179"
+          />
+          <g transform="translate(-27 144)">
+            <use href="#chai-glass" />
+          </g>
+          <path
+            fill="#fafafa"
+            d="M-31 142Q-44 133 -37 130L-27 134Q-33 127 -28 126L-18 132Q-16 143 -22 148Z"
+          />
+        </g>
+      </g>
+
+      <g class="cast cast--shahir" transform="translate(344 134) scale(1.32)">
+        <DeskFriend look="curls" skin="#eeeeee" shirt="#383838" delay={-0.85} />
+      </g>
+      <path d="M-2000 358H-35Q216 350 434 355Q697 347 938 355H2900V428H-2000Z" fill="#181818" />
+      <path
+        d="M-16 368Q157 362 262 365M617 364Q767 358 852 362M80 385l76 -2m574 5 65 -1"
+        fill="none"
+        stroke="#474747"
+        stroke-width="1.4"
+      />
+      <g class="typing typing--left">
+        <path fill="#383838" d="M383 295Q358 298 344 321L317 346Q310 357 326 359Q355 357 382 334" />
+        <path
+          fill="#eeeeee"
+          d="M332 347Q344 336 353 337L375 339 388 347Q390 352 384 351L373 347 382 352Q384 357 377 355L367 351 373 355Q375 360 366 358L347 354 334 358Z"
+        />
+      </g>
+      <g class="typing typing--right">
+        <path fill="#383838" d="M489 298Q511 297 529 320L547 341Q554 354 539 357Q516 354 487 331" />
+        <path
+          fill="#eeeeee"
+          d="M540 344Q526 334 513 338L494 342 483 349Q482 353 490 351L500 347 492 353Q489 357 497 355L507 350 501 356Q502 360 511 356L523 352 538 355Z"
+        />
+      </g>
+      <path
+        class="break-sleeve"
+        fill="#383838"
+        d="M483 298Q503 293 516 305L534 322Q546 340 534 347Q524 354 511 342L488 325"
+      />
+      <g class="shahir-chai">
+        <path
+          fill="#383838"
+          d="M497 296Q513 292 532 309Q548 325 538 341Q527 352 512 338L482 305 493 291Z"
+        />
+        <g transform="translate(486 292) scale(1.2)">
+          <use href="#chai-glass" />
+        </g>
+        <path
+          fill="#eeeeee"
+          d="M494 298Q481 303 474 294Q467 286 471 282L480 286Q473 278 478 277L490 282Q486 274 492 277Q507 284 504 293Z"
+        />
+        <path class="steam" fill="none" d="M480 251q-6 -6 0 -12m9 13q6 -7 1 -13" />
+      </g>
+
+      <g class="laptop-lid">
+        <path
+          fill="#fafafa"
+          d="M361 271Q362 265 370 265L499 263Q508 264 506 273L495 355 369 357Z"
+        />
+        <path fill="none" stroke="#777777" stroke-width="1.3" d="M368 274l7 72M495 272l-8 70" />
+        <g transform="translate(433 307) rotate(-10)">
+          <circle r="14" fill="#ffffff" />
+          <path d="M-6 2Q0 12 7 1" fill="none" />
+          <path d="M-5 -4v2m9 -3v2" />
+        </g>
+      </g>
+      <path
+        fill="#313131"
+        d="M354 354Q423 352 506 352L522 357Q521 362 512 362L349 363Q341 362 340 358Z"
+      />
+      <g transform="translate(270 349) rotate(-7)">
+        <path fill="#ffffff" d="M-26 -6l48 -1 8 8 -48 2Z" />
+        <path d="M-14 -3l19 -1" />
+      </g>
+      <rect
+        class="keyboard-focus"
+        x="334"
+        y="256"
+        width="195"
+        height="114"
+        rx="10"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2"
+        stroke-dasharray="5 4"
+      />
+    </g>
+  </svg>
+</section>
+
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-day-scene]');
+  if (scene) {
+    const drawing = scene.querySelector<SVGSVGElement>('.drawing')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const portrait = matchMedia('(max-width: 56em) and (orientation: portrait)');
+    let inView = false;
+
+    const updateMotion = () => {
+      const playing = inView && !document.hidden && !reduced.matches;
+      scene.toggleAttribute('data-playing', playing);
+      if (!playing) {
+        drawing.style.removeProperty('--look-x');
+        drawing.style.removeProperty('--look-y');
+      }
+    };
+    const frame = () =>
+      drawing.setAttribute('viewBox', portrait.matches ? '246 -147 402 545' : '0 0 900 398');
+    drawing.setAttribute('role', 'button');
+    drawing.setAttribute('tabindex', '0');
+    drawing.setAttribute('aria-label', 'Take a chai break');
+    frame();
+    updateMotion();
+    portrait.addEventListener('change', frame);
+    reduced.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateMotion);
+    new IntersectionObserver(([entry]) => {
+      inView = entry?.isIntersecting ?? false;
+      updateMotion();
+    }).observe(drawing);
+
+    drawing.addEventListener('pointermove', (event) => {
+      if (!scene.hasAttribute('data-playing')) return;
+      const box = drawing.getBoundingClientRect();
+      drawing.style.setProperty(
+        '--look-x',
+        `${(6 * (event.clientX - box.left)) / box.width - 3}px`,
+      );
+      drawing.style.setProperty(
+        '--look-y',
+        `${(4 * (event.clientY - box.top)) / box.height - 2}px`,
+      );
+    });
+    drawing.addEventListener('pointerleave', () => {
+      drawing.style.removeProperty('--look-x');
+      drawing.style.removeProperty('--look-y');
+    });
+    const switchScene = () => {
+      const onBreak = scene.dataset.mode === 'work';
+      scene.dataset.mode = onBreak ? 'break' : 'work';
+      drawing.setAttribute('aria-label', onBreak ? 'Back to work' : 'Take a chai break');
+    };
+    drawing.addEventListener('click', switchScene);
+    drawing.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (!event.repeat) switchScene();
+    });
+  }
+</script>
+
+<style>
+  .day {
+    block-size: 100vh;
+    block-size: 100svh;
+    background: #000;
+    color: var(--color-text);
+    color-scheme: dark;
+  }
+  .drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-block-size: 0;
+  }
+  .drawing[role='button'] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .drawing:focus {
+    outline: none;
+  }
+  .keyboard-focus {
+    visibility: hidden;
+  }
+  .drawing:focus-visible .keyboard-focus {
+    visibility: visible;
+  }
+  .typing,
+  .wave,
+  .friend-cup,
+  .laptop-lid,
+  .shahir-chai {
+    transform-box: fill-box;
+  }
+  .typing {
+    transform-origin: 25% 12%;
+    animation: type 0.58s ease-in-out infinite alternate;
+  }
+  .typing--right {
+    animation-delay: -0.32s;
+    transform-origin: 90% 15%;
+  }
+  .wave {
+    transform-origin: 90% 84%;
+    animation: wave 7s ease-in-out infinite;
+  }
+  .friend-cup {
+    transform-origin: 91% 85%;
+    animation: sip 6.8s ease-in-out infinite;
+  }
+  .laptop-lid {
+    transform-origin: 50% 100%;
+  }
+  .day[data-playing] .laptop-lid {
+    transition: transform 0.55s ease-in-out;
+  }
+  .break-sleeve,
+  .shahir-chai {
+    display: none;
+  }
+  [data-mode='break'] .laptop-lid {
+    transform: scaleY(0.09);
+  }
+  [data-mode='break'] .typing {
+    animation: none;
+  }
+  [data-mode='break'] .typing--right {
+    display: none;
+  }
+  [data-mode='break'] .break-sleeve {
+    display: block;
+  }
+  [data-mode='break'] .shahir-chai {
+    display: block;
+    transform-origin: 85% 90%;
+    animation: cheers 2.6s ease-in-out infinite;
+  }
+  .steam {
+    animation: steam 1.6s ease-out infinite;
+  }
+  .day:not([data-playing]) :global(*) {
+    animation-play-state: paused !important;
+  }
+  @keyframes type {
+    0%,
+    35% {
+      transform: translateY(1px);
+    }
+    100% {
+      transform: translateY(-4px) rotate(2deg);
+    }
+  }
+  @keyframes wave {
+    0%,
+    32%,
+    62%,
+    100% {
+      transform: rotate(0);
+    }
+    40%,
+    54% {
+      transform: rotate(-13deg);
+    }
+    47% {
+      transform: rotate(5deg);
+    }
+  }
+  @keyframes sip {
+    0%,
+    40%,
+    100% {
+      transform: rotate(0);
+    }
+    58%,
+    74% {
+      transform: translate(12px, -10px) rotate(27deg);
+    }
+  }
+  @keyframes cheers {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    48%,
+    65% {
+      transform: rotate(19deg) translate(1px, -4px);
+    }
+  }
+  @keyframes steam {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    35% {
+      opacity: 0.8;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-9px);
+    }
+  }
+  @media (max-width: 56em) and (orientation: portrait) {
+    .cast--cloud {
+      transform: translate(278px, -104px) rotate(-7deg);
+    }
+    .cast--bob {
+      transform: translate(429px, -133px) scale(1.09);
+    }
+    .cast--cap {
+      transform: translate(317px, 10px) rotate(-5deg);
+    }
+    .cast--swoop {
+      transform: translate(491px, -12px) rotate(5deg);
+    }
+    .cast--left {
+      transform: translate(265px, 122px) scale(0.95);
+    }
+    .cast--right {
+      transform: translate(525px, 112px) scale(0.94);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .day :global(*) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Experience from '@/components/sections/about/Experience.astro';
 import Hero from '@/components/sections/about/Hero.astro';
+import ProfilePanel from '@/components/sections/about/ProfilePanel.astro';
 import Learning from '@/components/sections/about/Learning.astro';
 import Principles from '@/components/sections/about/Principles.astro';
 import Stack from '@/components/sections/about/Stack.astro';
@@ -16,6 +17,7 @@ const description =
   jsonLd={[profilePageSchema(Astro.url.pathname), personSchema()]}
 >
   <Hero />
+  <ProfilePanel />
   <Experience />
   <Principles />
   <Stack />

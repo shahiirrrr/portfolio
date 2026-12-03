@@ -11,6 +11,8 @@
  *   data-line-reveal                 lines rise out of a mask when scrolled into view;
  *                                    data-line-reveal="load" plays on page load
  *   data-count                       numeric text ("03", "2+") counts up from 0 once
+ *   data-draw                        SVG: its paths (pathLength="1") draw in once
+ *                                    when scrolled into view
  *
  * With prefers-reduced-motion nothing moves: content is simply visible.
  * Without JavaScript every element is visible as authored.
@@ -125,6 +127,21 @@ function initCounters(): void {
   });
 }
 
+function initDraws(): void {
+  gsap.utils.toArray<SVGElement>('[data-draw]').forEach((el) => {
+    gsap.fromTo(
+      el.querySelectorAll('path'),
+      { strokeDasharray: 1, strokeDashoffset: 1 },
+      {
+        strokeDashoffset: 0,
+        duration: 2.2,
+        ease: 'power2.inOut',
+        scrollTrigger: { trigger: el, start: 'top 75%', once: true },
+      },
+    );
+  });
+}
+
 const mm = gsap.matchMedia();
 
 mm.add(MOTION_OK, () => {
@@ -132,6 +149,7 @@ mm.add(MOTION_OK, () => {
   initWordReveals();
   initLineReveals();
   initCounters();
+  initDraws();
   markMotionReady();
 });
 

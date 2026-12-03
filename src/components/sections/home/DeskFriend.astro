@@ -1,0 +1,182 @@
+---
+type Look = 'curls' | 'bob' | 'cap' | 'crop' | 'cloud' | 'swoop';
+interface Props {
+  look: Look;
+  skin: string;
+  shirt: string;
+  delay: number;
+  glasses?: boolean;
+}
+const { look, skin, shirt, delay, glasses = false } = Astro.props;
+
+// Each silhouette is drawn around the same eye line so the gaze and blink
+// rig can be shared, even when the hair, jaw and shoulders differ.
+const hair = {
+  curls:
+    'M22 66Q8 59 16 46Q3 39 16 30Q9 17 25 17Q22 5 40 8Q50 -4 62 7Q77 -2 85 10Q100 4 105 18Q122 21 113 34Q124 47 111 54L102 72 96 50Q86 52 85 37Q76 47 68 37Q60 50 51 39Q42 49 33 42L30 69Z',
+  bob: 'M12 108Q4 62 13 31Q21 2 62 3Q110 0 117 36L122 113 99 121 94 43 83 47 79 34 76 47 47 46 43 34 39 48 28 50 29 116Z',
+  cap: 'M16 51Q11 24 36 14Q61 3 90 17Q105 24 107 43L95 61 89 38 47 40 30 66 22 75Z',
+  crop: 'M19 57Q8 42 19 29L17 18 29 21 31 11 44 16 49 5 61 13 75 8 81 15 96 11 99 21 112 22 108 39 99 52 91 39Q53 47 29 43L25 65Z',
+  cloud:
+    'M19 104Q2 104 7 86Q-2 76 8 64Q-4 52 8 43Q1 27 18 22Q14 6 32 8Q36 -4 51 3Q66 -6 75 3Q92 -5 101 8Q120 8 119 24Q134 28 125 44Q137 58 122 67Q132 81 117 88Q122 106 107 108L97 85 95 43Q85 51 77 40Q68 50 59 40Q51 53 42 43L29 53 31 97Z',
+  swoop:
+    'M17 61Q2 27 30 16Q56 3 90 10Q106 13 129 3Q127 21 100 27Q119 29 131 22Q125 40 97 41L94 58 87 41Q50 38 28 49L24 70Z',
+};
+const face =
+  look === 'swoop' || look === 'bob'
+    ? 'M26 39Q39 20 69 22Q104 21 102 53L99 90Q94 117 70 123Q36 117 29 94L23 65Z'
+    : 'M25 40Q45 15 72 23Q103 23 104 54L101 92Q97 112 74 116Q45 124 30 98Q21 81 22 60Z';
+---
+
+<g class="friend" style={`--skin:${skin};--shirt:${shirt};--beat:${delay}s`}>
+  <path
+    fill="var(--shirt)"
+    d="M-3 324L-5 228Q-2 165 15 143Q31 125 49 122L83 121Q116 125 131 152L150 228 145 324Z"
+  />
+  <path fill="var(--skin)" d="M48 100L47 124Q64 147 85 123L82 97Z" />
+  <path fill="none" d="M39 127Q61 155 91 127M17 164Q23 183 21 207M116 157L125 198" />
+  {look === 'bob' && (
+    <path
+      fill="none"
+      stroke="#5a5a5a"
+      stroke-width="3"
+      d="M21 151q31 12 55 8l40 -2m-97 11q38 11 76 5l25 -2m-101 17q46 10 106 -1"
+    />
+  )}
+  {look === 'swoop' && (
+    <path fill="none" d="M82 147l26 -2 2 21 -13 8 -13 -6ZM23 139l22 16 15 -14m5 -2 10 14 17 -22" />
+  )}
+  <g class="head">
+    <path d={face} fill="var(--skin)" />
+    <path d="M25 68Q11 56 12 73Q13 88 27 86M20 76L24 81" fill="var(--skin)" />
+    <path
+      d={hair[look]}
+      fill={look === 'cloud' ? '#f6f6f6' : '#171717'}
+      stroke={look === 'cloud' ? '#181818' : '#888'}
+      stroke-width="1.4"
+    />
+    {look === 'curls' && (
+      <path
+        fill="none"
+        stroke="#787878"
+        d="M27 28Q24 17 36 18M46 21Q41 11 53 12M72 21Q74 12 81 18M96 30Q103 24 106 31"
+      />
+    )}
+    {look === 'bob' && (
+      <path fill="none" stroke="#6a6a6a" d="M19 77Q15 41 27 22M102 26Q113 55 111 91M37 16L34 33" />
+    )}
+    {look === 'cap' && (
+      <g>
+        <path fill="#e7e7e7" d="M9 41Q8 8 37 2Q73 -7 93 21L97 33Z" />
+        <path fill="#b6b6b6" d="M12 38Q63 22 114 26Q138 31 107 35Q67 33 14 47Z" />
+        <path fill="none" d="M42 5Q59 12 62 28" />
+      </g>
+    )}
+    <path fill="none" d="M36 57Q43 52 52 55M73 54Q83 49 91 53" />
+    <g class="eyes">
+      <path
+        fill="#ffffff"
+        d="M33 66Q41 57 54 63Q55 76 45 78Q35 77 33 66ZM71 64Q81 56 92 62Q93 75 83 77Q73 75 71 64Z"
+      />
+      <g class="pupils" fill="#161616" stroke="none">
+        <ellipse cx="45" cy="69" rx="3.6" ry="5.1" />
+        <ellipse cx="83" cy="68" rx="3.6" ry="5.1" />
+      </g>
+    </g>
+    {glasses && (
+      <path
+        fill="none"
+        stroke-width="3"
+        d="M27 63L33 63M32 62Q40 57 56 61L55 76Q43 85 33 76ZM56 64Q62 60 68 64M68 61Q80 56 94 60L92 75Q78 83 70 74ZM94 62L102 59"
+      />
+    )}
+    {look === 'bob' || look === 'swoop' ? (
+      <path fill="var(--skin)" d="M62 59Q65 70 74 85Q70 91 59 87" />
+    ) : (
+      <path fill="none" d="M62 65Q62 78 56 86Q60 90 67 87" />
+    )}
+    {look === 'cloud' && (
+      <path
+        stroke-width="2"
+        stroke="#777777"
+        d="M35 83h.2m5 3h.2m4 -5h.2m36 -1h.2m5 3h.2m5 -6h.2"
+      />
+    )}
+    {look === 'swoop' && (
+      <path fill="#171717" d="M50 96Q56 84 65 92Q73 83 82 93L76 97 65 95 57 99Z" />
+    )}
+    <path class="mouth-work" fill="none" d="M56 100Q65 104 76 96" />
+    <path class="mouth-break" fill="#303030" d="M50 95Q65 101 80 90Q78 111 67 111Q56 110 50 95Z" />
+    {(look === 'crop' || look === 'cap') && (
+      <path
+        fill="none"
+        stroke-width="1.2"
+        d="M36 94l2 3m3 2 2 3m4 1 1 3m5 1 1 3m25 -8 2 -3m3 -2 2 -3"
+      />
+    )}
+  </g>
+</g>
+
+<style>
+  .head,
+  .eyes,
+  .pupils {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .head {
+    transform-origin: 50% 95%;
+    animation: lean 4.8s ease-in-out infinite;
+    animation-delay: var(--beat);
+  }
+  .eyes {
+    animation: blink 4.3s linear infinite;
+    animation-delay: var(--beat);
+  }
+  .pupils {
+    transform: translate(var(--look-x, 0px), var(--look-y, 2px));
+    transition: transform 160ms ease-out;
+  }
+  .mouth-break {
+    display: none;
+  }
+  :global([data-mode='break']) .head {
+    animation-name: laugh;
+    animation-duration: 1.15s;
+  }
+  :global([data-mode='break']) .mouth-work {
+    display: none;
+  }
+  :global([data-mode='break']) .mouth-break {
+    display: block;
+  }
+  @keyframes lean {
+    0%,
+    100% {
+      transform: rotate(-2deg);
+    }
+    55% {
+      transform: translateY(2px) rotate(3deg);
+    }
+  }
+  @keyframes laugh {
+    0%,
+    100% {
+      transform: rotate(-6deg);
+    }
+    45% {
+      transform: translateY(-4px) rotate(4deg);
+    }
+  }
+  @keyframes blink {
+    0%,
+    89%,
+    95%,
+    100% {
+      transform: scaleY(1);
+    }
+    92% {
+      transform: scaleY(0.08);
+    }
+  }
+</style>

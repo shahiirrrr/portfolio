@@ -4,6 +4,7 @@
  * on hover its image zooms to 1.04 and the arrow slides 4px right.
  */
 import { Image } from 'astro:assets';
+import LoopLine from '@/components/ui/LoopLine.astro';
 
 interface Props {
   href: string;
@@ -18,6 +19,7 @@ const { href, title, stack, image } = Astro.props;
 
 <section class="cs-next" aria-labelledby="cs-next-title">
   <a class="cs-next__panel" href={href} data-reveal>
+    <LoopLine class="cs-next__loop" />
     <div class="cs-next__text">
       <p class="cs-next__label text-mono">
         NEXT PROJECT{' '}
@@ -53,9 +55,23 @@ const { href, title, stack, image } = Astro.props;
     margin-inline: auto;
     padding: var(--space-8) var(--space-6);
     gap: var(--space-8);
+    position: relative;
     overflow: hidden;
     color: var(--color-text-inverse);
     background-color: var(--color-bg-cream);
+  }
+
+  /* Leads the eye from the title towards the next project. */
+  .cs-next__panel > .cs-next__loop {
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 9rem;
+  }
+
+  .cs-next__text,
+  .cs-next__image {
+    position: relative;
   }
 
   .cs-next__text {
@@ -118,6 +134,13 @@ const { href, title, stack, image } = Astro.props;
   }
 
   @media (min-width: 48em) {
+    .cs-next__panel > .cs-next__loop {
+      top: -2rem;
+      right: auto;
+      left: 27%;
+      width: min(36%, 30rem);
+    }
+
     .cs-next__panel {
       flex-direction: row;
       align-items: center;

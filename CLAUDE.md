@@ -17,7 +17,9 @@ Shahir's personal portfolio (frontend engineer, Wayanad, Kerala): a fast, static
 SEO-first site implemented from the Figma file **shahir-exp** (file key `ahmPUEl0mRLfkBvTQIt9qB`,
 page "08 Final"). **Figma is the source of truth for every visual decision**; its "Dev Notes" frames
 (above each page frame) define behaviour and animation. Read the relevant frame and its dev notes
-before changing a page.
+before changing a page. Owner-approved layout changes where Figma was intentionally not updated:
+the About statement and the career numbers (moved from Home) share one bento panel under the
+hero (`sections/about/ProfilePanel.astro`, numbers in `ABOUT_STATS`).
 
 Pages: Home `/`, Work `/work/`, case studies `/work/<slug>/`, About `/about/` (Stack section is
 `/about/#stack`), Contact `/contact/`, 404.
@@ -56,12 +58,12 @@ src/
 ├── content/projects/    one Markdown file per project (filename = slug)
 ├── assets/              icons/ (+ icons/tech/), images/ (portrait, experience, projects, shapes, dial, …)
 ├── styles/              global.css (entry, layers), variables.css (tokens), utilities.css
-├── scripts/animations/  core.ts (GSAP setup), smooth-scroll.ts (Lenis + scroll helpers), reveal.ts (declarative scroll effects), ink-field.ts (WebGL2 hero ink), <page>-<effect>.ts
+├── scripts/animations/  core.ts (GSAP setup), smooth-scroll.ts (Lenis + scroll helpers), reveal.ts (declarative scroll effects), <page>-<effect>.ts
 ├── layouts/             BaseLayout (document shell, fonts) → PageLayout (header/main/footer, smooth-scroll.ts + reveal.ts)
 ├── components/
 │   ├── common/          Seo, Button, Chip, Stat
 │   ├── layout/          Header (fixed), MobileMenu (<dialog>), Footer
-│   ├── ui/              FolderPanel, ExperienceCard, ProjectCard, …
+│   ├── ui/              FolderPanel, ProjectCard, …
 │   └── sections/        home/, work/, about/, case-study/, contact/, not-found/
 └── pages/               index, work/ (index + [slug]), about/, contact/, 404, robots.txt.ts
 public/                  favicon.svg, images/og-default.png
@@ -69,8 +71,7 @@ public/                  favicon.svg, images/og-default.png
 ```
 
 Data flow: `config/` + `data/` + `content/` → `utils/` → pages → sections → ui/common components.
-Pages pass `seo`, `jsonLd`, and optionally `headerTheme="light"` + `hero="overlay"` (Home only:
-white hero under a transparent header) to `PageLayout`.
+Pages pass `seo`, `jsonLd`, and optional header theme and hero positioning to `PageLayout`.
 
 ## 4. Folder responsibilities
 
@@ -178,31 +179,22 @@ Do not create empty folders or placeholder files "for later".
 Motion is specified per section in the Figma "Dev Notes" frames — implement what they say, nothing more.
 
 - **Shared setup:** import `gsap`, `ScrollTrigger`, `SplitText` and the media-query constants (`MOTION_OK`, `MOTION_REDUCED`, `DESKTOP`, `MOBILE`, `CAN_HOVER`) from `src/scripts/animations/core.ts`, which registers the plugins. Extra plugins (Flip, ScrambleText) are registered in the module that uses them.
-- **Declarative effects first** (`reveal.ts`, loaded on every page by `PageLayout`): `data-reveal`, `data-reveal-group` + `data-reveal-item` (`data-y`, `data-stagger`), `data-word-reveal` (`data-start`, `data-end`), `data-line-reveal` (`="load"` for on-load), `data-count`.
+- **Declarative effects first** (`reveal.ts`, loaded on every page by `PageLayout`): `data-reveal`, `data-reveal-group` + `data-reveal-item` (`data-y`, `data-stagger`), `data-word-reveal` (`data-start`, `data-end`), `data-line-reveal` (`="load"` for on-load), `data-count`, `data-draw` (SVG paths with `pathLength="1"` draw in once).
 - **Bespoke effects** live in `src/scripts/animations/<page>-<effect>.ts`, export an init function scoped to a root element, and are imported from the owning component's `<script>` — never from a layout.
-- **Smooth scrolling** (owner-requested, the one global exception to "implement nothing more"): `smooth-scroll.ts` is loaded by `PageLayout` and runs a single Lenis instance on GSAP's ticker, only for mouse/trackpad devices with motion allowed — touch devices and reduced motion scroll natively. Never call `window.scrollTo`/`scrollBy` on the page, set `style.overflow` or create another Lenis; use its helpers: `scrollToY()`, `lockScroll()`/`unlockScroll()` (modals; pass a holder name for an independent lock, e.g. the hero intro's, so locks don't release each other), `refreshScroll()` (after anything changes page height; never call `ScrollTrigger.refresh()` directly). Tune scroll-linked effects per input with the exported `SMOOTH_SCROLL` query (Lenis active → `scrub: true`; native/touch → keep a numeric scrub). Inner scroll areas opt out with `data-lenis-prevent` (or `-horizontal` for horizontal rails); a modal that scrolls itself must have `data-lenis-prevent`, because a stopped Lenis cancels all wheel/touch events otherwise.
+- **Smooth scrolling** (owner-requested, the one global exception to "implement nothing more"): `smooth-scroll.ts` is loaded by `PageLayout` and runs a single Lenis instance on GSAP's ticker, only for mouse/trackpad devices with motion allowed — touch devices and reduced motion scroll natively. Never call `window.scrollTo`/`scrollBy` on the page, set `style.overflow` or create another Lenis; use its helpers: `scrollToY()`, `lockScroll()`/`unlockScroll()` (pass a holder name for independent locks), `refreshScroll()` (after anything changes page height; never call `ScrollTrigger.refresh()` directly). Tune scroll-linked effects per input with the exported `SMOOTH_SCROLL` query (Lenis active → `scrub: true`; native/touch → keep a numeric scrub). Inner scroll areas opt out with `data-lenis-prevent` (or `-horizontal` for horizontal rails); a modal that scrolls itself must have `data-lenis-prevent`, because a stopped Lenis cancels all wheel/touch events otherwise.
 - **Card → case study transition** (owner-requested, the second exception): clicking a Home rail card lifts it, fades the section, expands it to a full-screen frame (`home-card-transition.ts`), then navigates; the case study opens on the identical frame and hands it over in place to the full-screen hero, which shows the same card image (`card.image`; the dedicated `caseStudy.cover` is used for the social preview) (`case-study-enter.ts`). For this the case study hero is an owner-approved redesign of Figma "01 Hero" + "02 Cover" (Figma intentionally not updated): `CaseHero` is a full-bleed, full-screen project image with the title over it (on scroll it recedes into a rounded panel, `case-study-hero.ts`), and `CaseIntro` holds the subtitle and facts below it. Both draw in `ui/CardStage.astro` with shared geometry in `card-stage.ts` (clip-path box + uniformly scaled image — never stretch, never animate layout). The hand-off is a `sessionStorage` record read by the `BaseLayout` bootstrap, which marks `html.card-enter` before first paint; `introDelay()` in `core.ts` holds on-load intros until the frame starts settling. Always pass clip shapes as explicit from/to strings (browsers shorten computed `inset()`). The page switch itself is a cross-document view transition (`@view-transition` in `global.css`): it holds the Home frame until `case-study-enter.ts` adds `card-ready` (the frame image can paint), so a slow image never shows as a black cut; on-load intros wait for it via `onIntroReady()` in `core.ts`. The bootstrap's `pageswap`/`pagereveal` handlers skip the view transition for every other navigation — keep it that way. Reduced motion, modified clicks, direct visits and no JS get plain navigation; the back/forward cache plays the expansion in reverse.
-- **Home hero "Negative"** (owner-requested, the third exception; Figma intentionally not updated): a raw WebGL2 ink field (`ink-field.ts` + `ink-field-shaders.ts`, no library) on one `<canvas data-hero-ink>`. `home-hero-negative.ts` plays three acts on it:
-  - **Develop**, in cover mode (`data-cover`): the canvas sits on top and paints `--color-bg`. A white drop lands on the portrait, throws out splash droplets that fuse back in (smooth min), and spreads to uncover the hero. Each letter rises when the edge reaches it.
-  - **Play**: the canvas sits above the portrait with `mix-blend-mode: difference`, and its ink colour is white minus `--color-bg`. Pointer strokes leave a curling trail that paints everything in negative, including the photo. Letters hang on springs in `home-hero-letters.ts`.
-  - **Flood**: a scrubbed ScrollTrigger raises the ink so the hero hands over to the dark marquee, and it flips the header to `data-theme="dark"` once ink reaches it. **The flood never inverts the photo** (owner decision). The shader keeps it out of a shield texture rasterised from the portrait's own `portrait-mask.svg`, and the `MASK_*` constants mirror Hero.astro's `mask-size`/`mask-position`.
-
-  Rules:
-  - `home-hero.ts` dynamic-imports the module only with motion allowed, after the portrait (the LCP image, which stays a normal `<Image>`) has decoded and fonts are ready.
-  - The dark start state is `Hero.astro`'s `::after`. It is gated on the hero-local `data-hero-ready`, not on the global `motion-ready`, which other sections set early, and it has a CSS-only 2.5s failsafe.
-  - Without WebGL2, or with software rendering (`failIfMajorPerformanceCaveat`), the classic GSAP intro runs instead. Reduced motion gets a plain fade.
-  - Back/forward loads skip the develop act. Rendering pauses off-screen and when idle.
-  - The page is scroll-locked (holder `home-hero-intro`) from load until the intro has played — the develop act's ground is clear and every letter has risen, or the classic intro has ended — with an 8s failsafe. A reload or back/forward load that restores a scrolled position (Home saves `scrollY` to `sessionStorage` on `pagehide`, since the browser restores it only after the script runs) plays no intro and takes no lock.
+- **Home hero** uses a panorama extended from the owner’s photograph, with an original-photo crop on mobile, an oversized name and a short profile below the standard header. The hero renders on first paint and allows immediate scrolling.
 
 - **Smaller owner-requested effects** (Figma intentionally not updated):
   - Home capability folders (`ui/FolderPanel.astro`, CSS only): on hover, or a tap or keyboard press on the arrow button, the flap tips forward and the `tools` logos from `data/home.ts` rise out of it.
-  - Home experience cards (`ui/ExperienceCard.astro`, CSS only): on hover a glossy diagonal sheen sweeps across the card once, and the artwork zooms slightly.
   - CTA email (`sections/home/ContactCta.astro`, CSS only): on hover or focus, the letters roll up and are replaced by a `text-shadow` copy, while the underline wipes out and back in.
   - CTA "headline runner" (`sections/home/HeadlineRunner.astro` + `home-cta-runner.ts`, level from `home-cta-runner-level.ts`; canvas 2D above the headline, pointer-events none): a pixel figure auto-runs along the letter tops of the CTA headline and then the email address (glyphs scanned from an offscreen canvas). Space / ↑ / tap jumps (hold for higher); gaps between words drop him out, a line end carriage-returns to the next (after the headline, a drop onto the email), and from the email he leaps (desktop) or drops (mobile) onto the "Start a project" button, the finish, which gets a pixel selection box. Eight optional pickups; the best time is kept in `localStorage`; a finished run offers a mailto with the time in the subject. Only renders on screen; no game with reduced motion or without JS.
+  - Orange loop line (`ui/LoopLine.astro`, drawn in by `data-draw`): a single `--work-accent` sweep with one loop, used only in the case study "Next project" panel (owner removed it from Home). Keep it rare so it stays special.
+  - About "My everyday tools" (`sections/about/Stack.astro` + `about-stack.ts`): selecting a tool (or hovering it with a mouse) draws curved lines to the other tools in its `STACK` group (desktop only), dims the rest, and shows the group and the tool's `use` line in a caption (all sizes; hidden without JS). With motion allowed, the tools burst out from the heading when the section scrolls into view, then drift gently while it is on screen. Lines follow dragged tools. Reduced motion: lines and caption, no entrance or drift.
   - Footer wordmark (`footer-wordmark.ts` + `layout/FooterMascot.astro`): a line-drawn figure throws a rope onto the S, shoulders it and hauls the letters in, hops along their tops to the R (each letter turns white as he lands), hops back to the I (which dims as he lands) and sits on it. The figure is posed by tweening joint angles written as SVG `rotate()` attributes. Reduced motion shows him already seated; without JS there is no figure.
 - Always `gsap.matchMedia()`: everything inside `MOTION_OK`; reduced motion = static or a plain fade; return cleanup (`mm.revert()`).
 - **On-load intros** mark their elements `data-intro`: CSS hides them only while `html.js:not(.motion-ready)`. The script calls `markMotionReady()` after setting start states, on every code path; `BaseLayout` adds `motion-ready` after 2.5s as a failsafe.
-- Progressive enhancement: without JS (or with reduced motion) everything is visible and usable — e.g. the process dial falls back to a plain step list, the marquee to wrapped rows, filters to the full list.
+- Progressive enhancement: without JS (or with reduced motion) everything is visible and usable — e.g. the process dial falls back to a plain step list, filters to the full list.
 - Animate `transform`/`opacity`/`clip-path` only. CSS for simple hovers. Animations must not delay the LCP image.
 
 ## 14. Naming conventions

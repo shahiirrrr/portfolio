@@ -1,0 +1,145 @@
+---
+/**
+ * About profile bento (owner-approved redesign, Figma not updated): the statement,
+ * intro and actions in one cream tile, the four career numbers in square tiles
+ * coloured like the Home "How I build" puzzle. Each number is its own <dl> so the
+ * tiles can sit anywhere in the grid.
+ */
+import Stat from '@/components/common/Stat.astro';
+import { ABOUT_HERO, ABOUT_STATS } from '@/data/about';
+
+const TONES = ['orange', 'yellow', 'pink', 'violet'] as const;
+
+// The closing full stop takes the accent colour, like the site's other headings.
+const statement = ABOUT_HERO.title.replace(/\.$/, '');
+---
+
+<section class="profile" aria-labelledby="profile-heading">
+  <div class="profile__grid" data-reveal-group data-y="24">
+    <div class="tile tile--lead" data-reveal-item>
+      <h2 class="profile__statement" id="profile-heading">
+        {statement}
+        <span class="profile__period">.</span>
+      </h2>
+      <p class="profile__intro">{ABOUT_HERO.intro}</p>
+      <div class="profile__actions">
+        <a class="profile__contact" href={ABOUT_HERO.primaryCta.href}>
+          {ABOUT_HERO.primaryCta.label}
+        </a>
+        <a href="/work/">Explore my work</a>
+      </div>
+    </div>
+    {ABOUT_STATS.map((stat, i) => (
+      <dl
+        class="tile tile--stat"
+        style={`--tone:var(--color-tone-${TONES[i % TONES.length]})`}
+        data-reveal-item
+      >
+        <Stat {...stat} />
+      </dl>
+    ))}
+  </div>
+</section>
+
+<style>
+  .profile {
+    padding-block-end: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  /* Full bleed: the tiles run edge to edge, split by thin gutters of page colour. */
+  .profile__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+
+  .tile {
+    margin: 0;
+    padding: clamp(1.25rem, 2.4vw, 2.25rem) var(--container-gutter);
+  }
+  .tile :focus-visible {
+    outline-color: currentColor;
+  }
+
+  .tile--lead {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    background: var(--color-bg-cream);
+    color: var(--color-text-inverse);
+  }
+
+  /* Grid so the stat fills the tile and its label settles at the bottom. */
+  .tile--stat {
+    display: grid;
+    background: var(--tone);
+    color: var(--color-text-on-tone);
+  }
+
+  .profile__statement {
+    max-width: 18ch;
+    font-size: clamp(2rem, 3.6vw, 3.75rem);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .profile__period {
+    color: var(--work-accent);
+  }
+  /* Statement at the top; intro and actions settle at the bottom of the tile. */
+  .profile__intro {
+    max-width: 48ch;
+    margin-top: auto;
+    padding-top: var(--space-6);
+    color: color-mix(in srgb, currentColor 72%, transparent);
+    font-size: var(--text-md);
+    line-height: var(--leading-body-sm);
+    text-wrap: pretty;
+  }
+  .profile__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .profile__actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .profile__actions .profile__contact {
+    padding: var(--space-2) var(--space-6);
+    background: var(--color-text-inverse);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* Desktop bento: lead tile top-left, two numbers stacked beside it, two below. */
+  @media (min-width: 64em) {
+    /* One screen tall: the lead tile takes two rows, the bottom numbers one. */
+    .profile__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      min-height: 100svh;
+    }
+    .tile--lead {
+      grid-column: 1 / 5;
+      grid-row: 1 / 3;
+    }
+    .tile--stat:nth-of-type(1),
+    .tile--stat:nth-of-type(2) {
+      grid-column: 5 / 7;
+    }
+    .tile--stat:nth-of-type(3) {
+      grid-column: 1 / 4;
+    }
+    .tile--stat:nth-of-type(4) {
+      grid-column: 4 / 7;
+    }
+  }
+</style>

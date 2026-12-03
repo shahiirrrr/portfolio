@@ -35,12 +35,16 @@
   --color-border-strong: #3b3b3b; /* border/strong */
   --color-overlay: rgb(10 10 10 / 0.55); /* pills over imagery */
   --color-scrim: rgb(10 10 10 / 0.88); /* legibility gradient end */
-  --color-sheen: rgb(255 255 255 / 0.22); /* experience card hover sheen */
-  --color-sheen-shadow: rgb(11 11 11 / 0.06); /* …its edges on light artwork */
   --color-header-solid: rgb(11 11 11 / 0.72); /* blurred header background */
   --color-focus: var(--color-accent);
   --work-accent: #ff713d; /* Work and About accent */
   --color-error: #ff6b5b; /* Input Field error helper text */
+  /* Bright tones of the Home "How I build" puzzle, reused by the About profile tiles. */
+  --color-tone-orange: #fc7247;
+  --color-tone-yellow: #fecd4c;
+  --color-tone-pink: #f68cc9;
+  --color-tone-violet: #a68cfc;
+  --color-text-on-tone: #151210; /* text on the tones above */
 
   /* ---- Typography: families (font files are configured in astro.config.ts) ---- */
   --font-sans: var(--font-manrope), system-ui, sans-serif;
@@ -147,7 +151,6 @@
   --duration-base: 300ms;
   --duration-medium: 350ms;
   --duration-slow: 500ms;
-  --duration-sheen: 900ms; /* experience card hover sweep */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
   --ease-spring: cubic-bezier(

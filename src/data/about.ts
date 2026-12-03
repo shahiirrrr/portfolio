@@ -19,7 +19,7 @@ import viteIcon from '@/assets/icons/tech/vite.svg';
 import cloudSecurityImage from '@/assets/images/about/learning-cloud-cyber-security.png';
 import computerScienceImage from '@/assets/images/about/learning-computer-science.png';
 import pythonFullStackImage from '@/assets/images/about/learning-python-full-stack.png';
-import type { PanelItem, TechItem } from '@/types';
+import type { PanelItem, StatItem, TechItem } from '@/types';
 
 export const ABOUT_HERO = {
   title: 'I’m Shahir. I build storefronts and web apps.',
@@ -185,5 +185,30 @@ export const LEARNING: LearningItem[] = [
     institution: 'Jetking workshop',
     period: 'Jul 2023',
     image: cloudSecurityImage,
+  },
+];
+
+export const ABOUT_STATS: StatItem[] = [
+  {
+    value: '3+',
+    label: 'Years shipping code',
+    description: 'I built web apps with Python and Django before moving into React and Next.js.',
+  },
+  {
+    value: '20+',
+    label: 'Projects collaborated on',
+    description:
+      'My work includes the Nextbase storefront and the patient booking experience for Ealzo.',
+  },
+  {
+    value: '4',
+    label: 'Teams worked with',
+    description: 'I’ve built software with Regional, Synnefo, Neopraxis and now Noviindus.',
+  },
+  {
+    value: '3',
+    label: 'Certifications earned',
+    description:
+      'Alongside my computer science degree, I studied full-stack Python and cloud security.',
   },
 ];
