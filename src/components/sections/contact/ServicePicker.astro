@@ -127,6 +127,23 @@ const choices = ['', ...CONTACT_NEEDS, 'Other enquiry'];
   details[open] summary::after {
     transform: translateY(2px) rotate(225deg);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after {
+      transition: transform 160ms ease-out;
+    }
+    /* Browsers with discrete transitions keep the native popup painted through its exit. */
+    @supports (transition-behavior: allow-discrete) and selector(details::details-content) {
+      details::details-content {
+        opacity: 0;
+        transition:
+          opacity 150ms ease-out,
+          content-visibility 150ms allow-discrete;
+      }
+      details[open]::details-content {
+        opacity: 1;
+      }
+    }
+  }
   fieldset {
     position: absolute;
     inset: 100% 0 auto;

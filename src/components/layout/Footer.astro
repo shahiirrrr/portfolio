@@ -82,6 +82,7 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
   }
 
   .site-footer__inner {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     padding-block: clamp(1.5rem, 3vw, 3rem) 0.625rem;
@@ -162,7 +163,7 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
   .site-footer__wordmark {
     /* Sized so the wordmark spans the content width in both frames. */
     font-family: var(--font-wordmark);
-    font-size: min(18.63vw, 16.769rem);
+    font-size: 20.5cqi;
     font-weight: var(--weight-extrabold);
     line-height: 0.85;
     letter-spacing: -0.02em;

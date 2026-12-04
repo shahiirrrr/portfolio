@@ -37,7 +37,7 @@ export function initCaseStudyHero(root: HTMLElement): () => void {
 
       if (!panel) return;
       // Lenis already smooths wheel input; native (touch) scrolling keeps a little lag.
-      const scrub = window.matchMedia(SMOOTH_SCROLL).matches ? true : 0.5;
+      const scrub = window.matchMedia(SMOOTH_SCROLL).matches ? true : 0.15;
       const timeline = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub },

@@ -26,23 +26,25 @@ export function initRail(root: HTMLElement): () => void {
     return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
   };
 
+  if (!items.length) return () => {};
+  let stride = 0;
+  let max = 0;
   let frame = 0;
   const update = () => {
     frame = 0;
-    const max = track.scrollWidth - track.clientWidth;
-    const progress = max > 0 ? Math.min(1, Math.max(0, track.scrollLeft / max)) : 0;
-    const atEnd = max <= 0 || track.scrollLeft >= max - 1;
-    const active = atEnd
-      ? items.length - 1
-      : Math.min(items.length - 1, Math.round(track.scrollLeft / step()));
+    const left = track.scrollLeft;
+    const progress = max > 0 ? Math.min(1, Math.max(0, left / max)) : 0;
+    const atEnd = max <= 0 || left >= max - 1;
+    const active = atEnd ? items.length - 1 : Math.min(items.length - 1, Math.round(left / stride));
 
     // The fill always shows at least the first card's share (25% for four cards).
     if (fill) {
       const share = 1 / items.length;
       fill.style.transform = `scaleX(${share + (1 - share) * progress})`;
     }
-    if (count) count.textContent = `${pad(active + 1)} / ${pad(items.length)}`;
-    if (prev) prev.disabled = track.scrollLeft <= 1;
+    const label = `${pad(active + 1)} / ${pad(items.length)}`;
+    if (count && count.textContent !== label) count.textContent = label;
+    if (prev) prev.disabled = left <= 1;
     if (next) next.disabled = atEnd;
   };
 
@@ -51,21 +53,28 @@ export function initRail(root: HTMLElement): () => void {
   };
   const scrollByCard = (direction: 1 | -1) => () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollBy({ left: direction * step(), behavior: reduced ? 'auto' : 'smooth' });
+    track.scrollBy({ left: direction * stride, behavior: reduced ? 'auto' : 'smooth' });
   };
   const onPrev = scrollByCard(-1);
   const onNext = scrollByCard(1);
 
   track.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  const measure = () => {
+    max = track.scrollWidth - track.clientWidth;
+    stride = Math.max(1, step());
+    onScroll();
+  };
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(track);
+  for (const item of items) sizes.observe(item);
   prev?.addEventListener('click', onPrev);
   next?.addEventListener('click', onNext);
-  update();
+  measure();
 
   return () => {
     cancelAnimationFrame(frame);
     track.removeEventListener('scroll', onScroll);
-    window.removeEventListener('resize', onScroll);
+    sizes.disconnect();
     prev?.removeEventListener('click', onPrev);
     next?.removeEventListener('click', onNext);
   };

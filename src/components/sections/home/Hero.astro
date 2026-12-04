@@ -19,7 +19,7 @@ const mobile = await getImage({ src: portrait, widths: [360, 576, 864, portrait.
       src={panorama}
       alt="Shahir standing in a field at sunset, looking toward the hills."
       widths={[768, 1080, 1440, panorama.width]}
-      sizes="(min-width: 90em) 1304px, 94vw"
+      sizes="(min-width: 48em) 100vw, 94vw"
       loading="eager"
       fetchpriority="high"
     />
@@ -143,6 +143,18 @@ const mobile = await getImage({ src: portrait, widths: [360, 576, 864, portrait.
   .hero__links a:hover,
   .hero__links a:focus-visible {
     text-decoration-color: currentColor;
+  }
+
+  @media (min-width: 48em) and (min-height: 30.01em), (min-width: 60.01em) {
+    .hero {
+      padding-inline: 0;
+    }
+    .hero__landscape {
+      border-radius: 0;
+    }
+    .hero__caption {
+      padding-inline: var(--container-gutter);
+    }
   }
 
   @media (min-width: 48em), (min-width: 32em) and (orientation: landscape) {

@@ -7,8 +7,6 @@
 /* ---- Layout ---- */
 .container {
   width: 100%;
-  max-width: calc(var(--container-default) + 2 * var(--container-gutter));
-  margin-inline: auto;
   padding-inline: var(--container-gutter);
 }
 
