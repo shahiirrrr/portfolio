@@ -33,12 +33,12 @@ const LIFT_TILT = 5;
 /** Stage opacity before the hand-off: drawn by the browser, invisible to the eye. */
 const PREPAINT = 0.001;
 /** Seconds. */
-const LIFT = 0.3;
-const EXPAND = 0.85;
+const LIFT = 0.16;
+const EXPAND = 0.44;
 /** Soft ends, so the hand-off to the case study doesn't stall on a long ease tail. */
 const EXPAND_EASE = 'power1.inOut';
 /** Longest wait (ms) for the full-size image before navigating anyway. */
-const IMAGE_WAIT = 300;
+const IMAGE_WAIT = 120;
 
 const decoded = new Map<string, Promise<void>>();
 
@@ -102,7 +102,7 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
     gsap.set([frame, clip, image], { clearProps: 'all' });
     stage.removeAttribute('data-active');
     stage.style.removeProperty('--card-stage-image');
-    unlockScroll();
+    unlockScroll('project-card');
   };
 
   const leave = async (href: string, imageUrl: string, fallbackUrl: string): Promise<void> => {
@@ -146,7 +146,7 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
     void preload(imageUrl);
 
     // Measure everything once, before anything moves.
-    lockScroll();
+    lockScroll('project-card');
     stage.setAttribute('data-active', '');
     stage.style.setProperty('--card-stage-image', `url("${imageUrl}"), url("${fallbackUrl}")`);
     const stageBox = toBox(stage.getBoundingClientRect());
@@ -220,12 +220,12 @@ export function initCardTransition(root: HTMLElement, stage: HTMLElement): () =>
       )
       .to(copyCaption, { y: 0, duration: LIFT, ease: 'power2.out' }, 0)
       .to(copyImage, { scale: 1, duration: LIFT, ease: 'power2.out' }, 0)
-      .to(others, { autoAlpha: 0, y: 16, duration: 0.4, ease: 'power2.out' }, 0.05)
+      .to(others, { autoAlpha: 0, y: 16, duration: 0.24, ease: 'power2.out' }, 0.05)
       // 2. Expand: the stage (identical at this moment) takes over from the copy.
       .set([frame, clip], { opacity: 1 }, LIFT)
       .set(copyCover, { autoAlpha: 0 }, LIFT)
       .set(copy, { backgroundColor: 'transparent' }, LIFT)
-      .to(copyCaption, { autoAlpha: 0, y: 48, duration: 0.4, ease: 'power2.in' }, LIFT)
+      .to(copyCaption, { autoAlpha: 0, y: 48, duration: 0.24, ease: 'power2.in' }, LIFT)
       .fromTo(
         frame,
         { clipPath: frameStart },

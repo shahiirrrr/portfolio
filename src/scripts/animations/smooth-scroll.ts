@@ -16,8 +16,8 @@ import Lenis from 'lenis';
 
 import { CAN_HOVER, gsap, MOTION_OK, ScrollTrigger } from './core.ts';
 
-/** Glide strength per 60 Hz frame (Lenis default 0.1). Lower is silkier. */
-const LERP = 0.075;
+/** A short wheel glide that responds promptly to changes in direction. */
+const LERP = 0.12;
 
 /** Where Lenis runs: mouse/trackpad devices with motion allowed. */
 export const SMOOTH_SCROLL = `${MOTION_OK} and ${CAN_HOVER}`;
@@ -109,7 +109,13 @@ export function unlockScroll(holder = 'default'): void {
   lenis?.start();
 }
 
-/** Re-measure scroll positions after content changes the page height. */
+let refreshFrame = 0;
+
+/** Combine layout changes in the same frame into one trigger measurement. */
 export function refreshScroll(): void {
-  ScrollTrigger.refresh();
+  if (refreshFrame) return;
+  refreshFrame = requestAnimationFrame(() => {
+    refreshFrame = 0;
+    ScrollTrigger.refresh();
+  });
 }

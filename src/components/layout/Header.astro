@@ -60,18 +60,25 @@ const { pathname } = Astro.url;
 
   if (header) {
     const hero = document.querySelector<HTMLElement>('[data-header-hero]');
-    let lastY = window.scrollY;
-
+    let lastY = Math.max(0, window.scrollY);
+    let solidAfter = 80;
     const update = () => {
-      const y = window.scrollY;
-      // Past the hero (minus the header's own height) when there is one, else 80px.
-      const solidAfter = hero ? hero.offsetHeight - header.offsetHeight : 80;
-      header.classList.toggle('is-hidden', y > lastY && y > 120);
+      const y = Math.max(0, window.scrollY);
       header.classList.toggle('is-solid', y > solidAfter);
-      lastY = y;
+      // Ignore small reversals from a resting finger or trackpad.
+      if (y <= 120 || Math.abs(y - lastY) >= 8) {
+        header.classList.toggle('is-hidden', y > 120 && y > lastY);
+        lastY = y;
+      }
     };
-
-    update();
+    const measure = () => {
+      solidAfter = hero ? hero.offsetHeight - header.offsetHeight : 80;
+      update();
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(header);
+    if (hero) sizes.observe(hero);
+    measure();
     window.addEventListener('scroll', update, { passive: true });
   }
 </script>

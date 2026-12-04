@@ -116,7 +116,6 @@
   --space-section: var(--space-24);
 
   /* ---- Layout ---- */
-  --container-default: 81.5rem; /* 1304 — content width at 1440 */
   --container-gutter: clamp(1.25rem, 0.136rem + 4.571vw, 4.25rem); /* 20 → 68 */
   --panel-gutter: clamp(
     0.75rem,
@@ -169,6 +168,7 @@
 
 @media (min-width: 48em) {
   :root {
+    --container-gutter: clamp(1.25rem, 2.25vw, 2.5rem);
     --header-height: 3.25rem; /* 52 */
     --header-offset: 5.25rem; /* 84 */
   }

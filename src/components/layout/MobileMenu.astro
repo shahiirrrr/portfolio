@@ -2,7 +2,7 @@
 /**
  * Full-screen mobile menu (Figma: Mobile Menu). A native <dialog>, so focus is
  * trapped, the page behind is inert, Esc closes it and focus returns to the
- * Menu button. Opens as a circle expanding from the Menu button.
+ * Menu button. The panel and links ease into view together.
  */
 import arrowIcon from '@/assets/icons/arrow-up-right-md.svg';
 import closeIcon from '@/assets/icons/close-dark.svg';
@@ -71,27 +71,24 @@ const { pathname } = Astro.url;
   const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]');
 
   if (menu && openButton) {
-    // Circle origin: the centre of the Menu button (design: 44px from the top-right corner).
-    const origin = 'at calc(100% - 44px) 44px';
     let timeline: gsap.core.Timeline | undefined;
 
-    const mm = gsap.matchMedia();
-    mm.add(MOTION_OK, () => {
+    gsap.matchMedia().add(MOTION_OK, () => {
       timeline = gsap
         .timeline({ paused: true, onReverseComplete: () => menu.close() })
         .fromTo(
           menu,
-          { clipPath: `circle(0% ${origin})` },
-          { clipPath: `circle(150% ${origin})`, duration: 0.7, ease: 'power3.inOut' },
+          { opacity: 0, y: -12 },
+          { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' },
+          0,
         )
         .from(
           menu.querySelectorAll('[data-menu-link]'),
-          { yPercent: 100, opacity: 0, stagger: 0.06, duration: 0.6, ease: 'power3.out' },
-          '-=0.3',
-        )
-        .from(menu.querySelector('[data-menu-contact]'), { opacity: 0, y: 16 }, '-=0.3');
-
+          { y: 10, stagger: 0.02, duration: 0.2, ease: 'power2.out' },
+          0.03,
+        );
       return () => {
+        if (timeline?.reversed() && menu.open) menu.close();
         timeline = undefined;
       };
     });
@@ -99,13 +96,13 @@ const { pathname } = Astro.url;
     const open = () => {
       menu.showModal();
       openButton.setAttribute('aria-expanded', 'true');
-      lockScroll();
+      lockScroll('mobile-menu');
       timeline?.timeScale(1).play(0);
     };
 
     const close = () => {
       // Closing plays the opening in reverse, faster.
-      if (timeline) timeline.timeScale(1.8).reverse();
+      if (timeline && timeline.time() > 0) timeline.timeScale(1.4).reverse();
       else menu.close();
     };
 
@@ -120,10 +117,12 @@ const { pathname } = Astro.url;
     });
 
     menu.addEventListener('close', () => {
+      if (menu.open) return;
+      timeline?.pause(0);
       openButton.setAttribute('aria-expanded', 'false');
-      unlockScroll();
+      unlockScroll('mobile-menu');
       // Safari does not focus buttons on click, so the dialog has nothing to restore.
-      if (!menu.contains(document.activeElement) && document.activeElement !== openButton) {
+      if (openButton.getClientRects().length && document.activeElement !== openButton) {
         openButton.focus({ preventScroll: true });
       }
     });

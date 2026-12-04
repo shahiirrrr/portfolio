@@ -15,18 +15,18 @@ import { gsap, MOTION_OK } from './core.ts';
 import { lockScroll, unlockScroll } from './smooth-scroll.ts';
 
 /** Seconds. */
-const SETTLE = 1.1;
+const SETTLE = 0.48;
 /** Moves from the first frame (the card ended on a slow stop), then glides into the cover. */
 const SETTLE_EASE = 'power3.out';
 /** Hand-off from the frame to the hero image (the same picture), early in the settle. */
-const FADE = 0.5;
-const FADE_AT = 0.2;
+const FADE = 0.24;
+const FADE_AT = 0.12;
 /**
  * Longest wait (ms) for the frame image before revealing and settling anyway.
  * Where page transitions are supported the browser keeps showing the Home
  * frame meanwhile (global.css caps that hold at 1.2s).
  */
-const IMAGE_WAIT = 1000;
+const IMAGE_WAIT = 250;
 /** Lets the 0.1s page reveal finish before the frame starts to move. */
 const SETTLE_DELAY = 0.1;
 
@@ -42,7 +42,7 @@ export function initCaseStudyEnter(stage: HTMLElement, target: HTMLElement): voi
   const finish = (): void => {
     html.classList.remove('card-enter', 'card-entering', 'card-ready');
     if (clip && image) gsap.set([stage, clip, image], { clearProps: 'all' });
-    unlockScroll();
+    unlockScroll('case-entry');
   };
 
   if (!clip || !image || !window.matchMedia(MOTION_OK).matches) {
@@ -50,7 +50,7 @@ export function initCaseStudyEnter(stage: HTMLElement, target: HTMLElement): voi
     return;
   }
 
-  lockScroll();
+  lockScroll('case-entry');
   const loader = new Image();
   const url = html.dataset.cardStage;
   if (url) loader.src = url;

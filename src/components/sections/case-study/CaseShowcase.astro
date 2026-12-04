@@ -27,7 +27,7 @@ const { heading, items } = Astro.props;
             src={item.image}
             alt={item.alt}
             widths={[480, 800, 1200, 1600, 2160]}
-            sizes="(min-width: 90em) 1304px, 92vw"
+            sizes="(min-width: 48em) 97vw, 92vw"
           />
         </div>
         <div class="cs-showcase__caption" data-reveal>
@@ -103,6 +103,7 @@ const { heading, items } = Astro.props;
   }
 
   .cs-showcase__body {
+    max-width: 65ch;
     font-size: var(--text-base);
     line-height: var(--leading-normal);
   }

@@ -2,9 +2,9 @@
  * Declarative scroll effects shared by every page. Loaded once by PageLayout.
  * Markup opts in with data attributes:
  *
- *   data-reveal                      fade + rise 24px once when scrolled into view
+ *   data-reveal                      fade + rise 16px once when scrolled into view
  *   data-reveal-group                container: its [data-reveal-item] children rise
- *     data-reveal-item               40px with an 80ms stagger (override with
+ *     data-reveal-item               24px with a 50ms stagger (override with
  *                                    data-y="30" data-stagger="0.1" on the group)
  *   data-word-reveal                 words brighten 16% → 100%, scrubbed to scroll
  *                                    (override with data-start / data-end)
@@ -36,9 +36,9 @@ function numberAttr(el: HTMLElement, name: string, fallback: number): number {
 function initRises(): void {
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
     gsap.from(el, {
-      y: 24,
+      y: 16,
       opacity: 0,
-      duration: 0.8,
+      duration: 0.52,
       ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 85%', once: true },
     });
@@ -48,12 +48,12 @@ function initRises(): void {
     const items = group.querySelectorAll<HTMLElement>('[data-reveal-item]');
     if (items.length === 0) return;
     gsap.from(items, {
-      y: numberAttr(group, 'y', 40),
+      y: numberAttr(group, 'y', 24),
       opacity: 0,
-      stagger: numberAttr(group, 'stagger', 0.08),
-      duration: 0.8,
+      stagger: numberAttr(group, 'stagger', 0.05),
+      duration: 0.52,
       ease: 'power3.out',
-      scrollTrigger: { trigger: group, start: 'top 75%', once: true },
+      scrollTrigger: { trigger: group, start: 'top 90%', once: true },
     });
   });
 }

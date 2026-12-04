@@ -325,10 +325,15 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
     let tl: gsap.core.Timeline | undefined;
     const idle: gsap.core.Timeline[] = [];
     let onScreen = false;
-    const tick = (): void => {
-      if (onScreen) render();
+    let active = true;
+    const visible = () => onScreen && !document.hidden;
+    const syncPlayback = () => {
+      if (visible()) gsap.ticker.add(render);
+      else gsap.ticker.remove(render);
+      if (tl && tl.progress() < 1) tl.paused(!visible());
+      for (const loop of idle) loop.paused(!visible() || tl?.progress() !== 1);
     };
-    gsap.ticker.add(tick);
+    document.addEventListener('visibilitychange', syncPlayback);
 
     // Letters wait beyond the right edge of the viewport.
     gsap.set(letters, { x: () => window.innerWidth, transformOrigin: '50% 100%' });
@@ -352,7 +357,7 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
       gsap.set(mascot, { x: startX, y: groundY - h * 1.2, autoAlpha: 0 });
       gsap.set(svg, { scaleX: 1 });
 
-      tl = gsap.timeline({ onComplete: () => idle.forEach((t) => t.play()) });
+      tl = gsap.timeline({ paused: !visible(), onComplete: syncPlayback });
 
       // The S slides into view; he drops in, absorbs the landing and squares up.
       tl.to(letters, { x: peek, duration: 0.8, ease: 'power3.out', stagger: 0.03 })
@@ -576,11 +581,7 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
       end: 'bottom top',
       onToggle: (self) => {
         onScreen = self.isActive;
-        if (tl?.progress() !== 1) return;
-        for (const t of idle) {
-          if (onScreen) t.play();
-          else t.pause();
-        }
+        syncPlayback();
       },
     });
 
@@ -590,13 +591,18 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
       start: 'top bottom',
       once: true,
       onEnter: () => {
-        void document.fonts.ready.then(() => context.add(build));
+        void document.fonts.ready.then(() => {
+          if (active) context.add(build);
+        });
       },
     });
 
     // Re-fit after a resize: finish the show and re-seat him on the I.
     let resizeCall: gsap.core.Tween | undefined;
+    let stageWidth = stage.clientWidth;
     const onResize = (): void => {
+      if (stage.clientWidth === stageWidth) return;
+      stageWidth = stage.clientWidth;
       resizeCall?.kill();
       resizeCall = gsap.delayedCall(0.2, () => {
         if (!tl) return;
@@ -607,7 +613,9 @@ export function initFooterWordmark(stage: HTMLElement): () => void {
     window.addEventListener('resize', onResize);
 
     return () => {
-      gsap.ticker.remove(tick);
+      active = false;
+      document.removeEventListener('visibilitychange', syncPlayback);
+      gsap.ticker.remove(render);
       window.removeEventListener('resize', onResize);
       resizeCall?.kill();
       rig.on = false;

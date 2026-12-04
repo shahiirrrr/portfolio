@@ -79,38 +79,48 @@ import { LEARNING } from '@/data/about';
     const prev = pager.querySelector<HTMLButtonElement>('[data-education-prev]')!;
     const next = pager.querySelector<HTMLButtonElement>('[data-education-next]')!;
     const status = pager.querySelector<HTMLElement>('[data-education-position]')!;
-    const target = (card: HTMLElement) =>
-      Math.min(card.offsetLeft - cards[0]!.offsetLeft, rail.scrollWidth - rail.clientWidth);
+    let stops: number[] = [];
     let current = 0;
     const sync = () => {
-      pager.hidden = rail.scrollWidth <= rail.clientWidth + 1;
       if (pager.hidden) return;
-      current = cards.reduce(
-        (best, card, i) =>
-          Math.abs(target(card) - rail.scrollLeft) <
-          Math.abs(target(cards[best]!) - rail.scrollLeft)
-            ? i
-            : best,
-        0,
-      );
+      const left = rail.scrollLeft;
+      let nearest = 0;
+      let distance = Infinity;
+      stops.forEach((stop, index) => {
+        const delta = Math.abs(stop - left);
+        if (delta < distance) {
+          distance = delta;
+          nearest = index;
+        }
+      });
+      current = nearest;
       prev.disabled = current === 0;
       next.disabled = current === cards.length - 1;
       const label = `${current + 1} / ${cards.length}`;
       if (status.textContent !== label) status.textContent = label;
     };
     const move = (step: number) => {
-      const card = cards[current + step];
-      if (card)
+      const stop = stops[current + step];
+      if (stop !== undefined)
         rail.scrollTo({
-          left: target(card),
+          left: stop,
           behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
         });
     };
     prev.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     rail.addEventListener('scroll', sync, { passive: true });
-    new ResizeObserver(sync).observe(rail);
-    sync();
+    const measure = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const origin = cards[0]?.offsetLeft ?? 0;
+      stops = cards.map((card) => Math.min(card.offsetLeft - origin, max));
+      pager.hidden = max <= 1;
+      sync();
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(rail);
+    cards.forEach((card) => sizes.observe(card));
+    measure();
   }
 </script>
 

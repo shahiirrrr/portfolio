@@ -65,10 +65,7 @@ export function initAboutStack(root: HTMLElement): void {
   /** Re-trace the current links in place (drag, resize). */
   const trace = () => {
     const active = buttons[shown];
-    if (!active || !matchMedia(WIDE).matches) {
-      links.replaceChildren();
-      return;
-    }
+    if (!active || !matchMedia(WIDE).matches) return;
     const origin = canvas.getBoundingClientRect();
     links.setAttribute('viewBox', `0 0 ${origin.width} ${origin.height}`);
     const from = centre(active, origin);
@@ -149,7 +146,13 @@ export function initAboutStack(root: HTMLElement): void {
       show(selected, true);
     });
     button.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || event.button !== 0 || !matchMedia(WIDE).matches) return;
+      if (
+        event.pointerType === 'touch' ||
+        !event.isPrimary ||
+        event.button !== 0 ||
+        !matchMedia(WIDE).matches
+      )
+        return;
       const bounds = canvas.getBoundingClientRect();
       const box = button.getBoundingClientRect();
       const initialX = parseFloat(button.style.getPropertyValue('--dx')) || 0;

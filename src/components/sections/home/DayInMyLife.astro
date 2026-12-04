@@ -187,19 +187,29 @@ import DeskFriend from './DeskFriend.astro';
       updateMotion();
     }).observe(drawing);
 
-    drawing.addEventListener('pointermove', (event) => {
+    let lookFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    const look = () => {
+      lookFrame = 0;
       if (!scene.hasAttribute('data-playing')) return;
       const box = drawing.getBoundingClientRect();
-      drawing.style.setProperty(
-        '--look-x',
-        `${(6 * (event.clientX - box.left)) / box.width - 3}px`,
-      );
-      drawing.style.setProperty(
-        '--look-y',
-        `${(4 * (event.clientY - box.top)) / box.height - 2}px`,
-      );
-    });
+      drawing.style.setProperty('--look-x', `${(6 * (pointerX - box.left)) / box.width - 3}px`);
+      drawing.style.setProperty('--look-y', `${(4 * (pointerY - box.top)) / box.height - 2}px`);
+    };
+    drawing.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType === 'touch' || !scene.hasAttribute('data-playing')) return;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (!lookFrame) lookFrame = requestAnimationFrame(look);
+      },
+      { passive: true },
+    );
     drawing.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(lookFrame);
+      lookFrame = 0;
       drawing.style.removeProperty('--look-x');
       drawing.style.removeProperty('--look-y');
     });

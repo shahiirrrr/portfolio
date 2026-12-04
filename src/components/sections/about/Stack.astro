@@ -256,7 +256,7 @@ const placements: Record<string, [number, number, number]> = {
       top: var(--y);
       translate: -50% -50%;
       transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--angle));
-      touch-action: none;
+      touch-action: manipulation;
       cursor: grab;
     }
     .token[data-dragging] {
