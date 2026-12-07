@@ -20,6 +20,15 @@ const { seo = {}, jsonLd = [] } = Astro.props;
 <html lang={SITE.locale}>
   <head>
     <meta charset="utf-8" />
+    <!-- Google tag -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND4TJ584"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

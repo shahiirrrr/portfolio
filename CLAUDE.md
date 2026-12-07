@@ -94,7 +94,7 @@ Do not create empty folders or placeholder files "for later".
 
 - Static output only. Do not add an adapter, `prerender = false`, or server endpoints without the owner's approval.
 - Astro components by default. Do not add React/Vue/Svelte integrations; an interactive island needs a concrete reason vanilla JS in a `<script>` can't meet.
-- Client JS goes in a component `<script>` (bundled, deferred, deduped). The only `is:inline` scripts are JSON-LD and the tiny bootstrap in `BaseLayout` (`js`/`motion-ready` classes, plus the `card-enter` marker of the card transition, §13 — it must run before first paint).
+- Client JS goes in a component `<script>` (bundled, deferred, deduped). The `is:inline` exceptions are JSON-LD, the owner-requested Google tag (`GTM-ND4TJ584`) in `BaseLayout`, and the tiny bootstrap in `BaseLayout` (`js`/`motion-ready` classes, plus the `card-enter` marker of the card transition, §13 — it must run before first paint).
 - Import with the `@/` alias (`@/components/...`, `@/utils/...`). Relative imports only for siblings and inside `config/site.ts`.
 - Internal links are root-relative **with a trailing slash**: `/work/`, never `/work`.
 - Dynamic routes use `getStaticPaths` with `satisfies GetStaticPaths` and `InferGetStaticPropsType` (see `pages/work/[slug].astro`).
