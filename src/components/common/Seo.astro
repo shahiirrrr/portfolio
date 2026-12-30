@@ -22,7 +22,7 @@ const meta = resolveSeo(seo, Astro.url.pathname);
 <link rel="canonical" href={meta.canonical} />
 
 <meta property="og:type" content={meta.type} />
-<meta property="og:site_name" content={SITE.name} />
+<meta property="og:site_name" content={SITE.fullName} />
 <meta property="og:locale" content={SITE.ogLocale} />
 <meta property="og:title" content={meta.title} />
 <meta property="og:description" content={meta.description} />

@@ -10,6 +10,7 @@ import type { SocialLink } from '../types/index.ts';
 interface SiteConfig {
   url: string;
   name: string;
+  fullName: string;
   jobTitle: string;
   description: string;
   location: string;
@@ -26,10 +27,13 @@ interface SiteConfig {
 export const SITE: SiteConfig = {
   /** Production origin, no trailing slash. Must match the host Vercel serves (non-www redirects to www). */
   url: 'https://www.shahir.in',
+  /** Short name used in the design (Home heading, footer wordmark). */
   name: 'Shahir',
+  /** Public full name, used in page titles, social tags and structured data. */
+  fullName: 'Shahir Farhan',
   jobTitle: 'Frontend Engineer',
   description:
-    'Shahir is a frontend developer from Wayanad, Kerala, building headless storefronts, React architectures and design systems that stay maintainable as they scale.',
+    'Shahir Farhan is a frontend developer in Kerala building Next.js web apps and headless storefronts. Open to full-time roles and freelance projects.',
   location: 'Wayanad, Kerala',
   availability: 'Open to remote & full-time roles',
   locale: 'en',

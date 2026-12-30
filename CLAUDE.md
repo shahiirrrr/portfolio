@@ -121,7 +121,7 @@ Do not create empty folders or placeholder files "for later".
 
 ## 8. DRY principles
 
-- Site name, URL, description, socials → `config/site.ts`. Navigation → `config/navigation.ts`. SEO defaults → `config/seo.ts`. Never hardcode these in components or pages.
+- Site name, URL, description, socials → `config/site.ts`. `SITE.name` ("Shahir") is the short name drawn in the design; `SITE.fullName` ("Shahir Farhan") is used in titles, social tags and JSON-LD. `SITE.url` is the www origin because Vercel redirects non-www to it. Navigation → `config/navigation.ts`. SEO defaults → `config/seo.ts`. Never hardcode these in components or pages.
 - Project queries go through `getProjects()` / `getCaseStudies()` / `getFeaturedProjects()` and URLs through `projectPath()` (returns `undefined` for projects without a case study — never link those). Do not call `getCollection('projects')` or build `/work/...` strings elsewhere.
 - Email, phone, location, availability and CV path come from `SITE`; never retype them.
 - Absolute URLs come from `absoluteUrl()`; two-digit indexes from `padIndex()`; stacks from `formatStack()`.
@@ -216,7 +216,7 @@ Motion is specified per section in the Figma "Dev Notes" frames — implement wh
 
 - Projects: one Markdown file per project in `src/content/projects/` (filename = slug), validated by `content.config.ts`. Every project appears in the Work list (`order`, `stack`, `year`, `thumbnail`). Optional blocks:
   - `card` — puts the project in the Home "Selected work" rail (`order`, `category` (fallback cover alt text only), `image`, optional card-only `stack` and short `description`).
-  - `caseStudy` — gives it a page at `/work/<slug>/` (`index` in the 01/04 cycle, `subtitle`, `role`, `timeline`, `live`, `overview`, `stats`, `cover { src, srcMobile?, alt }`, `showcase { heading, items[] }` (one row per product: image, caption, tags, optional live `link` — for multi-product projects), `media`, `teaser`). Sections render only when their data exists.
+  - `caseStudy` — gives it a page at `/work/<slug>/` (`index` in the 01/04 cycle, `seoTitle` (page title for search), `subtitle`, `role`, `timeline`, `live`, `overview`, `stats`, `cover { src, srcMobile?, alt }`, `showcase { heading, items[] }` (one row per product: image, caption, tags, optional live `link` — for multi-product projects), `media`, `teaser`). Sections render only when their data exists.
 - `draft: true` entries render in `pnpm dev` only and are excluded from production builds and the sitemap.
 - Structured page data lives in `src/data/*.ts` with types from `src/types`.
 - Copy is real or absent: only text that exists in Figma or comes from the owner. Never write lorem ipsum or invented biography, clients, metrics or results.

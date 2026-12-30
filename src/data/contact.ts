@@ -84,6 +84,6 @@ export const CONTACT_FAQ: FaqItem[] = [
   },
   {
     question: 'Where are you based?',
-    answer: 'I’m based in Wayanad, Kerala, India, and open to remote work.',
+    answer: 'I’m from Wayanad, Kerala, and work in Kozhikode. I’m also open to remote work.',
   },
 ];

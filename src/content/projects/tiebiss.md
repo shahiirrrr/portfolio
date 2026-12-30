@@ -11,6 +11,7 @@ card:
   description: An NFC and QR digital business card platform — landing page, card dashboard and shareable profiles.
 caseStudy:
   index: 3
+  seoTitle: 'Tiebiss: NFC Digital Business Card App'
   subtitle: An NFC and QR digital business card platform for individuals and businesses — landing page, card dashboard and shareable profiles, built at Noviindus.
   role: Frontend Developer · Noviindus
   timeline: '2026'

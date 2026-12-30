@@ -44,6 +44,8 @@ const projects = defineCollection({
         .object({
           /** Position in the case-study cycle. */
           index: z.number().int().positive(),
+          /** Descriptive page title for search (no site name). Falls back to `title`. */
+          seoTitle: z.string().max(60).optional(),
           /** Doubles as the meta description when 50–160 characters. */
           subtitle: z.string().optional(),
           role: z.string().optional(),
