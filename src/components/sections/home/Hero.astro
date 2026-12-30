@@ -3,6 +3,7 @@ import { getImage, Image } from 'astro:assets';
 
 import portrait from '@/assets/images/home/shahir-field.webp';
 import panorama from '@/assets/images/home/shahir-field-wide.webp';
+import { FREELANCE_LINK } from '@/config/navigation';
 import { SITE, SOCIAL_LINKS } from '@/config/site';
 
 const mobile = await getImage({ src: portrait, widths: [360, 576, 864, portrait.width] });
@@ -35,7 +36,7 @@ const mobile = await getImage({ src: portrait, widths: [360, 576, 864, portrait.
       <p class="hero__role">
         React & Next.js frontend developer in Kerala.{' '}
         <span>
-          Open to full-time roles and <a href="/nextjs-developer-kerala/">freelance projects</a>.
+          Open to full-time roles and <a href={FREELANCE_LINK.href}>freelance web development</a>.
         </span>
       </p>
       <p>

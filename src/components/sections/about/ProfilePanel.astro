@@ -6,6 +6,7 @@
  * tiles can sit anywhere in the grid.
  */
 import Stat from '@/components/common/Stat.astro';
+import { FREELANCE_LINK } from '@/config/navigation';
 import { ABOUT_HERO, ABOUT_STATS } from '@/data/about';
 
 const TONES = ['orange', 'yellow', 'pink', 'violet'] as const;
@@ -28,6 +29,7 @@ const statement = ABOUT_HERO.title.replace(/\.$/, '');
         </a>
         <a href="/work/">Explore my work</a>
         <a href="/cv/">View my CV</a>
+        <a href={FREELANCE_LINK.href}>Freelance web development</a>
       </div>
     </div>
     {ABOUT_STATS.map((stat, i) => (
