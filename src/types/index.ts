@@ -60,6 +60,8 @@ export interface ExperienceItem {
   summary: string;
   /** Shorter wording used by the mobile timeline, when the design has one. */
   summaryShort?: string;
+  /** Bullet points for the CV. `project` is a project slug whose live link is appended. */
+  highlights: { text: string; project?: string }[];
 }
 
 /** A numbered folder panel (Home capabilities, About principles). */

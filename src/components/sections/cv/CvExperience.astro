@@ -1,0 +1,105 @@
+---
+/** Work history for the CV: role, employer, dates and what was built, newest first. */
+import { EXPERIENCE } from '@/data/experience';
+import { getCaseStudies } from '@/utils/projects';
+
+const caseStudies = await getCaseStudies();
+const liveLink = (slug?: string) =>
+  caseStudies.find((project) => project.id === slug)?.data.caseStudy.live;
+
+const jobs = EXPERIENCE.map((job) => ({
+  ...job,
+  highlights: job.highlights.map(({ text, project }) => ({ text, live: liveLink(project) })),
+}));
+---
+
+<ol class="jobs" role="list">
+  {jobs.map(({ company, role, location, period, highlights }) => (
+    <li class="job">
+      <div class="job__head">
+        <h3 class="job__role">{role}</h3>
+        <p class="job__period">{period}</p>
+      </div>
+      <p class="job__company">
+        {company}, {location}
+      </p>
+      <ul class="job__highlights">
+        {highlights.map(({ text, live }) => (
+          <li>
+            {text}{' '}
+            {live && (
+              <a href={live.url} target="_blank" rel="noopener">
+                {live.label}
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .jobs {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .job {
+    break-inside: avoid;
+  }
+
+  .job__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .job__role {
+    font-size: var(--text-lg);
+  }
+
+  .job__period {
+    font-size: var(--text-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  .job__company {
+    font-weight: var(--weight-medium);
+  }
+
+  .job__highlights {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-start: var(--space-2);
+    padding-inline-start: var(--space-5);
+    list-style-type: disc;
+  }
+
+  .job__highlights a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media print {
+    .jobs {
+      gap: var(--space-4);
+    }
+
+    .job__role {
+      font-size: var(--text-sm);
+    }
+
+    .job__period {
+      font-size: inherit;
+    }
+
+    .job__highlights {
+      margin-block-start: var(--space-1);
+    }
+  }
+</style>

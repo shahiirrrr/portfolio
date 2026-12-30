@@ -22,10 +22,10 @@ the About statement and the career numbers (moved from Home) share one bento pan
 hero (`sections/about/ProfilePanel.astro`, numbers in `ABOUT_STATS`).
 
 Pages: Home `/`, Work `/work/`, case studies `/work/<slug>/`, About `/about/` (Stack section is
-`/about/#stack`), Contact `/contact/`, 404.
+`/about/#stack`), Contact `/contact/`, CV `/cv/` (linked from About), 404.
 
 Open owner inputs (marked `PLACEHOLDER` in code — never fill them with invented values):
-contact form endpoint (`SITE.contactEndpoint`), the CV PDF (`public/Shahir-CV.pdf`), Playground
+contact form endpoint (`SITE.contactEndpoint`), Playground
 repo URLs (`src/data/work.ts`) and the social preview image.
 
 ## 2. Technology stack
@@ -54,7 +54,7 @@ src/
 ├── config/              site.ts (identity, contact, socials), navigation.ts, seo.ts
 ├── types/index.ts       shared TypeScript types
 ├── utils/               seo.ts (meta + JSON-LD), helpers.ts, projects.ts (queries)
-├── data/                experience.ts, home.ts, about.ts, work.ts, contact.ts, tech.ts (stack name → icon)
+├── data/                experience.ts, home.ts, about.ts, work.ts, contact.ts, cv.ts, tech.ts (stack name → icon)
 ├── content/projects/    one Markdown file per project (filename = slug)
 ├── assets/              icons/ (+ icons/tech/), images/ (portrait, experience, projects, shapes, dial, …)
 ├── styles/              global.css (entry, layers), variables.css (tokens), utilities.css
@@ -64,8 +64,8 @@ src/
 │   ├── common/          Seo, Button, Chip, Stat
 │   ├── layout/          Header (fixed), MobileMenu (<dialog>), Footer
 │   ├── ui/              FolderPanel, ProjectCard, …
-│   └── sections/        home/, work/, about/, case-study/, contact/, not-found/
-└── pages/               index, work/ (index + [slug]), about/, contact/, 404, robots.txt.ts
+│   └── sections/        home/, work/, about/, case-study/, contact/, cv/, not-found/
+└── pages/               index, work/ (index + [slug]), about/, contact/, cv/, 404, robots.txt.ts
 public/                  favicon.svg, images/og-default.png
 .github/                 workflows/ (ci, auto-pr, claude-review), actions/setup, claude-review.md (review prompt)
 ```
@@ -219,6 +219,7 @@ Motion is specified per section in the Figma "Dev Notes" frames — implement wh
   - `caseStudy` — gives it a page at `/work/<slug>/` (`index` in the 01/04 cycle, `seoTitle` (page title for search), `subtitle`, `role`, `timeline`, `live`, `overview`, `stats`, `cover { src, srcMobile?, alt }`, `showcase { heading, items[] }` (one row per product or feature: caption, tags, optional image and live `link`), `media`, `teaser`). Sections render only when their data exists.
 - `draft: true` entries render in `pnpm dev` only and are excluded from production builds and the sitemap.
 - Structured page data lives in `src/data/*.ts` with types from `src/types`.
+- **CV:** `/cv/` is built from `experience.ts` (`highlights`), `about.ts` (`LEARNING`) and `cv.ts`. The download (`SITE.cvPath`, `public/ShahirFarhan.pdf`) is that page printed to PDF: after changing any of this data, run `pnpm build && pnpm preview`, print `/cv/` from Chrome with "Save as PDF" (A4, no headers or footers, one page) and replace the file.
 - Copy is real or absent: only text that exists in Figma or comes from the owner. Never write lorem ipsum or invented biography, clients, metrics or results.
 - Licensing: code is MIT (`LICENSE`); personal content, images, copy, CV and branding are all rights reserved (`CONTENT-LICENSE.md`). Keep `README.md` factual and in sync when features or the stack change; never change the license scope without the owner.
 

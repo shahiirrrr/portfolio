@@ -1,0 +1,16 @@
+---
+import CvSheet from '@/components/sections/cv/CvSheet.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { personSchema, profilePageSchema } from '@/utils/seo';
+
+const seo = {
+  title: 'CV: React & Next.js Developer',
+  description:
+    'The CV of Shahir Farhan, a frontend developer in Kerala: work history, React and Next.js projects, skills and education, with a PDF to download.',
+  type: 'profile',
+} as const;
+---
+
+<PageLayout seo={seo} jsonLd={[profilePageSchema(Astro.url.pathname), personSchema()]}>
+  <CvSheet />
+</PageLayout>

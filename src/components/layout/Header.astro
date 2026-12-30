@@ -157,4 +157,11 @@ const { pathname } = Astro.url;
       padding-block-start: var(--space-8);
     }
   }
+
+  /* Printing leaves only the page content (the CV is saved as a PDF this way). */
+  @media print {
+    .site-header {
+      display: none;
+    }
+  }
 </style>

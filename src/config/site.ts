@@ -42,8 +42,8 @@ export const SITE: SiteConfig = {
   phone: { label: '+91 88918 73321', href: 'tel:+918891873321' },
   /** No X/Twitter account in the design — leave empty to omit the meta tag. */
   twitterHandle: '',
-  /** The PDF itself must be added to /public (not supplied with the design). */
-  cvPath: '/Shahir-CV.pdf',
+  /** The /cv/ page saved as a PDF, in /public. Search engines already list this address. */
+  cvPath: '/ShahirFarhan.pdf',
   /**
    * PLACEHOLDER — form backend URL (e.g. https://formspree.io/f/xxxxxxxx).
    * The site is static, so the contact form posts to an external endpoint.

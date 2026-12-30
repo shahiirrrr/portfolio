@@ -1,0 +1,223 @@
+---
+/**
+ * The CV as a sheet of paper: one column of real text, so it reads well on
+ * screen, prints to a single A4 page and parses cleanly in hiring software.
+ * `SITE.cvPath` is this page saved as a PDF (CLAUDE.md §16).
+ */
+import Button from '@/components/common/Button.astro';
+import { SITE, SOCIAL_LINKS } from '@/config/site';
+import { LEARNING } from '@/data/about';
+import { CV, CV_SKILLS } from '@/data/cv';
+
+import CvExperience from './CvExperience.astro';
+import CvSection from './CvSection.astro';
+
+const plainUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const profiles = SOCIAL_LINKS.filter(({ label }) => ['LinkedIn', 'GitHub'].includes(label));
+const contacts = [
+  { text: SITE.email, href: `mailto:${SITE.email}` },
+  { text: SITE.phone.label, href: SITE.phone.href },
+  { text: plainUrl(SITE.url), href: SITE.url },
+  ...profiles.map(({ href }) => ({ text: plainUrl(href), href })),
+];
+---
+
+<div class="cv container">
+  <article class="cv__sheet" aria-labelledby="cv-name" data-print-sheet>
+    <header class="cv__header">
+      <h1 class="cv__name" id="cv-name">
+        {SITE.fullName}
+        <span class="cv__period">.</span>
+      </h1>
+      <p class="cv__role">{CV.role}</p>
+      <ul class="cv__contacts" role="list" aria-label="Contact details">
+        <li>{CV.location}</li>
+        {contacts.map(({ text, href }) => (
+          <li>
+            <a href={href}>{text}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="cv__download">
+        <Button label="Download PDF" href={SITE.cvPath} variant="dark" download />
+      </div>
+    </header>
+
+    <CvSection id="profile" title="Profile">
+      <p>{CV.summary}</p>
+    </CvSection>
+
+    <CvSection id="experience" title="Experience">
+      <CvExperience />
+    </CvSection>
+
+    <CvSection id="skills" title="Skills">
+      <dl class="cv__skills">
+        {CV_SKILLS.map(({ label, items }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </CvSection>
+
+    <CvSection id="education" title="Education">
+      <ul class="cv__education" role="list">
+        {LEARNING.map(({ title, institution, period }) => (
+          <li>
+            <span>
+              <strong>{title}</strong>, {institution}
+            </span>
+            <span>{period}</span>
+          </li>
+        ))}
+      </ul>
+    </CvSection>
+  </article>
+</div>
+
+<style>
+  .cv {
+    padding-block: var(--space-6) var(--space-section);
+  }
+
+  .cv__sheet {
+    display: grid;
+    gap: var(--space-8);
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    color: var(--color-text-inverse);
+    background-color: var(--color-bg-cream);
+  }
+
+  .cv__sheet :focus-visible {
+    outline-color: currentcolor;
+  }
+
+  .cv__name {
+    letter-spacing: var(--tracking-display);
+  }
+
+  .cv__period {
+    color: var(--work-accent);
+  }
+
+  .cv__role {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .cv__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+    margin-block-start: var(--space-4);
+  }
+
+  .cv__contacts li {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .cv__contacts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .cv__download {
+    margin-block-start: var(--space-4);
+  }
+
+  .cv__skills {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .cv__skills div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .cv__skills dt {
+    font-weight: var(--weight-semibold);
+  }
+
+  .cv__skills dd {
+    margin: 0;
+  }
+
+  .cv__education {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .cv__education li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: var(--space-4);
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  @media print {
+    .cv,
+    .cv__sheet {
+      max-width: none;
+      padding: 0;
+      background: none;
+    }
+
+    .cv__sheet {
+      gap: var(--space-4);
+      font-size: var(--text-mono);
+      font-kerning: none;
+      line-height: 1.4; /* leaves room for a few more lines on the A4 page */
+    }
+
+    /* Normal spacing and no accent dot, so hiring software reads the name correctly. */
+    .cv__name {
+      font-size: var(--text-h2);
+      letter-spacing: var(--tracking-normal);
+    }
+
+    .cv__period {
+      display: none;
+    }
+
+    .cv__role {
+      margin-block-start: var(--space-1);
+      font-size: var(--text-base);
+    }
+
+    .cv__contacts {
+      margin-block-start: var(--space-2);
+      column-gap: var(--space-4);
+    }
+
+    .cv__contacts li {
+      min-height: 0;
+    }
+
+    .cv__download {
+      display: none;
+    }
+
+    .cv__skills,
+    .cv__education {
+      gap: var(--space-1);
+    }
+  }
+</style>

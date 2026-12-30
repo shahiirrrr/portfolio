@@ -192,6 +192,21 @@
   }
 }
 
+/* A page with a print sheet (the CV) prints as black text on white paper. */
+@layer base {
+  @media print {
+    html:has([data-print-sheet]) {
+      color-scheme: light;
+    }
+
+    body:has([data-print-sheet]) {
+      display: block;
+      min-height: 0;
+      background: none;
+    }
+  }
+}
+
 /* Card → case study transition (CLAUDE.md §13). A cross-document view
    transition holds the Home card's final full-screen frame on screen until the
    case study can paint the identical frame, so a slow image never shows as a
