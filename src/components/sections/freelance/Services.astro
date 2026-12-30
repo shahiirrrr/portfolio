@@ -1,0 +1,52 @@
+---
+/** "What I can build for you": one ruled row per service. */
+import { FREELANCE_SERVICES } from '@/data/freelance';
+---
+
+<section class="services container" aria-labelledby="services-heading">
+  <h2 class="text-h1" id="services-heading" data-reveal>
+    What I can build for you<span class="services__period">.</span>
+  </h2>
+  <ul class="services__list" role="list" data-reveal-group>
+    {FREELANCE_SERVICES.map(({ title, body }) => (
+      <li class="services__item" data-reveal-item>
+        <h3 class="text-h2">{title}</h3>
+        <p class="text-secondary">{body}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .services {
+    padding-block-end: clamp(4rem, 8vw, 8rem);
+  }
+
+  .services__period {
+    color: var(--work-accent);
+  }
+
+  .services__list {
+    margin-block-start: clamp(2rem, 4vw, 4rem);
+  }
+
+  .services__item {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-7);
+    border-block-start: var(--border-strong);
+  }
+
+  .services__item p {
+    max-width: 52ch;
+    font-size: var(--text-md);
+    line-height: var(--leading-body-sm);
+  }
+
+  @media (min-width: 48em) {
+    .services__item {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: baseline;
+    }
+  }
+</style>

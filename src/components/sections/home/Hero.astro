@@ -34,7 +34,9 @@ const mobile = await getImage({ src: portrait, widths: [360, 576, 864, portrait.
     <div class="hero__profile">
       <p class="hero__role">
         React & Next.js frontend developer in Kerala.{' '}
-        <span>Open to full-time roles and freelance projects.</span>
+        <span>
+          Open to full-time roles and <a href="/nextjs-developer-kerala/">freelance projects</a>.
+        </span>
       </p>
       <p>
         I build storefronts that feel fast on a phone, and design systems that make the next page
@@ -122,6 +124,11 @@ const mobile = await getImage({ src: portrait, widths: [360, 576, 864, portrait.
     display: block;
     color: var(--color-text-secondary);
     font-weight: var(--weight-regular);
+  }
+
+  .hero__role a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   .hero__links {

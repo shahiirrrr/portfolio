@@ -1,0 +1,64 @@
+---
+/** "Work I've done": case study cards, with a note on where each project was built. */
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import { FREELANCE_PROJECTS, FREELANCE_WORK_NOTE } from '@/data/freelance';
+import { getFeaturedProjects } from '@/utils/projects';
+
+const featured = await getFeaturedProjects();
+const projects = FREELANCE_PROJECTS.flatMap((slug) => featured.filter(({ id }) => id === slug));
+---
+
+<section class="client-work" aria-labelledby="client-work-heading">
+  <div class="container">
+    <header class="client-work__header">
+      <h2 class="text-h1" id="client-work-heading" data-reveal>
+        Work I’ve done<span>.</span>
+      </h2>
+      <p>{FREELANCE_WORK_NOTE}</p>
+    </header>
+    <div class="client-work__cards">
+      {projects.map((project) => (
+        <ProjectCard {project} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .client-work {
+    padding-block: clamp(3.5rem, 7vw, 7rem);
+    color: var(--color-text-inverse);
+    background: var(--color-bg-white);
+  }
+
+  .client-work :focus-visible {
+    outline-color: currentcolor;
+  }
+
+  .client-work__header {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-end: clamp(2rem, 4vw, 4rem);
+  }
+
+  .client-work__header span {
+    color: var(--work-accent);
+  }
+
+  .client-work__header p {
+    max-width: 48ch;
+    font-size: var(--text-md);
+    line-height: var(--leading-body-sm);
+  }
+
+  .client-work__cards {
+    display: grid;
+    gap: var(--space-8) clamp(0.75rem, 1.5vw, 1.5rem);
+  }
+
+  @media (min-width: 48em) {
+    .client-work__cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
