@@ -22,7 +22,7 @@ the About statement and the career numbers (moved from Home) share one bento pan
 hero (`sections/about/ProfilePanel.astro`, numbers in `ABOUT_STATS`).
 
 Pages: Home `/`, Work `/work/`, case studies `/work/<slug>/`, About `/about/` (Stack section is
-`/about/#stack`), Contact `/contact/`, CV `/cv/` (linked from About), freelance page `/nextjs-developer-kerala/` (linked from the Home hero), 404.
+`/about/#stack`), Contact `/contact/`, CV `/cv/` (linked from About), freelance page `/freelance-web-developer-kerala/` (linked from the Home hero, About and footer through `FREELANCE_LINK`), 404.
 
 Open owner inputs (marked `PLACEHOLDER` in code — never fill them with invented values):
 contact form endpoint (`SITE.contactEndpoint`) and the Playground repo URLs (`src/data/work.ts`).
@@ -64,7 +64,7 @@ src/
 │   ├── layout/          Header (fixed), MobileMenu (<dialog>), Footer
 │   ├── ui/              FolderPanel, ProjectCard, …
 │   └── sections/        home/, work/, about/, case-study/, contact/, cv/, freelance/, not-found/
-└── pages/               index, work/ (index + [slug]), about/, contact/, cv/, nextjs-developer-kerala/, 404, robots.txt.ts
+└── pages/               index, work/ (index + [slug]), about/, contact/, cv/, freelance-web-developer-kerala/, 404, robots.txt.ts
 public/                  favicon.svg, ShahirFarhan.pdf, images/og-default.jpg
 .github/                 workflows/ (ci, auto-pr, claude-review), actions/setup, claude-review.md (review prompt)
 ```
@@ -219,7 +219,7 @@ Motion is specified per section in the Figma "Dev Notes" frames — implement wh
 - `draft: true` entries render in `pnpm dev` only and are excluded from production builds and the sitemap.
 - Structured page data lives in `src/data/*.ts` with types from `src/types`.
 - **CV:** `/cv/` is built from `experience.ts` (`highlights`), `about.ts` (`LEARNING`) and `cv.ts`. The download (`SITE.cvPath`, `public/ShahirFarhan.pdf`) is that page printed to PDF: after changing any of this data, run `pnpm build && pnpm preview`, print `/cv/` from Chrome with "Save as PDF" (A4, no headers or footers, one page) and replace the file.
-- **Freelance page:** it targets "freelance Next.js developer Kerala"; Home targets "frontend developer Kerala", so keep the two phrases apart. Its projects were built in employed roles — always say so, never present them as freelance clients.
+- **Freelance page:** it targets "freelance web developer Kerala" and "freelance frontend developer Kerala" (one page for both, never a page per phrase); Home targets "frontend developer Kerala", so keep the two phrases apart. Its projects were built in employed roles — always say so, never present them as freelance clients.
 - Copy is real or absent: only text that exists in Figma or comes from the owner. Never write lorem ipsum or invented biography, clients, metrics or results.
 - Licensing: code is MIT (`LICENSE`); personal content, images, copy, CV and branding are all rights reserved (`CONTENT-LICENSE.md`). Keep `README.md` factual and in sync when features or the stack change; never change the license scope without the owner.
 

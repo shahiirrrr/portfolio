@@ -4,6 +4,11 @@
   "redirects": [
     { "source": "/work/topbar-suite/", "destination": "/work/", "permanent": true },
     { "source": "/work/headless-store/", "destination": "/work/", "permanent": true },
-    { "source": "/Shahir-CV.pdf", "destination": "/ShahirFarhan.pdf", "permanent": true }
+    { "source": "/Shahir-CV.pdf", "destination": "/ShahirFarhan.pdf", "permanent": true },
+    {
+      "source": "/nextjs-developer-kerala/",
+      "destination": "/freelance-web-developer-kerala/",
+      "permanent": true
+    }
   ]
 }

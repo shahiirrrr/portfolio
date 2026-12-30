@@ -1,13 +1,13 @@
 import { CONTACT_FAQ } from '@/data/contact';
 
 /**
- * Copy for the freelance page (`/nextjs-developer-kerala/`), from the owner's
+ * Copy for the freelance page (`/freelance-web-developer-kerala/`), from the owner's
  * SEO plan. The projects were built in employed roles, so the page must keep
  * saying so and never present them as freelance clients.
  */
 export const FREELANCE_HERO = {
   intro:
-    'I’m Shahir, a frontend developer from Wayanad, working in Kozhikode. I build fast web apps and online stores with Next.js and React, for clients in Kerala and remotely.',
+    'I’m Shahir, a freelance frontend developer from Wayanad, working in Kozhikode. I build fast websites, web apps and online stores with Next.js and React, for clients in Kerala and remotely.',
 } as const;
 
 export const FREELANCE_SERVICES: { title: string; body: string }[] = [
@@ -20,7 +20,7 @@ export const FREELANCE_SERVICES: { title: string; body: string }[] = [
     body: 'React storefronts on BigCommerce, connected to the services your shop depends on, from product bundles to address lookup and fitting bookings.',
   },
   {
-    title: 'Landing pages',
+    title: 'Websites and landing pages',
     body: 'Pages that are quick to load and easy to use on a phone, so visitors can see what you offer and get in touch.',
   },
   {

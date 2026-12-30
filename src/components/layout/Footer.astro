@@ -1,7 +1,7 @@
 ---
 /** Global footer with the giant wordmark (Figma: Footer). Used on every page. */
 import FooterMascot from '@/components/layout/FooterMascot.astro';
-import { MAIN_NAV } from '@/config/navigation';
+import { FREELANCE_LINK, MAIN_NAV } from '@/config/navigation';
 import { SITE, SOCIAL_LINKS } from '@/config/site';
 
 // One span per letter so the wordmark can be hauled in (footer-wordmark.ts).
@@ -32,7 +32,7 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
             SITEMAP
           </p>
           <ul class="site-footer__list text-label" role="list">
-            {MAIN_NAV.map(({ label, href }) => (
+            {[...MAIN_NAV, FREELANCE_LINK].map(({ label, href }) => (
               <li>
                 <a href={href}>{label}</a>
               </li>
