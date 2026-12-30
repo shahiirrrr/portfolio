@@ -22,7 +22,7 @@ the About statement and the career numbers (moved from Home) share one bento pan
 hero (`sections/about/ProfilePanel.astro`, numbers in `ABOUT_STATS`).
 
 Pages: Home `/`, Work `/work/`, case studies `/work/<slug>/`, About `/about/` (Stack section is
-`/about/#stack`), Contact `/contact/`, CV `/cv/` (linked from About), 404.
+`/about/#stack`), Contact `/contact/`, CV `/cv/` (linked from About), freelance page `/nextjs-developer-kerala/` (linked from the Home hero), 404.
 
 Open owner inputs (marked `PLACEHOLDER` in code — never fill them with invented values):
 contact form endpoint (`SITE.contactEndpoint`) and the Playground repo URLs (`src/data/work.ts`).
@@ -53,7 +53,7 @@ src/
 ├── config/              site.ts (identity, contact, socials), navigation.ts, seo.ts
 ├── types/index.ts       shared TypeScript types
 ├── utils/               seo.ts (meta + JSON-LD), helpers.ts, projects.ts (queries)
-├── data/                experience.ts, home.ts, about.ts, work.ts, contact.ts, cv.ts, tech.ts (stack name → icon)
+├── data/                experience.ts, home.ts, about.ts, work.ts, contact.ts, cv.ts, freelance.ts, tech.ts (stack name → icon)
 ├── content/projects/    one Markdown file per project (filename = slug)
 ├── assets/              icons/ (+ icons/tech/), images/ (portrait, experience, projects, shapes, dial, …)
 ├── styles/              global.css (entry, layers), variables.css (tokens), utilities.css
@@ -63,8 +63,8 @@ src/
 │   ├── common/          Seo, Button, Chip, Stat
 │   ├── layout/          Header (fixed), MobileMenu (<dialog>), Footer
 │   ├── ui/              FolderPanel, ProjectCard, …
-│   └── sections/        home/, work/, about/, case-study/, contact/, cv/, not-found/
-└── pages/               index, work/ (index + [slug]), about/, contact/, cv/, 404, robots.txt.ts
+│   └── sections/        home/, work/, about/, case-study/, contact/, cv/, freelance/, not-found/
+└── pages/               index, work/ (index + [slug]), about/, contact/, cv/, nextjs-developer-kerala/, 404, robots.txt.ts
 public/                  favicon.svg, ShahirFarhan.pdf, images/og-default.jpg
 .github/                 workflows/ (ci, auto-pr, claude-review), actions/setup, claude-review.md (review prompt)
 ```
@@ -144,7 +144,7 @@ Do not create empty folders or placeholder files "for later".
 - Never write `<title>`, meta, canonical, OG or Twitter tags by hand — extend `SeoProps` / `resolveSeo()` in `utils/seo.ts` and `Seo.astro` instead.
 - Canonicals are generated from the pathname; `trailingSlash: 'always'` in Astro and `vercel.json` must stay in agreement.
 - `noindex: true` only for utility pages (404, drafts). Never add it to a real page; `robots.txt.ts` must keep `Allow: /`.
-- JSON-LD is built only by helpers in `utils/seo.ts`: `websiteSchema` + `personSchema` (home), `profilePageSchema` (about), `projectSchema` → `CreativeWork` (case studies). Add new schema types as new helpers there.
+- JSON-LD is built only by helpers in `utils/seo.ts`: `websiteSchema` + `personSchema` (home), `profilePageSchema` (about, CV), `serviceSchema` (freelance page), `projectSchema` → `CreativeWork` (case studies). Add new schema types as new helpers there.
 - Structured data and copy must be factual. Never invent ratings, reviews, clients, metrics, credentials, awards or employment history.
 - Exactly one `<h1>` per page; headings descend without skipping levels; choose heading tags by structure and style them with `.text-*` classes.
 - Landmarks: one `<header>`, `<main>`, `<footer>` (from `PageLayout`); `<section>` with a heading for thematic blocks; `<article>` for self-contained items like a project.
@@ -219,6 +219,7 @@ Motion is specified per section in the Figma "Dev Notes" frames — implement wh
 - `draft: true` entries render in `pnpm dev` only and are excluded from production builds and the sitemap.
 - Structured page data lives in `src/data/*.ts` with types from `src/types`.
 - **CV:** `/cv/` is built from `experience.ts` (`highlights`), `about.ts` (`LEARNING`) and `cv.ts`. The download (`SITE.cvPath`, `public/ShahirFarhan.pdf`) is that page printed to PDF: after changing any of this data, run `pnpm build && pnpm preview`, print `/cv/` from Chrome with "Save as PDF" (A4, no headers or footers, one page) and replace the file.
+- **Freelance page:** it targets "freelance Next.js developer Kerala"; Home targets "frontend developer Kerala", so keep the two phrases apart. Its projects were built in employed roles — always say so, never present them as freelance clients.
 - Copy is real or absent: only text that exists in Figma or comes from the owner. Never write lorem ipsum or invented biography, clients, metrics or results.
 - Licensing: code is MIT (`LICENSE`); personal content, images, copy, CV and branding are all rights reserved (`CONTENT-LICENSE.md`). Keep `README.md` factual and in sync when features or the stack change; never change the license scope without the owner.
 

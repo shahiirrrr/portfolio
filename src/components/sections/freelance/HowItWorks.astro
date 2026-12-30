@@ -1,0 +1,79 @@
+---
+/** "How it works": three steps, closing with the invitation to get in touch. */
+import Button from '@/components/common/Button.astro';
+import { FREELANCE_STEPS } from '@/data/freelance';
+import { padIndex } from '@/utils/helpers';
+---
+
+<section class="steps container" aria-labelledby="steps-heading">
+  <h2 class="text-h1" id="steps-heading" data-reveal>
+    How it works<span class="steps__period">.</span>
+  </h2>
+  <ol class="steps__list" role="list" data-reveal-group>
+    {FREELANCE_STEPS.map(({ title, body }, i) => (
+      <li class="steps__item" data-reveal-item>
+        <span class="text-mono text-secondary" aria-hidden="true">
+          {padIndex(i + 1)}
+        </span>
+        <h3 class="text-h3">{title}</h3>
+        <p class="text-secondary">{body}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="steps__invite">
+    <p class="text-h3">
+      Have a project in mind? Tell me what you need and I’ll usually reply within 24 hours.
+    </p>
+    <Button label="Tell me about it" href="/contact/" />
+  </div>
+</section>
+
+<style>
+  .steps {
+    padding-block: clamp(4rem, 8vw, 8rem) clamp(2rem, 4vw, 4rem);
+  }
+
+  .steps__period {
+    color: var(--work-accent);
+  }
+
+  .steps__list {
+    display: grid;
+    gap: var(--space-8);
+    margin-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem);
+  }
+
+  .steps__item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-block-start: var(--space-5);
+    border-block-start: var(--border-strong);
+  }
+
+  .steps__item p {
+    max-width: 34ch;
+    font-size: var(--text-md);
+    line-height: var(--leading-body-sm);
+  }
+
+  .steps__invite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .steps__invite p {
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 48em) {
+    .steps__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
+</style>

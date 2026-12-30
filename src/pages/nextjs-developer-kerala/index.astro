@@ -1,0 +1,33 @@
+---
+import ContactFaq from '@/components/sections/contact/ContactFaq.astro';
+import ClientWork from '@/components/sections/freelance/ClientWork.astro';
+import FreelanceHero from '@/components/sections/freelance/FreelanceHero.astro';
+import HowItWorks from '@/components/sections/freelance/HowItWorks.astro';
+import Services from '@/components/sections/freelance/Services.astro';
+import { FREELANCE_FAQ, FREELANCE_SERVICES } from '@/data/freelance';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { personSchema, serviceSchema } from '@/utils/seo';
+
+const title = 'Freelance Next.js Developer in Kerala';
+const description =
+  'Hire Shahir Farhan, a freelance Next.js developer in Kerala, for web apps, headless stores, landing pages and Figma to code. Replies within 24 hours.';
+---
+
+<PageLayout
+  seo={{ title, description }}
+  jsonLd={[
+    serviceSchema({
+      pathname: Astro.url.pathname,
+      name: title,
+      description,
+      services: FREELANCE_SERVICES.map((service) => service.title),
+    }),
+    personSchema(),
+  ]}
+>
+  <FreelanceHero />
+  <Services />
+  <ClientWork />
+  <HowItWorks />
+  <ContactFaq items={FREELANCE_FAQ} />
+</PageLayout>

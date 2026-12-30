@@ -1,0 +1,71 @@
+---
+/** Freelance page hero: the search phrase as the headline, a short intro and two ways to start. */
+import Button from '@/components/common/Button.astro';
+import { SOCIAL_LINKS } from '@/config/site';
+import { FREELANCE_HERO } from '@/data/freelance';
+
+const whatsapp = SOCIAL_LINKS.find(({ label }) => label === 'WhatsApp');
+---
+
+<section class="freelance-hero container" aria-labelledby="freelance-title">
+  <h1 class="freelance-hero__title" id="freelance-title">
+    Freelance <br />
+    Next.js developer <br />
+    in Kerala<span>.</span>
+  </h1>
+  <div class="freelance-hero__intro">
+    <p>{FREELANCE_HERO.intro}</p>
+    <div class="freelance-hero__actions">
+      <Button label="Start a project" href="/contact/" />
+      {whatsapp && <Button label="Message on WhatsApp" href={whatsapp.href} variant="ghost" />}
+    </div>
+  </div>
+</section>
+
+<style>
+  .freelance-hero {
+    container-type: inline-size;
+    padding-block: clamp(2.5rem, 6vw, 6.5rem) clamp(3.5rem, 7vw, 7rem);
+  }
+
+  /* Sized to the container so the longest line, "Next.js developer", always fits. */
+  .freelance-hero__title {
+    font-size: 13.5cqi;
+    font-weight: var(--weight-semibold);
+    line-height: 0.98;
+    letter-spacing: -0.07em;
+  }
+
+  .freelance-hero__title span {
+    color: var(--work-accent);
+  }
+
+  .freelance-hero__intro {
+    display: grid;
+    gap: var(--space-8);
+    margin-block-start: clamp(2rem, 4vw, 4rem);
+  }
+
+  .freelance-hero__intro p {
+    max-width: 44ch;
+    font-size: var(--text-lg);
+    line-height: var(--leading-body-sm);
+  }
+
+  .freelance-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48em) {
+    .freelance-hero__title {
+      font-size: 11cqi;
+    }
+
+    .freelance-hero__intro {
+      width: 50%;
+      margin-inline-start: auto;
+    }
+  }
+</style>

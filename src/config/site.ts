@@ -35,7 +35,7 @@ export const SITE: SiteConfig = {
   description:
     'Shahir Farhan is a frontend developer in Kerala building Next.js web apps and headless storefronts. Open to full-time roles and freelance projects.',
   location: 'Wayanad, Kerala',
-  availability: 'Open to remote & full-time roles',
+  availability: 'Open to full-time, remote & freelance work',
   locale: 'en',
   ogLocale: 'en_US',
   email: 'shahirp.official@gmail.com',

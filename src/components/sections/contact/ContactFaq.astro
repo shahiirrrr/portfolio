@@ -1,12 +1,18 @@
 ---
 /**
- * "Good to know." FAQ accordion (Figma: 02 FAQ / FAQ Item).
+ * "Good to know." FAQ accordion (Figma: 02 FAQ / FAQ Item). Used on the freelance page.
  * Without JS every answer is visible; with JS one item is open at a time
  * (the first by default) and heights animate (see contact-faq.ts).
  */
 import minusIcon from '@/assets/icons/minus-light.svg';
 import plusIcon from '@/assets/icons/plus-light.svg';
-import { CONTACT_FAQ, CONTACT_FAQ_TITLE } from '@/data/contact';
+import { CONTACT_FAQ_TITLE, type FaqItem } from '@/data/contact';
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
 
 const [titleTop, titleBottom] = CONTACT_FAQ_TITLE;
 ---
@@ -22,7 +28,7 @@ const [titleTop, titleBottom] = CONTACT_FAQ_TITLE;
   </h2>
 
   <div class="faq__items" data-faq>
-    {CONTACT_FAQ.map(({ question, answer }, i) => (
+    {items.map(({ question, answer }, i) => (
       <div class="faq__item" data-faq-item>
         <h3 class="faq__question text-h4">
           <button

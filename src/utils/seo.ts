@@ -76,6 +76,28 @@ export function profilePageSchema(pathname: string): JsonLdSchema {
   };
 }
 
+interface ServiceSchemaInput {
+  pathname: string;
+  name: string;
+  description: string;
+  /** Names of the services on offer, exactly as shown on the page. */
+  services: string[];
+}
+
+/** For the freelance page: the services offered by the site owner. */
+export function serviceSchema(service: ServiceSchemaInput): JsonLdSchema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    url: absoluteUrl(service.pathname),
+    serviceType: service.services,
+    areaServed: { '@type': 'State', name: 'Kerala' },
+    provider: { '@id': PERSON_ID },
+  };
+}
+
 interface ProjectSchemaInput {
   pathname: string;
   title: string;
