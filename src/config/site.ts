@@ -24,8 +24,8 @@ interface SiteConfig {
 }
 
 export const SITE: SiteConfig = {
-  /** Production origin, no trailing slash. */
-  url: 'https://shahir.in',
+  /** Production origin, no trailing slash. Must match the host Vercel serves (non-www redirects to www). */
+  url: 'https://www.shahir.in',
   name: 'Shahir',
   jobTitle: 'Frontend Engineer',
   description:
