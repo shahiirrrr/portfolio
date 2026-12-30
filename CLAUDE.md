@@ -25,8 +25,7 @@ Pages: Home `/`, Work `/work/`, case studies `/work/<slug>/`, About `/about/` (S
 `/about/#stack`), Contact `/contact/`, CV `/cv/` (linked from About), 404.
 
 Open owner inputs (marked `PLACEHOLDER` in code — never fill them with invented values):
-contact form endpoint (`SITE.contactEndpoint`), Playground
-repo URLs (`src/data/work.ts`) and the social preview image.
+contact form endpoint (`SITE.contactEndpoint`) and the Playground repo URLs (`src/data/work.ts`).
 
 ## 2. Technology stack
 
@@ -66,7 +65,7 @@ src/
 │   ├── ui/              FolderPanel, ProjectCard, …
 │   └── sections/        home/, work/, about/, case-study/, contact/, cv/, not-found/
 └── pages/               index, work/ (index + [slug]), about/, contact/, cv/, 404, robots.txt.ts
-public/                  favicon.svg, images/og-default.png
+public/                  favicon.svg, ShahirFarhan.pdf, images/og-default.jpg
 .github/                 workflows/ (ci, auto-pr, claude-review), actions/setup, claude-review.md (review prompt)
 ```
 
@@ -150,7 +149,7 @@ Do not create empty folders or placeholder files "for later".
 - Exactly one `<h1>` per page; headings descend without skipping levels; choose heading tags by structure and style them with `.text-*` classes.
 - Landmarks: one `<header>`, `<main>`, `<footer>` (from `PageLayout`); `<section>` with a heading for thematic blocks; `<article>` for self-contained items like a project.
 - Internal linking: every page must be reachable through crawlable `<a href>` links (no JS-only navigation). New top-level pages go in `MAIN_NAV`; case studies are linked from `/work/` and the Home rail, and link back to `/work/` and to the next case study. Use descriptive link text, never "click here".
-- The sitemap is automatic. Social image default is `public/images/og-default.png` (1200×630).
+- The sitemap is automatic. Social image default is `public/images/og-default.jpg` (1200×630, under 300 kB so WhatsApp shows it).
 
 ## 11. Accessibility (WCAG 2.2 AA)
 
