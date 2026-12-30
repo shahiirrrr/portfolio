@@ -10,8 +10,8 @@ import { isExternalUrl } from '@/utils/helpers';
 interface Props {
   label: string;
   href?: string;
-  /** primary/accent = light pill, ghost = outlined pill on dark. */
-  variant?: 'primary' | 'accent' | 'ghost';
+  /** primary/accent = light pill, ghost = outlined pill on dark, dark = black pill on cream. */
+  variant?: 'primary' | 'accent' | 'ghost' | 'dark';
   /** Adds the download attribute (for the CV). */
   download?: boolean;
   type?: 'button' | 'submit';
@@ -79,6 +79,11 @@ const external = href !== undefined && isExternalUrl(href);
     box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong);
   }
 
+  .btn--dark {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
   .btn__icon {
     display: flex;
     flex-shrink: 0;
@@ -91,7 +96,8 @@ const external = href !== undefined && isExternalUrl(href);
     transition: transform var(--duration-fast) ease-out;
   }
 
-  .btn--ghost .btn__icon {
+  .btn--ghost .btn__icon,
+  .btn--dark .btn__icon {
     background-color: var(--color-bg-raised);
   }
 

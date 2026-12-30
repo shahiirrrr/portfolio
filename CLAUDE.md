@@ -22,11 +22,10 @@ the About statement and the career numbers (moved from Home) share one bento pan
 hero (`sections/about/ProfilePanel.astro`, numbers in `ABOUT_STATS`).
 
 Pages: Home `/`, Work `/work/`, case studies `/work/<slug>/`, About `/about/` (Stack section is
-`/about/#stack`), Contact `/contact/`, 404.
+`/about/#stack`), Contact `/contact/`, CV `/cv/` (linked from About), 404.
 
 Open owner inputs (marked `PLACEHOLDER` in code — never fill them with invented values):
-contact form endpoint (`SITE.contactEndpoint`), the CV PDF (`public/Shahir-CV.pdf`), Playground
-repo URLs (`src/data/work.ts`) and the social preview image.
+contact form endpoint (`SITE.contactEndpoint`) and the Playground repo URLs (`src/data/work.ts`).
 
 ## 2. Technology stack
 
@@ -54,7 +53,7 @@ src/
 ├── config/              site.ts (identity, contact, socials), navigation.ts, seo.ts
 ├── types/index.ts       shared TypeScript types
 ├── utils/               seo.ts (meta + JSON-LD), helpers.ts, projects.ts (queries)
-├── data/                experience.ts, home.ts, about.ts, work.ts, contact.ts, tech.ts (stack name → icon)
+├── data/                experience.ts, home.ts, about.ts, work.ts, contact.ts, cv.ts, tech.ts (stack name → icon)
 ├── content/projects/    one Markdown file per project (filename = slug)
 ├── assets/              icons/ (+ icons/tech/), images/ (portrait, experience, projects, shapes, dial, …)
 ├── styles/              global.css (entry, layers), variables.css (tokens), utilities.css
@@ -64,9 +63,9 @@ src/
 │   ├── common/          Seo, Button, Chip, Stat
 │   ├── layout/          Header (fixed), MobileMenu (<dialog>), Footer
 │   ├── ui/              FolderPanel, ProjectCard, …
-│   └── sections/        home/, work/, about/, case-study/, contact/, not-found/
-└── pages/               index, work/ (index + [slug]), about/, contact/, 404, robots.txt.ts
-public/                  favicon.svg, images/og-default.png
+│   └── sections/        home/, work/, about/, case-study/, contact/, cv/, not-found/
+└── pages/               index, work/ (index + [slug]), about/, contact/, cv/, 404, robots.txt.ts
+public/                  favicon.svg, ShahirFarhan.pdf, images/og-default.jpg
 .github/                 workflows/ (ci, auto-pr, claude-review), actions/setup, claude-review.md (review prompt)
 ```
 
@@ -121,7 +120,7 @@ Do not create empty folders or placeholder files "for later".
 
 ## 8. DRY principles
 
-- Site name, URL, description, socials → `config/site.ts`. Navigation → `config/navigation.ts`. SEO defaults → `config/seo.ts`. Never hardcode these in components or pages.
+- Site name, URL, description, socials → `config/site.ts`. `SITE.name` ("Shahir") is the short name drawn in the design; `SITE.fullName` ("Shahir Farhan") is used in titles, social tags and JSON-LD. `SITE.url` is the www origin because Vercel redirects non-www to it. Navigation → `config/navigation.ts`. SEO defaults → `config/seo.ts`. Never hardcode these in components or pages.
 - Project queries go through `getProjects()` / `getCaseStudies()` / `getFeaturedProjects()` and URLs through `projectPath()` (returns `undefined` for projects without a case study — never link those). Do not call `getCollection('projects')` or build `/work/...` strings elsewhere.
 - Email, phone, location, availability and CV path come from `SITE`; never retype them.
 - Absolute URLs come from `absoluteUrl()`; two-digit indexes from `padIndex()`; stacks from `formatStack()`.
@@ -150,7 +149,7 @@ Do not create empty folders or placeholder files "for later".
 - Exactly one `<h1>` per page; headings descend without skipping levels; choose heading tags by structure and style them with `.text-*` classes.
 - Landmarks: one `<header>`, `<main>`, `<footer>` (from `PageLayout`); `<section>` with a heading for thematic blocks; `<article>` for self-contained items like a project.
 - Internal linking: every page must be reachable through crawlable `<a href>` links (no JS-only navigation). New top-level pages go in `MAIN_NAV`; case studies are linked from `/work/` and the Home rail, and link back to `/work/` and to the next case study. Use descriptive link text, never "click here".
-- The sitemap is automatic. Social image default is `public/images/og-default.png` (1200×630).
+- The sitemap is automatic. Social image default is `public/images/og-default.jpg` (1200×630, under 300 kB so WhatsApp shows it).
 
 ## 11. Accessibility (WCAG 2.2 AA)
 
@@ -216,9 +215,10 @@ Motion is specified per section in the Figma "Dev Notes" frames — implement wh
 
 - Projects: one Markdown file per project in `src/content/projects/` (filename = slug), validated by `content.config.ts`. Every project appears in the Work list (`order`, `stack`, `year`, `thumbnail`). Optional blocks:
   - `card` — puts the project in the Home "Selected work" rail (`order`, `category` (fallback cover alt text only), `image`, optional card-only `stack` and short `description`).
-  - `caseStudy` — gives it a page at `/work/<slug>/` (`index` in the 01/04 cycle, `subtitle`, `role`, `timeline`, `live`, `overview`, `stats`, `cover { src, srcMobile?, alt }`, `showcase { heading, items[] }` (one row per product: image, caption, tags, optional live `link` — for multi-product projects), `media`, `teaser`). Sections render only when their data exists.
+  - `caseStudy` — gives it a page at `/work/<slug>/` (`index` in the 01/04 cycle, `seoTitle` (page title for search), `subtitle`, `role`, `timeline`, `live`, `overview`, `stats`, `cover { src, srcMobile?, alt }`, `showcase { heading, items[] }` (one row per product or feature: caption, tags, optional image and live `link`), `media`, `teaser`). Sections render only when their data exists.
 - `draft: true` entries render in `pnpm dev` only and are excluded from production builds and the sitemap.
 - Structured page data lives in `src/data/*.ts` with types from `src/types`.
+- **CV:** `/cv/` is built from `experience.ts` (`highlights`), `about.ts` (`LEARNING`) and `cv.ts`. The download (`SITE.cvPath`, `public/ShahirFarhan.pdf`) is that page printed to PDF: after changing any of this data, run `pnpm build && pnpm preview`, print `/cv/` from Chrome with "Save as PDF" (A4, no headers or footers, one page) and replace the file.
 - Copy is real or absent: only text that exists in Figma or comes from the owner. Never write lorem ipsum or invented biography, clients, metrics or results.
 - Licensing: code is MIT (`LICENSE`); personal content, images, copy, CV and branding are all rights reserved (`CONTENT-LICENSE.md`). Keep `README.md` factual and in sync when features or the stack change; never change the license scope without the owner.
 

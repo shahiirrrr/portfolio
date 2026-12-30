@@ -1,0 +1,55 @@
+---
+/** One titled block of the CV: heading beside the content on wide screens and in print. */
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="cv-section" aria-labelledby={`cv-${id}`}>
+  <h2 class="cv-section__title" id={`cv-${id}`}>
+    {title}
+  </h2>
+  <div class="cv-section__body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .cv-section {
+    display: grid;
+    gap: var(--space-4);
+    padding-block-start: var(--space-6);
+    border-block-start: var(--border-width) solid currentcolor;
+  }
+
+  .cv-section__title {
+    font-size: var(--text-lg);
+    letter-spacing: var(--tracking-h3);
+  }
+
+  .cv-section__body {
+    min-width: 0;
+  }
+
+  @media (min-width: 48em) {
+    .cv-section {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  @media print {
+    .cv-section {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: var(--space-4);
+      padding-block-start: var(--space-3);
+    }
+
+    .cv-section__title {
+      font-size: var(--text-sm);
+    }
+  }
+</style>

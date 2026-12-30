@@ -56,7 +56,7 @@ const { subtitle } = study;
 const description =
   subtitle && subtitle.length >= 50 && subtitle.length <= 160
     ? subtitle
-    : `${title} — a case study by ${SITE.name}. Stack: ${stack.join(', ')}.`.slice(0, 160);
+    : `${title} — a case study by ${SITE.fullName}. Stack: ${stack.join(', ')}.`.slice(0, 160);
 
 // Without the media pair or a showcase (each ends with its own spacing), pad the article.
 const short = study.media.length === 0 && !study.showcase;
@@ -69,7 +69,7 @@ const nextHref = projectPath(next) ?? '/work/';
 <PageLayout
   hero="overlay"
   seo={{
-    title,
+    title: study.seoTitle ?? title,
     description,
     type: 'article',
     ...(social && ogImage && { image: { src: ogImage.src, alt: social.alt } }),

@@ -60,4 +60,15 @@ const { headerTheme = 'dark', hero = 'offset', ...layoutProps } = Astro.props;
   .main--offset {
     padding-block-start: var(--header-offset);
   }
+
+  /* Printing leaves only the page content (the CV is saved as a PDF this way). */
+  @media print {
+    .skip-link {
+      display: none;
+    }
+
+    .main--offset {
+      padding-block-start: 0;
+    }
+  }
 </style>

@@ -44,6 +44,8 @@ const projects = defineCollection({
         .object({
           /** Position in the case-study cycle. */
           index: z.number().int().positive(),
+          /** Descriptive page title for search (no site name). Falls back to `title`. */
+          seoTitle: z.string().max(60).optional(),
           /** Doubles as the meta description when 50–160 characters. */
           subtitle: z.string().optional(),
           role: z.string().optional(),
@@ -61,22 +63,24 @@ const projects = defineCollection({
             .optional(),
           /**
            * Product walkthrough after the stats: one row per product or surface
-           * (showcase image, caption, feature tags). For multi-product projects.
+           * (optional showcase image, caption, feature tags).
            */
           showcase: z
             .object({
               heading: z.string(),
               items: z
                 .array(
-                  z.object({
-                    title: z.string(),
-                    body: z.string(),
-                    tags: z.array(z.string()).default([]),
-                    /** Optional live example of this product, e.g. a public profile. */
-                    link: z.object({ label: z.string(), url: z.url() }).optional(),
-                    image: image(),
-                    alt: z.string().min(1),
-                  }),
+                  z
+                    .object({
+                      title: z.string(),
+                      body: z.string(),
+                      tags: z.array(z.string()).default([]),
+                      /** Optional live example of this product, e.g. a public profile. */
+                      link: z.object({ label: z.string(), url: z.url() }).optional(),
+                      image: image().optional(),
+                      alt: z.string().min(1).optional(),
+                    })
+                    .refine((item) => !item.image || item.alt, 'An image needs alt text'),
                 )
                 .min(1),
             })

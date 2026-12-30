@@ -13,7 +13,7 @@ export function resolveSeo(seo: SeoProps, pathname: string): ResolvedSeo {
 
   return {
     title: seo.title
-      ? `${seo.title}${SEO_DEFAULTS.titleSeparator}${SITE.name}`
+      ? `${seo.title}${SEO_DEFAULTS.titleSeparator}${SITE.fullName}`
       : SEO_DEFAULTS.homeTitle,
     description: seo.description ?? SEO_DEFAULTS.description,
     canonical: absoluteUrl(seo.canonicalPath ?? pathname),
@@ -34,7 +34,8 @@ export function personSchema(): JsonLdSchema {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': PERSON_ID,
-    name: SITE.name,
+    name: SITE.fullName,
+    alternateName: SITE.name,
     jobTitle: SITE.jobTitle,
     url: absoluteUrl('/'),
     email: `mailto:${SITE.email}`,
@@ -55,7 +56,8 @@ export function websiteSchema(): JsonLdSchema {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
-    name: SITE.name,
+    name: SITE.fullName,
+    alternateName: SITE.name,
     description: SITE.description,
     url: absoluteUrl('/'),
     inLanguage: SITE.locale,

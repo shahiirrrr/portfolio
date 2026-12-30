@@ -12,6 +12,7 @@ card:
   description: An online yoga coaching platform — Flask web panels, an Android app and AI pose correction.
 caseStudy:
   index: 4
+  seoTitle: 'Yoga Coaching System: AI Pose Correction'
   subtitle: An online yoga coaching platform linking an admin, trainers and learners — Flask web panels, a Java Android app and camera-based AI pose correction.
   role: Trainee · Regional Technologies
   timeline: 2022 — 2023

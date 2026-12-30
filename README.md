@@ -9,7 +9,7 @@ implemented from a Figma design.
 - **Static output.** Every page is pre-rendered HTML with no server and almost no JavaScript by
   default. Each script exists for a specific interaction.
 - **Pages:** Home, Work (with tag filters and a list/grid view), a case study per project, About,
-  Contact and a custom 404.
+  Contact, a printable CV and a custom 404.
 - **SEO:** unique titles and descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD
   structured data (`WebSite`, `Person`, `ProfilePage`, `CreativeWork`), an automatic sitemap and
   `robots.txt`.

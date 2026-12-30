@@ -192,4 +192,11 @@ const wordmarkLetters = [...SITE.name.toUpperCase()];
       align-items: start;
     }
   }
+
+  /* Printing leaves only the page content (the CV is saved as a PDF this way). */
+  @media print {
+    .site-footer {
+      display: none;
+    }
+  }
 </style>

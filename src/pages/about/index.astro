@@ -9,11 +9,11 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import { personSchema, profilePageSchema } from '@/utils/seo';
 
 const description =
-  'Shahir is a frontend developer from Wayanad, Kerala: his experience, the stack he knows deeply, and how he thinks about performance, accessibility and motion.';
+  'Shahir Farhan is a frontend developer from Wayanad, working in Kozhikode, with 3+ years building web apps and a focus on React and Next.js.';
 ---
 
 <PageLayout
-  seo={{ title: 'About', description, type: 'profile' }}
+  seo={{ title: 'Frontend Developer from Wayanad, Kerala', description, type: 'profile' }}
   jsonLd={[profilePageSchema(Astro.url.pathname), personSchema()]}
 >
   <Hero />
