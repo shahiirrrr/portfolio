@@ -1,8 +1,8 @@
 ---
 /**
  * Product walkthrough for multi-product case studies: one row per product or
- * surface — a full-width showcase image (wipes in, like the media pair), then
- * an index, title, caption, static feature tags and an optional live link.
+ * surface — an optional full-width showcase image (wipes in, like the media pair),
+ * then an index, title, caption, static feature tags and an optional live link.
  * Not in the case-study Figma frames; added at the owner's request for Ealzo.
  */
 import { Image } from 'astro:assets';
@@ -22,14 +22,16 @@ const { heading, items } = Astro.props;
   <div class="cs-showcase__items">
     {items.map((item, i) => (
       <article class="cs-showcase__item" aria-labelledby={`cs-showcase-title-${i}`}>
-        <div class="cs-showcase__frame" data-cs-wipe>
-          <Image
-            src={item.image}
-            alt={item.alt}
-            widths={[480, 800, 1200, 1600, 2160]}
-            sizes="(min-width: 48em) 97vw, 92vw"
-          />
-        </div>
+        {item.image && (
+          <div class="cs-showcase__frame" data-cs-wipe>
+            <Image
+              src={item.image}
+              alt={item.alt ?? ''}
+              widths={[480, 800, 1200, 1600, 2160]}
+              sizes="(min-width: 48em) 97vw, 92vw"
+            />
+          </div>
+        )}
         <div class="cs-showcase__caption" data-reveal>
           <span class="cs-showcase__index text-mono text-muted">{padIndex(i + 1)}</span>
           <h3 class="text-h3" id={`cs-showcase-title-${i}`}>
